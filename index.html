@@ -4,607 +4,3065 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Alphagen Learning | While Loop Challenges</title>
-<script src="https://cdn.jsdelivr.net/pyodide/v0.27.7/full/pyodide.js"></script>
+<title>Python Data Structures | Alphagen Learning</title>
+
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&family=Fira+Code:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
+
 <style>
 :root{
-  --purple:#5E48C4;--deep:#4A3AAD;--light:#EAE7FE;
-  --pale:#F5F4FF;--yellow:#FFD071;--cyan:#59E4FB;
-  --ink:#29254A;--muted:#77738F;--white:#fff;
-  --green:#20A779;--red:#ED5661;
+  --purple:#5E48C4;
+  --dark:#4A3AAD;
+  --mid:#7B6ED4;
+  --pale:#EAE7FE;
+  --ghost:#F5F4FF;
+  --yellow:#FFD071;
+  --ink:#25243B;
+  --green:#19855A;
+  --red:#C74B57;
+  --screen:#10182B;
 }
+
 *{box-sizing:border-box}
+
 body{
-  margin:0;background:#F1EFFB;color:var(--ink);
-  font-family:Poppins,sans-serif;min-height:100vh;
+  margin:0;
+  padding:12px;
+  background:#17102D;
+  color:var(--ink);
+  font-family:Poppins,sans-serif;
 }
-button,textarea{font:inherit}
-.app{max-width:1440px;margin:auto;padding:20px}
+
+button,input,textarea,select{font:inherit}
+button{cursor:pointer}
+button:disabled{opacity:.45;cursor:not-allowed}
+
 header{
-  display:flex;align-items:center;justify-content:space-between;
-  gap:16px;margin-bottom:18px;
+  max-width:1320px;
+  margin:0 auto 12px;
+  padding:15px 20px;
+  background:var(--purple);
+  color:white;
+  border-radius:14px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  flex-wrap:wrap;
+  gap:12px;
 }
-.brand{display:flex;align-items:center;gap:12px}
+
+.brand{
+  display:flex;
+  align-items:center;
+  gap:12px;
+}
+
 .logo{
-  width:46px;height:46px;border-radius:14px;background:var(--purple);
-  display:grid;place-items:center;color:white;font-size:23px;font-weight:800;
-  box-shadow:0 5px 14px #5e48c444;
+  background:var(--yellow);
+  color:var(--ink);
+  padding:10px 12px;
+  border-radius:8px;
+  font-size:11px;
+  font-weight:800;
 }
-.brand-name{font-size:19px;font-weight:800;color:var(--deep)}
-.brand-sub{font-size:11px;color:var(--muted);font-weight:600;letter-spacing:1px}
-.header-tag{
-  background:white;border:1px solid #e8e4fb;border-radius:30px;
-  padding:9px 16px;color:var(--purple);font-size:12px;font-weight:700;
+
+.brand-name{
+  font-size:15px;
+  font-weight:800;
 }
-.progress-wrap{
-  background:white;border-radius:16px;padding:13px 18px;
-  display:flex;align-items:center;gap:15px;margin-bottom:18px;
-  box-shadow:0 4px 16px #392d7210;
+
+.progress{
+  min-width:155px;
+  padding:9px 14px;
+  border-radius:10px;
+  background:var(--dark);
+  font-size:12px;
+  font-weight:700;
 }
-.progress-label{font-size:12px;font-weight:700;white-space:nowrap}
-.progress-track{height:9px;background:#eeeafa;border-radius:20px;flex:1;overflow:hidden}
-.progress-fill{height:100%;width:0;background:linear-gradient(90deg,var(--purple),#9A8BEF);border-radius:20px;transition:.4s}
-.progress-count{font-size:12px;color:var(--purple);font-weight:800;white-space:nowrap}
-.layout{display:grid;grid-template-columns:390px minmax(0,1fr);gap:18px;align-items:stretch}
-.panel{
-  background:white;border:1px solid #ebe8f8;border-radius:20px;
-  box-shadow:0 5px 20px #392d720c;overflow:hidden;
+
+.progress strong{color:var(--yellow)}
+
+.track{
+  height:5px;
+  background:#ffffff30;
+  border-radius:10px;
+  overflow:hidden;
+  margin-top:7px;
 }
-.left-panel{padding:22px;display:flex;flex-direction:column;gap:16px}
-.challenge-top{display:flex;justify-content:space-between;align-items:center}
-.eyebrow{font-size:10px;letter-spacing:1.5px;color:var(--purple);font-weight:800}
-.level-pill{background:#FFF3CC;color:#906400;padding:6px 10px;border-radius:20px;font-size:10px;font-weight:800}
-h1{font-size:24px;line-height:1.25;margin:0;color:var(--ink)}
-.description{font-size:13px;line-height:1.75;color:#6F6B83;margin:0}
-.mission-art{
-  min-height:145px;border-radius:16px;background:linear-gradient(135deg,#F0EDFF,#E5F9FF);
-  display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden;
+
+#progressFill{
+  height:100%;
+  width:0;
+  background:var(--yellow);
+  transition:width .4s;
 }
-.art-icon{font-size:66px;filter:drop-shadow(0 7px 5px #463b7720);animation:float 3s ease-in-out infinite}
-.orbit{position:absolute;width:180px;height:65px;border:2px solid #a99bea88;border-radius:50%;transform:rotate(-20deg)}
-.orbit.two{width:220px;height:85px;transform:rotate(25deg);border-color:#59cfe988}
-@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-9px)}}
-.task-box{background:#F8F7FF;border:1px solid #EAE7FE;border-radius:14px;padding:15px}
-.task-box h3{font-size:12px;margin:0 0 9px;color:var(--deep)}
-.task-box p,.task-box li{font-size:12px;line-height:1.7;color:#625E79}
-.task-box p{margin:0}
-.task-box ul{padding-left:18px;margin:5px 0 0}
-.concept{
-  padding:12px 14px;border-radius:12px;background:#FFF8E8;
-  border-left:4px solid var(--yellow);font-size:11px;line-height:1.6;color:#75602D;
+
+.stage{
+  max-width:1320px;
+  min-height:690px;
+  margin:auto;
+  background:white;
+  border-radius:22px;
+  padding:24px 28px;
 }
-.concept strong{display:block;color:#765600;margin-bottom:3px}
-.sample{
-  background:#F5F4FF;border-radius:12px;padding:12px 14px;
-  font-size:11px;line-height:1.8;color:#625E79;
+
+.slide{display:none}
+.slide.active{display:block}
+
+.center.active{
+  min-height:630px;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+  text-align:center;
 }
-.sample strong{color:var(--deep)}
-.sample code{font-family:"Fira Code",monospace;color:#39316F;white-space:pre-wrap}
-.right-panel{display:flex;flex-direction:column;min-width:0}
-.editor-head{
-  padding:15px 20px;background:#FBFAFF;border-bottom:1px solid #eeeafa;
-  display:flex;justify-content:space-between;align-items:center;gap:10px;
+
+h1{
+  font-size:42px;
+  margin:16px 0 8px;
+  letter-spacing:-1.5px;
 }
-.editor-title{font-size:13px;font-weight:800}
-.editor-subtitle{font-size:10px;color:var(--muted);margin-top:3px}
-.editor-actions{display:flex;gap:7px;flex-wrap:wrap}
+
+h1 span{color:var(--purple)}
+
+.subtitle{
+  color:#77718D;
+  font-size:14px;
+  line-height:1.8;
+}
+
+.tag{
+  display:inline-block;
+  padding:8px 12px;
+  background:var(--ghost);
+  border:1px solid var(--pale);
+  color:var(--purple);
+  border-radius:8px;
+  font-size:11px;
+  font-weight:800;
+}
+
 .btn{
-  border:0;border-radius:9px;padding:9px 13px;font-size:11px;
-  font-weight:700;cursor:pointer;transition:.2s;
+  border:0;
+  border-radius:9px;
+  padding:11px 16px;
+  font-size:12px;
+  font-weight:800;
+  transition:transform .2s;
 }
-.btn:hover{transform:translateY(-1px);filter:brightness(.97)}
-.btn-run{background:var(--purple);color:white}
-.btn-light{background:#EEEAFE;color:var(--deep)}
-.btn-yellow{background:var(--yellow);color:#5E4610}
-.btn:disabled{opacity:.55;cursor:wait;transform:none}
-.editor-area{padding:16px;flex:1;display:flex;flex-direction:column;gap:12px}
-.editor-label{font-size:11px;font-weight:800;color:#615C7D}
-textarea{
-  width:100%;resize:vertical;border:1px solid #e6e2f4;border-radius:12px;
-  outline:none;padding:16px;font-family:"Fira Code",monospace;
-  font-size:12px;line-height:1.8;color:#EAE7FE;background:#24223A;
-  tab-size:4;min-height:265px;
+
+.btn:not(:disabled):hover{
+  transform:translateY(-2px);
 }
-textarea:focus{border-color:#9888EA;box-shadow:0 0 0 3px #5e48c41a}
+
+.primary{background:var(--purple);color:white}
+.yellow{background:var(--yellow);color:var(--ink)}
+
+.light{
+  background:var(--ghost);
+  color:var(--purple);
+  border:1px solid var(--pale);
+}
+
+.hero{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:15px;
+  width:min(850px,100%);
+  margin:25px 0;
+}
+
+.hero-card{
+  min-height:125px;
+  background:var(--ghost);
+  border:2px solid var(--pale);
+  border-radius:15px;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+  gap:13px;
+  font-size:12px;
+  font-weight:700;
+}
+
+.hero-card i{
+  font-size:34px;
+  color:var(--purple);
+  animation:float 3s ease-in-out infinite;
+}
+
+@keyframes float{
+  0%,100%{transform:translateY(0)}
+  50%{transform:translateY(-6px)}
+}
+
+.topline,.bottom,.actions{
+  display:flex;
+  align-items:center;
+  flex-wrap:wrap;
+  gap:9px;
+}
+
+.topline,.bottom{
+  justify-content:space-between;
+}
+
+.workspace{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:17px;
+  margin:15px 0;
+}
+
+.panel{
+  min-width:0;
+  border:2px solid var(--pale);
+  border-radius:16px;
+  padding:17px;
+}
+
+.panel h2{
+  font-size:23px;
+  margin:0 0 8px;
+}
+
+.task{
+  font-size:13px;
+  color:#575568;
+  line-height:1.7;
+  margin:0 0 13px;
+}
+
+.steps{
+  display:flex;
+  flex-direction:column;
+  gap:9px;
+  margin-bottom:15px;
+}
+
+.step{
+  display:flex;
+  align-items:flex-start;
+  gap:9px;
+  font-size:12px;
+  line-height:1.7;
+}
+
+.step-number{
+  width:24px;
+  height:24px;
+  flex-shrink:0;
+  display:grid;
+  place-items:center;
+  border-radius:7px;
+  background:var(--pale);
+  color:var(--purple);
+  font-weight:800;
+}
+
+.concepts{
+  display:flex;
+  gap:7px;
+  flex-wrap:wrap;
+  margin:12px 0;
+}
+
+.concept{
+  background:#FFF3D0;
+  border:1px solid var(--yellow);
+  border-radius:7px;
+  padding:5px 11px;
+  font:600 13px "Fira Code",monospace;
+}
+
+.rules{
+  border:1px solid var(--pale);
+  border-radius:10px;
+  overflow:hidden;
+  margin:12px 0;
+}
+
+.rule-row{
+  display:grid;
+  grid-template-columns:1fr 1.3fr;
+  font-size:12px;
+}
+
+.rule-row:not(:last-child){
+  border-bottom:1px solid var(--pale);
+}
+
+.rule-row span{
+  padding:10px 11px;
+  overflow-wrap:anywhere;
+}
+
+.rule-row span:first-child{
+  background:var(--ghost);
+  font-weight:600;
+}
+
+.rule-row span:last-child{
+  font-weight:700;
+  color:var(--purple);
+}
+
+.panel-label{
+  color:var(--purple);
+  font-size:11px;
+  font-weight:800;
+  text-transform:uppercase;
+  letter-spacing:.5px;
+  margin-bottom:8px;
+}
+
+.visual{
+  background:var(--ghost);
+  border:1px solid var(--pale);
+  border-radius:13px;
+  padding:10px;
+}
+
+.scene{
+  min-height:320px;
+  border-radius:10px;
+  overflow:hidden;
+  position:relative;
+  background:var(--screen);
+  padding:15px;
+}
+
+.scene-note{
+  min-height:22px;
+  margin-top:8px;
+  font-size:11px;
+  font-weight:700;
+  color:var(--purple);
+  text-align:center;
+}
+
+.editor{
+  width:100%;
+  min-height:320px;
+  resize:vertical;
+  border:0;
+  outline:0;
+  background:var(--screen);
+  color:#F0F5FF;
+  border-radius:10px;
+  padding:15px;
+  font:13px/1.8 "Fira Code",monospace;
+  tab-size:4;
+}
+
 .input-area{
-  min-height:75px;background:#FBFAFF;color:#39344F;border:1px solid #e9e5f7;
+  padding:11px;
+  margin-top:10px;
+  background:var(--ghost);
+  border:1px solid var(--pale);
+  border-radius:10px;
 }
-.output-box{
-  min-height:115px;background:#24223A;border-radius:12px;padding:14px 16px;
-  color:#DCD8F7;font:12px/1.8 "Fira Code",monospace;white-space:pre-wrap;
+
+.input-grid{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:9px;
+}
+
+.input-field label{
+  display:block;
+  font-size:11px;
+  font-weight:700;
+  margin-bottom:5px;
+}
+
+.input-field input,
+.input-field select{
+  width:100%;
+  border:1px solid #C8C0E8;
+  background:white;
+  border-radius:8px;
+  padding:9px;
+  font:12px Poppins,sans-serif;
+}
+
+.expected-box{
+  background:#FFF8E6;
+  border:1px solid var(--yellow);
+  border-radius:10px;
+  padding:11px;
+  margin-top:12px;
+}
+
+.expected-box pre{
+  margin:6px 0 0;
+  white-space:pre-wrap;
+  overflow-wrap:anywhere;
+  font:12px/1.8 "Fira Code",monospace;
+}
+
+.small-note{
+  font-size:10px;
+  color:#77718D;
+  margin-top:7px;
+  line-height:1.6;
+}
+
+.actions{margin-top:11px}
+
+.output{
+  background:var(--screen);
+  color:#E4ECFF;
+  min-height:85px;
+  max-height:240px;
   overflow:auto;
+  padding:12px;
+  border-radius:10px;
+  white-space:pre-wrap;
+  overflow-wrap:anywhere;
+  font:12px/1.7 "Fira Code",monospace;
+  margin-top:10px;
 }
-.output-placeholder{color:#89849F}
+
 .feedback{
-  padding:11px 13px;border-radius:10px;font-size:11px;
-  font-weight:600;display:none;line-height:1.6;
+  font-size:12px;
+  font-weight:700;
+  min-height:25px;
+  max-height:240px;
+  overflow:auto;
+  margin-top:9px;
+  white-space:pre-wrap;
+  overflow-wrap:anywhere;
 }
-.feedback.success{display:block;background:#E9F8F1;color:#147A55}
-.feedback.error{display:block;background:#FFF0F1;color:#B33B48}
-.feedback.info{display:block;background:#F0EDFF;color:var(--deep)}
-.editor-footer{
-  padding:13px 18px;border-top:1px solid #eeeafa;background:#FBFAFF;
-  display:flex;align-items:center;justify-content:space-between;gap:10px;
+
+.good{color:var(--green)}
+.bad{color:var(--red)}
+
+.level-map{
+  display:flex;
+  gap:7px;
+  flex-wrap:wrap;
+  margin:12px 0;
 }
-.nav-buttons{display:flex;gap:8px}
-.challenge-dots{display:flex;gap:7px;align-items:center;flex-wrap:wrap}
-.dot{
-  width:27px;height:27px;border-radius:50%;border:0;background:#EEEAFE;
-  color:#77718F;font-size:10px;font-weight:800;cursor:pointer;
+
+.level{
+  width:30px;
+  height:30px;
+  border-radius:8px;
+  display:grid;
+  place-items:center;
+  background:var(--ghost);
+  color:#A39CB9;
+  border:1px solid var(--pale);
+  font-size:11px;
+  font-weight:800;
 }
-.dot.active{background:var(--purple);color:white}
-.dot.done{background:#DDF5E9;color:#16865B}
-.completion{
-  display:none;text-align:center;padding:38px 20px;
+
+.level.current{
+  background:var(--purple);
+  color:white;
 }
-.completion .big{font-size:65px}
-.completion h2{font-size:26px;color:var(--deep);margin:8px 0}
-.completion p{font-size:13px;color:var(--muted)}
+
+.level.done{
+  background:#DDF5E8;
+  color:var(--green);
+  border-color:#A7DFC0;
+}
+
+.navigation{
+  max-width:1320px;
+  margin:12px auto;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:10px;
+}
+
+.nav-btn{
+  background:#291C61;
+  color:var(--yellow);
+  border:2px solid var(--purple);
+  border-radius:10px;
+  padding:10px 19px;
+  font-size:12px;
+  font-weight:800;
+}
+
+#navInfo{color:white;font-size:12px}
+
+.finish-score{
+  background:#FFF3CC;
+  border:2px solid var(--yellow);
+  border-radius:15px;
+  padding:20px 45px;
+  margin:20px 0;
+}
+
+.finish-score strong{
+  display:block;
+  font-size:42px;
+  color:var(--purple);
+}
+
+/* APPLICATION VISUALS */
+
+.visual-header{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:10px;
+  color:#A9B9D6;
+  font-size:10px;
+  font-weight:700;
+  letter-spacing:1px;
+  border-bottom:1px solid #ffffff18;
+  padding-bottom:12px;
+  margin-bottom:15px;
+}
+
+.visual-header i{
+  color:var(--yellow);
+  font-size:17px;
+}
+
+.visual-grid{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:10px;
+  margin-top:12px;
+}
+
+.data-card{
+  min-width:0;
+  background:#1D2940;
+  border:1px solid #35445E;
+  border-radius:10px;
+  padding:13px;
+  min-height:90px;
+}
+
+.data-card i{
+  color:var(--yellow);
+  font-size:19px;
+  margin-bottom:10px;
+}
+
+.data-label{
+  color:#A9B9D6;
+  font-size:10px;
+  font-weight:600;
+  margin-bottom:6px;
+}
+
+.data-value{
+  color:#F3F6FF;
+  font-size:21px;
+  font-weight:700;
+  overflow-wrap:anywhere;
+}
+
+.data-card.full{
+  grid-column:1/-1;
+}
+
+.result{
+  text-align:center;
+  padding:18px;
+  border:2px solid #35445E;
+  background:#1D2940;
+  border-radius:12px;
+  margin-top:13px;
+  color:white;
+  transition:background .4s,border-color .4s;
+}
+
+.result i{
+  display:block;
+  font-size:30px;
+  color:#A9B9D6;
+  margin-bottom:10px;
+}
+
+.result strong{font-size:19px}
+
+.result.success{
+  background:#194C3E;
+  border-color:#48C89A;
+}
+
+.result.success i{color:#85F1BC}
+
+.result.warning{
+  background:#51452B;
+  border-color:#FFD071;
+}
+
+.result.warning i{color:#FFD071}
+
+.result.failure{
+  background:#542B39;
+  border-color:#C74B57;
+}
+
+.result.failure i{color:#FFB2BA}
+
+.scene svg{
+  display:block;
+  width:100%;
+  height:auto;
+}
+
+.bool-row{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:10px;
+  background:#1D2940;
+  border:1px solid #35445E;
+  padding:12px;
+  margin:8px 0;
+  border-radius:8px;
+  color:white;
+  font-size:11px;
+  font-weight:600;
+}
+
+.bool-value{
+  color:#A9B9D6;
+  background:#35445E;
+  padding:5px 12px;
+  border-radius:6px;
+  font-family:"Fira Code",monospace;
+}
+
+.bool-value.true{
+  background:#194C3E;
+  color:#85F1BC;
+}
+
+.bool-value.false{
+  background:#542B39;
+  color:#FFB2BA;
+}
+
+.pop{
+  animation:pop .45s ease both;
+}
+
+@keyframes pop{
+  0%{opacity:0;transform:scale(.85)}
+  100%{opacity:1;transform:scale(1)}
+}
+
+#parcelBox,
+#parcelTruck,
+#libraryBook,
+#museumTicket,
+#recycleBottle{
+  transition:transform 1.2s ease,opacity .6s ease;
+}
+
+.weather-drop{
+  opacity:0;
+  animation:rainfall .9s linear infinite;
+}
+
+@keyframes rainfall{
+  from{transform:translateY(-15px)}
+  to{transform:translateY(35px)}
+}
+
+.weather-sun,.weather-cloud{
+  transition:opacity .6s ease;
+}
+
+.competition-cell{
+  fill:#334155;
+  stroke:#64748B;
+  stroke-width:2;
+  transition:fill .4s ease;
+}
+
+.competition-cell.solved{
+  fill:#19855A;
+  stroke:#85F1BC;
+}
+
+.recycle-level{
+  transition:height 1.2s ease,y 1.2s ease;
+}
+
 @media(max-width:900px){
-  .layout{grid-template-columns:1fr}
-  .mission-art{min-height:110px}
+  .workspace{grid-template-columns:1fr}
+  .stage{padding:18px}
 }
-@media(max-width:560px){
-  .app{padding:10px}
-  header{align-items:flex-start}
-  .header-tag{font-size:10px}
-  .left-panel{padding:17px}
-  .editor-head{align-items:flex-start;flex-direction:column}
-  .editor-footer{align-items:flex-start;flex-direction:column}
-  h1{font-size:21px}
+
+@media(max-width:550px){
+  h1{font-size:29px}
+  .hero{grid-template-columns:repeat(2,1fr)}
+  .input-grid{grid-template-columns:1fr}
+  .panel{padding:12px}
+  #navInfo{display:none}
+}
+
+@media(prefers-reduced-motion:reduce){
+  *,*:before,*:after{
+    animation-duration:.01ms!important;
+    animation-iteration-count:1!important;
+    transition-duration:.01ms!important;
+  }
 }
 </style>
 </head>
+
 <body>
-<div class="app">
+
 <header>
   <div class="brand">
-    <div class="logo">A</div>
-    <div>
-      <div class="brand-name">Alphagen Learning</div>
-      <div class="brand-sub">PYTHON CODING CHALLENGES</div>
+    <span class="logo">ALPHAGEN LEARNING</span>
+    <span class="brand-name">Python Data Structures</span>
+  </div>
+
+  <div class="progress">
+    Completed: <strong id="progress">0</strong> / 8
+    <div class="track">
+      <div id="progressFill"></div>
     </div>
   </div>
-  <div class="header-tag">WHILE LOOP · LEVEL 5</div>
 </header>
 
-<div class="progress-wrap">
-  <div class="progress-label">Your Progress</div>
-  <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
-  <div class="progress-count" id="progressCount">0 / 6 completed</div>
-</div>
+<main class="stage">
 
-<div class="layout">
-  <section class="panel left-panel" id="challengePanel">
-    <div class="challenge-top">
-      <div class="eyebrow" id="challengeNumber">CHALLENGE 01 / 06</div>
-      <div class="level-pill" id="levelPill">STARTER</div>
-    </div>
-    <h1 id="challengeTitle"></h1>
-    <p class="description" id="challengeDescription"></p>
-    <div class="mission-art">
-      <div class="orbit"></div><div class="orbit two"></div>
-      <div class="art-icon" id="challengeIcon"></div>
-    </div>
-    <div class="task-box">
-      <h3>YOUR MISSION</h3>
-      <div id="challengeTask"></div>
-    </div>
-    <div class="concept">
-      <strong>Remember: while loop</strong>
-      A while loop repeats code as long as its condition is True. Make sure something changes so the loop can stop.
-    </div>
-    <div class="sample">
-      <strong>Sample Input</strong>
-      <div><code id="sampleInput"></code></div>
-      <strong>Expected Output</strong>
-      <div><code id="sampleOutput"></code></div>
-    </div>
-  </section>
+<section id="intro" class="slide center active">
 
-  <section class="panel right-panel">
-    <div class="editor-head">
-      <div>
-        <div class="editor-title">Python Code Editor</div>
-        <div class="editor-subtitle">Write your code, run it and check your results.</div>
+  <span class="tag">PYTHON DEVELOPMENT • DATA STRUCTURES</span>
+
+  <h1>Organise. Store. <span>Explore.</span></h1>
+
+  <p class="subtitle">
+    Solve practical problems using lists, tuples and dictionaries.
+  </p>
+
+  <div class="hero">
+
+    <div class="hero-card">
+      <i class="fa-solid fa-list-check"></i>
+      Equipment Checklists
+    </div>
+
+    <div class="hero-card">
+      <i class="fa-solid fa-stopwatch"></i>
+      Sports Results
+    </div>
+
+    <div class="hero-card">
+      <i class="fa-solid fa-palette"></i>
+      Exhibition Votes
+    </div>
+
+    <div class="hero-card">
+      <i class="fa-solid fa-book-open"></i>
+      Book Swaps
+    </div>
+
+    <div class="hero-card">
+      <i class="fa-solid fa-location-dot"></i>
+      Location Records
+    </div>
+
+    <div class="hero-card">
+      <i class="fa-solid fa-gamepad"></i>
+      Game Profiles
+    </div>
+
+  </div>
+
+  <div class="concepts">
+    <span class="concept">Lists</span>
+    <span class="concept">Tuples</span>
+    <span class="concept">Dictionaries</span>
+    <span class="concept">Indexing</span>
+    <span class="concept">Methods</span>
+  </div>
+
+  <button class="btn yellow" onclick="start()">
+    Start Challenges
+    <i class="fa-solid fa-arrow-right"></i>
+  </button>
+
+</section>
+
+<section id="challenge" class="slide">
+
+  <div class="topline">
+    <span class="tag" id="counter"></span>
+    <span class="tag" id="topic"></span>
+  </div>
+
+  <div class="level-map" id="levelMap"></div>
+
+  <div class="workspace">
+
+    <div class="panel">
+
+      <h2 id="challengeTitle"></h2>
+
+      <p class="task" id="task"></p>
+
+      <div class="steps" id="steps"></div>
+      <div class="rules" id="rules"></div>
+      <div class="concepts" id="concepts"></div>
+
+      <div class="panel-label">Application Preview</div>
+
+      <div class="visual">
+
+        <div class="scene" id="scene"></div>
+
+        <div class="scene-note" id="sceneNote">
+          Run your code to generate the output.
+        </div>
+
       </div>
-      <div class="editor-actions">
-        <button class="btn btn-light" id="copyBtn">Copy Code</button>
-        <button class="btn btn-light" id="resetBtn">Reset</button>
-        <button class="btn btn-run" id="runBtn">▶ Run & Test</button>
-      </div>
-    </div>
-    <div class="editor-area">
-      <div class="editor-label">YOUR PYTHON CODE</div>
-      <textarea id="codeEditor" spellcheck="false" autocapitalize="off" autocomplete="off"></textarea>
 
-      <div class="editor-label">PROGRAM INPUT</div>
-      <textarea id="customInput" class="input-area" spellcheck="false"></textarea>
+      <div class="actions">
 
-      <div class="editor-label">OUTPUT</div>
-      <div class="output-box" id="output"><span class="output-placeholder">Your program output will appear here...</span></div>
-      <div class="feedback" id="feedback"></div>
-    </div>
-    <div class="editor-footer">
-      <div class="challenge-dots" id="challengeDots"></div>
-      <div class="nav-buttons">
-        <button class="btn btn-light" id="prevBtn">← Previous</button>
-        <button class="btn btn-yellow" id="nextBtn">Next →</button>
+        <button class="btn light" onclick="replay()">
+          <i class="fa-solid fa-rotate-right"></i>
+          Replay Animation
+        </button>
+
       </div>
+
     </div>
-    <div class="completion" id="completion">
-      <div class="big">🏆</div>
-      <h2>All Challenges Completed!</h2>
-      <p>Excellent work! You have practised using while loops in six different projects.</p>
-      <button class="btn btn-run" onclick="restartAll()">Try Again</button>
+
+    <div class="panel">
+
+      <div class="panel-label">Python Editor</div>
+
+      <textarea id="editor" class="editor"
+        aria-label="Python code editor"
+        spellcheck="false"
+        autocomplete="off"
+        autocapitalize="off"></textarea>
+
+      <div class="input-area">
+
+        <div class="panel-label">Test Inputs</div>
+
+        <div class="input-grid" id="inputGrid"></div>
+
+        <div class="small-note">
+          Values are supplied to input() in the displayed order.
+        </div>
+
+      </div>
+
+      <div class="expected-box">
+        <div class="panel-label">Expected Output</div>
+        <pre id="expectedOutput"></pre>
+      </div>
+
+      <div class="actions">
+
+        <button class="btn primary" id="runBtn"
+          onclick="runCode()">
+          <i class="fa-solid fa-play"></i>
+          Run Code
+        </button>
+
+        <button class="btn light" id="resetBtn"
+          onclick="resetCode()">Reset</button>
+
+        <button class="btn light" onclick="copyCode()">
+          <i class="fa-solid fa-copy"></i>
+          Copy Code
+        </button>
+
+      </div>
+
+      <div class="output" id="output">
+        Output will appear here...
+      </div>
+
+      <div class="feedback" id="feedback"
+        aria-live="polite"></div>
+
     </div>
-  </section>
-</div>
+
+  </div>
+
+  <div class="bottom">
+
+    <span class="tag" id="hint"></span>
+
+    <button class="btn primary" id="nextChallenge"
+      onclick="nextChallenge()" disabled>
+      Next Challenge
+    </button>
+
+  </div>
+
+</section>
+
+<section id="finish" class="slide center">
+
+  <span class="tag">DATA STRUCTURES COMPLETED</span>
+
+  <h1>Python <span>Data Explorer!</span></h1>
+
+  <div style="font-size:85px;color:#FFD071;margin:20px">
+    <i class="fa-solid fa-trophy"></i>
+  </div>
+
+  <div class="finish-score">
+    <div>CHALLENGES COMPLETED</div>
+    <strong>8 / 8</strong>
+  </div>
+
+  <div class="concepts">
+    <span class="concept">Lists</span>
+    <span class="concept">Tuples</span>
+    <span class="concept">Dictionaries</span>
+  </div>
+
+  <button class="btn yellow" onclick="restart()">
+    Start Again
+  </button>
+
+</section>
+
+</main>
+
+<div class="navigation">
+
+  <button class="nav-btn" id="prevBtn"
+    onclick="previous()" disabled>
+    <i class="fa-solid fa-arrow-left"></i>
+    Previous
+  </button>
+
+  <span id="navInfo">Python Data Structures</span>
+
+  <button class="nav-btn" id="navNext" onclick="forward()">
+    Next <i class="fa-solid fa-arrow-right"></i>
+  </button>
+
 </div>
 
 <script>
+"use strict";
+
+const $ = id => document.getElementById(id);
+const num = Number;
+
+const field = (label,value,type="float",min=0,max=100000) => ({
+  label,value:String(value),type,min,max
+});
+
+const choice = (label,value,options) => ({
+  label,value,type:"choice",options
+});
+
+/* =========================================
+   CHALLENGE DATA
+========================================= */
+
 const challenges = [
-{
- title:"Countdown to Launch",
- level:"STARTER",
- icon:"🚀",
- description:"A rocket is getting ready for launch. Create a countdown that displays each number before showing the launch message.",
- task:`<p>1. Ask the user for a starting number.</p>
- <p>2. Use a <b>while loop</b> to print the number while it is greater than 0.</p>
- <p>3. Decrease the number by 1 each time.</p>
- <p>4. After the loop, print <b>Launch!</b></p>`,
- sampleInput:"5",
- sampleOutput:"5\n4\n3\n2\n1\nLaunch!",
- starter:`# Get the starting number
-number = int(input())
 
-# Create your while loop below
+  {
+    title:"Robotics Team Equipment Checklist",
+    topic:"Lists • Creating + append()",
+    description:"A school robotics team is preparing for a competition. Create a checklist of the equipment packed for the team.",
+    steps:[
+      "Input the equipment names separated by commas.",
+      "Convert the input into a list.",
+      "Add \"Spare Batteries\" to the end of the list.",
+      "Display the number of items, the final item and the equipment names."
+    ],
+    rules:[
+      ["Starting equipment","Items supplied by the user"],
+      ["New item","Spare Batteries"],
+      ["Equipment display","Separate names with commas"]
+    ],
+    concepts:["list","split()","append()","len()"],
+    hint:"Use split(',') to create a list from the input, then append the extra item.",
+    inputs:[field("Equipment names (comma-separated)","Laptop,Controller,Wire Kit","text")],
+    tests:[
+      ["Laptop,Controller,Wire Kit"],
+      ["Microcontroller,Motor,Sensor"],
+      ["Laptop"],
+      ["Battery Pack,LEDs,Resistors,USB Cable"]
+    ],
+    starter:
+`# Robotics Team Equipment Checklist
 
-`,
- tests:[
-  {input:"5",output:"5\n4\n3\n2\n1\nLaunch!"},
-  {input:"3",output:"3\n2\n1\nLaunch!"}
- ]
-},
-{
- title:"Reading Progress Tracker",
- level:"STARTER",
- icon:"📚",
- description:"Keep track of the pages you read. Enter the number of pages after each reading session. Enter 0 when you are finished.",
- task:`<p>1. Start with <b>total_pages = 0</b>.</p>
- <p>2. Ask the user how many pages they read.</p>
- <p>3. Keep adding the pages while the input is not 0.</p>
- <p>4. Ask for the next reading session inside the loop.</p>
- <p>5. Print the final total using <b>Total pages:</b></p>`,
- sampleInput:"20\n15\n10\n0",
- sampleOutput:"Total pages: 45",
- starter:`total_pages = 0
+# Input equipment names
 
-pages = int(input())
+# Create a list
 
-# Keep adding pages until the user enters 0
+# Add Spare Batteries
 
-print("Total pages:", total_pages)
-`,
- tests:[
-  {input:"20\n15\n10\n0",output:"Total pages: 45"},
-  {input:"12\n8\n0",output:"Total pages: 20"}
- ]
-},
-{
- title:"Canteen Spending Tracker",
- level:"BUILDER",
- icon:"🥪",
- description:"Calculate how much you spend at the canteen. Keep entering item prices until you enter 0.",
- task:`<p>1. Start with <b>total_spent = 0</b>.</p>
- <p>2. Ask the user to enter an item price.</p>
- <p>3. Add each price to the total while the price is not 0.</p>
- <p>4. Ask for another price inside the loop.</p>
- <p>5. Print the final amount using <b>Total spent:</b></p>`,
- sampleInput:"3.50\n2.50\n4\n0",
- sampleOutput:"Total spent: 10.0",
- starter:`total_spent = 0
+# Print Item count, Final item and Equipment`,
+    expected:v=>{
+      const items=v[0].split(",").map(x=>x.trim()).filter(Boolean);
+      items.push("Spare Batteries");
+      return [
+        ["Item count",items.length],
+        ["Final item",items[items.length-1]],
+        ["Equipment",items.join(", ")]
+      ];
+    },
+    visual:"data",
+    preview:["Item count","Final item","Equipment"]
+  },
 
-price = float(input())
+  {
+    title:"Sports Day Lap Time Analyser",
+    topic:"Lists • max() + min() + sum()",
+    description:"A coach has recorded the lap times of a runner during practice. Build a small analyser to summarise the results.",
+    steps:[
+      "Input the lap times in seconds, separated by commas.",
+      "Store the times in a list of numbers.",
+      "Find the fastest time, slowest time and average time.",
+      "Display all three results to 2 decimal places."
+    ],
+    rules:[
+      ["Fastest time","Smallest lap time"],
+      ["Slowest time","Largest lap time"],
+      ["Average time","Total of times ÷ number of times"]
+    ],
+    concepts:["list","split()","float()","min()","max()","sum()"],
+    hint:"Convert each time to a number before calculating the results.",
+    inputs:[field("Lap times (seconds)","68.5,65.2,70.1,66.8","text")],
+    tests:[
+      ["68.5,65.2,70.1,66.8"],
+      ["52,49.5,51"],
+      ["80.25,79.75"],
+      ["61,60,59,58,57"]
+    ],
+    starter:
+`# Sports Day Lap Time Analyser
 
-# Add each price until the user enters 0
+# Input lap times
 
-print("Total spent:", total_spent)
-`,
- tests:[
-  {input:"3.50\n2.50\n4\n0",output:"Total spent: 10.0"},
-  {input:"5\n2.5\n0",output:"Total spent: 7.5"}
- ]
-},
-{
- title:"Quiz Retry Challenge",
- level:"BUILDER",
- icon:"💡",
- description:"A student must enter the correct answer before moving on. Give them as many attempts as they need.",
- task:`<p>1. Store <b>"python"</b> as the correct answer.</p>
- <p>2. Start the attempt counter at 1.</p>
- <p>3. Ask the user to enter an answer.</p>
- <p>4. Use a while loop to keep asking until the answer is correct.</p>
- <p>5. Increase the attempt counter for each new try.</p>
- <p>6. Print <b>Correct!</b> and <b>Attempts:</b> followed by the number of attempts.</p>`,
- sampleInput:"java\nscratch\npython",
- sampleOutput:"Correct!\nAttempts: 3",
- starter:`correct_answer = "python"
-attempts = 1
+# Create a list of numbers
 
-answer = input("Enter the answer: ")
+# Calculate fastest, slowest and average times
 
-# Keep asking until the answer is correct
+# Print Fastest time, Slowest time and Average time`,
+    expected:v=>{
+      const times=v[0].split(",").map(x=>Number(x.trim()));
+      return [
+        ["Fastest time",Math.min(...times)],
+        ["Slowest time",Math.max(...times)],
+        ["Average time",Number((times.reduce((a,b)=>a+b,0)/times.length).toFixed(2))]
+      ];
+    },
+    visual:"data",
+    preview:["Fastest time","Slowest time","Average time"]
+  },
 
-print("Correct!")
-print("Attempts:", attempts)
-`,
- tests:[
-  {input:"java\nscratch\npython",output:"Correct!\nAttempts: 3"},
-  {input:"python",output:"Correct!\nAttempts: 1"}
- ]
-},
-{
- title:"Savings Goal Tracker",
- level:"BUILDER",
- icon:"💰",
- description:"Save money until you reach your target. Each time you enter a deposit, your savings increase.",
- task:`<p>1. Set <b>target = 100</b> and <b>savings = 0</b>.</p>
- <p>2. Use a while loop while savings is less than the target.</p>
- <p>3. Ask the user to enter a deposit amount.</p>
- <p>4. Add the deposit to savings.</p>
- <p>5. When the target is reached, print <b>Savings reached:</b> and the final amount.</p>`,
- sampleInput:"30\n40\n30",
- sampleOutput:"Savings reached: 100.0",
- starter:`target = 100
-savings = 0
+  {
+    title:"Book Swap Queue Manager",
+    topic:"Lists • insert() + remove()",
+    description:"Students are organising a book swap. Manage the list of books waiting to be collected.",
+    steps:[
+      "Input the book titles currently in the queue, separated by commas.",
+      "Input the title of a newly added book.",
+      "Input the title of the book that has been collected.",
+      "Add the new title to the list and remove the collected title.",
+      "Display the updated queue and the number of books remaining."
+    ],
+    rules:[
+      ["New book","Add to the end of the queue"],
+      ["Collected book","Remove the matching title"],
+      ["Updated queue","Display titles separated by commas"]
+    ],
+    concepts:["list","split()","append()","remove()","len()"],
+    hint:"Append the new title, then remove the collected title from the list.",
+    inputs:[
+      field("Current books (comma-separated)","The Wild Robot,Wonder,The Hobbit","text"),
+      field("New book title","The Giver","text"),
+      field("Collected book title","Wonder","text")
+    ],
+    tests:[
+      ["The Wild Robot,Wonder,The Hobbit","The Giver","Wonder"],
+      ["Dune,Matilda,Coraline","The Maze Runner","Dune"],
+      ["Book A,Book B","Book C","Book B"],
+      ["The Hobbit","A New World","The Hobbit"]
+    ],
+    starter:
+`# Book Swap Queue Manager
 
-# Keep accepting deposits until the target is reached
+# Input current book titles
 
-print("Savings reached:", savings)
-`,
- tests:[
-  {input:"30\n40\n30",output:"Savings reached: 100.0"},
-  {input:"60\n50",output:"Savings reached: 110.0"}
- ]
-},
-{
- title:"Space Mission Supply Tracker",
- level:"CHALLENGE",
- icon:"🛰️",
- description:"A spacecraft begins its mission with 100 supply units. Track the supplies as the crew uses them during the journey.",
- task:`<p>1. Start with <b>supplies = 100</b>.</p>
- <p>2. Use a while loop while supplies are greater than 0.</p>
- <p>3. Ask how many supply units were used.</p>
- <p>4. Subtract the amount used from the remaining supplies.</p>
- <p>5. Print <b>Remaining supplies:</b> after each entry.</p>
- <p>6. When supplies reach 0 or less, print <b>Mission Supplies Depleted!</b></p>`,
- sampleInput:"30\n25\n45",
- sampleOutput:"Remaining supplies: 70\nRemaining supplies: 45\nRemaining supplies: 0\nMission Supplies Depleted!",
- starter:`supplies = 100
+# Create a list
 
-# Keep tracking supplies while supplies are greater than 0
+# Input the new book and collected book
 
-print("Mission Supplies Depleted!")
-`,
- tests:[
-  {input:"30\n25\n45",output:"Remaining supplies: 70\nRemaining supplies: 45\nRemaining supplies: 0\nMission Supplies Depleted!"},
-  {input:"40\n35\n30",output:"Remaining supplies: 60\nRemaining supplies: 25\nRemaining supplies: -5\nMission Supplies Depleted!"}
- ]
-}
+# Update the list
+
+# Print Updated queue and Books remaining`,
+    expected:v=>{
+      const books=v[0].split(",").map(x=>x.trim()).filter(Boolean);
+      books.push(v[1].trim());
+      const index=books.indexOf(v[2].trim());
+      if(index>=0) books.splice(index,1);
+      return [
+        ["Updated queue",books.join(", ")],
+        ["Books remaining",books.length]
+      ];
+    },
+    visual:"data",
+    preview:["Updated queue","Books remaining"]
+  },
+
+  {
+    title:"Art Exhibition Vote Counter",
+    topic:"Lists • count() + index()",
+    description:"Visitors at a school art exhibition vote for their favourite artwork. Create a program that analyses the votes.",
+    steps:[
+      "Input the artwork votes separated by commas.",
+      "Input the artwork title you want to analyse.",
+      "Store the votes in a list.",
+      "Count how many times the selected artwork appears.",
+      "Display the vote count and the position of its first vote (starting from 0)."
+    ],
+    rules:[
+      ["Vote count","Number of matching votes"],
+      ["First vote position","Index of the first matching vote"],
+      ["If no vote matches","Display -1 for the position"]
+    ],
+    concepts:["list","split()","count()","index()","if"],
+    hint:"Use count() to count matching votes and index() to find the first matching position.",
+    inputs:[
+      field("Votes (comma-separated)","Ocean,City,Forest,Ocean,Space,Ocean","text"),
+      field("Artwork to analyse","Ocean","text")
+    ],
+    tests:[
+      ["Ocean,City,Forest,Ocean,Space,Ocean","Ocean"],
+      ["Portrait,Landscape,Portrait","Landscape"],
+      ["Robots,Space,Robots,Space","Nature"],
+      ["A,B,C,A,B","A"]
+    ],
+    starter:
+`# Art Exhibition Vote Counter
+
+# Input the votes and artwork to analyse
+
+# Create a list of votes
+
+# Count the selected artwork
+
+# Find the first position, if it exists
+
+# Print Vote count and First vote position`,
+    expected:v=>{
+      const votes=v[0].split(",").map(x=>x.trim());
+      const selected=v[1].trim();
+      return [
+        ["Vote count",votes.filter(x=>x===selected).length],
+        ["First vote position",votes.indexOf(selected)]
+      ];
+    },
+    visual:"data",
+    preview:["Vote count","First vote position"]
+  },
+
+  {
+    title:"Match Score Snapshot",
+    topic:"Tuples • Creating + unpacking",
+    description:"A school esports team records the final score of a match. Store the two scores together as one fixed record.",
+    steps:[
+      "Input your team's score and the opponent's score.",
+      "Store both scores in a tuple.",
+      "Unpack the tuple into two separate variables.",
+      "Display your team's score, the opponent's score and the total score."
+    ],
+    rules:[
+      ["Score record","(your score, opponent score)"],
+      ["Total score","Add both scores"],
+      ["Scores","Whole numbers"]
+    ],
+    concepts:["tuple","()","unpacking","int()"],
+    hint:"Create a tuple with both scores, then unpack it into two variables.",
+    inputs:[
+      field("Your team's score","4","int",0,999),
+      field("Opponent's score","2","int",0,999)
+    ],
+    tests:[["4","2"],["0","0"],["3","5"],["10","7"]],
+    starter:
+`# Match Score Snapshot
+
+# Input both scores
+
+# Store the scores in a tuple
+
+# Unpack the tuple
+
+# Print Your score, Opponent score and Total score`,
+    expected:v=>{
+      const a=Number(v[0]),b=Number(v[1]);
+      return [
+        ["Your score",a],
+        ["Opponent score",b],
+        ["Total score",a+b]
+      ];
+    },
+    visual:"data",
+    preview:["Your score","Opponent score","Total score"]
+  },
+
+  {
+    title:"Wildlife Photo Location Record",
+    topic:"Tuples • Indexing + fixed data",
+    description:"A nature photography club records the GPS coordinates of a wildlife observation point. Keep the latitude and longitude together in a tuple.",
+    steps:[
+      "Input the latitude and longitude.",
+      "Store the coordinates in a tuple in this order: latitude, longitude.",
+      "Use tuple indexing to access each coordinate.",
+      "Display the latitude and longitude."
+    ],
+    rules:[
+      ["Tuple position 0","Latitude"],
+      ["Tuple position 1","Longitude"],
+      ["Coordinate order","(latitude, longitude)"]
+    ],
+    concepts:["tuple","()","indexing","float()"],
+    hint:"The first tuple item is at index 0 and the second is at index 1.",
+    inputs:[
+      field("Latitude","1.3521","float",-90,90),
+      field("Longitude","103.8198","float",-180,180)
+    ],
+    tests:[
+      ["1.3521","103.8198"],
+      ["1.2903","103.8519"],
+      ["-33.8688","151.2093"],
+      ["35.6762","139.6503"]
+    ],
+    starter:
+`# Wildlife Photo Location Record
+
+# Input latitude and longitude
+
+# Store the coordinates in a tuple
+
+# Access each coordinate using its index
+
+# Print Latitude and Longitude`,
+    expected:v=>[
+      ["Latitude",Number(v[0])],
+      ["Longitude",Number(v[1])]
+    ],
+    visual:"data",
+    preview:["Latitude","Longitude"]
+  },
+
+  {
+    title:"Game Character Profile",
+    topic:"Dictionaries • Keys + values",
+    description:"Create a profile for a character in a game. Store the character's information in a dictionary and update the character's energy after a recharge.",
+    steps:[
+      "Input the character name, level and current energy.",
+      "Create a dictionary with the keys name, level and energy.",
+      "Increase the character's energy by 15.",
+      "Display the character name, level and updated energy."
+    ],
+    rules:[
+      ["name","Character's name"],
+      ["level","Current level"],
+      ["energy","Current energy + 15"]
+    ],
+    concepts:["dictionary","{}","keys","values","update"],
+    hint:"Use meaningful keys to store each value, then update the energy value.",
+    inputs:[
+      field("Character name","Nova","text"),
+      field("Level","12","int",1,100),
+      field("Current energy","60","int",0,85)
+    ],
+    tests:[
+      ["Nova","12","60"],
+      ["Kai","1","0"],
+      ["Rin","25","85"],
+      ["Atlas","7","40"]
+    ],
+    starter:
+`# Game Character Profile
+
+# Input character details
+
+# Create a dictionary
+
+# Increase energy by 15
+
+# Print Character, Level and Updated energy`,
+    expected:v=>[
+      ["Character",v[0]],
+      ["Level",Number(v[1])],
+      ["Updated energy",Number(v[2])+15]
+    ],
+    visual:"data",
+    preview:["Character","Level","Updated energy"]
+  },
+
+  {
+    title:"Pop-up Café Order Calculator",
+    topic:"Dictionaries • Lookup + calculation",
+    description:"A student-run pop-up café needs a simple order calculator. Use a dictionary to store menu prices and calculate the cost of an order.",
+    steps:[
+      "Input the menu item and the quantity ordered.",
+      "Create a dictionary containing the menu items and their prices.",
+      "Look up the selected item's price using its key.",
+      "Calculate the total cost using the quantity.",
+      "Display the item price and total cost to 2 decimal places."
+    ],
+    rules:[
+      ["Iced Tea","S$2.50 each"],
+      ["Sandwich","S$4.00 each"],
+      ["Fruit Cup","S$3.00 each"],
+      ["Total cost","Item price × quantity"]
+    ],
+    concepts:["dictionary","{}","key lookup","float()","*"],
+    hint:"Use the menu item as the dictionary key to retrieve its price.",
+    inputs:[
+      choice("Menu item","Iced Tea",["Iced Tea","Sandwich","Fruit Cup"]),
+      field("Quantity","2","int",1,50)
+    ],
+    tests:[["Iced Tea","2"],["Sandwich","1"],["Fruit Cup","3"],["Iced Tea","5"]],
+    moneyLabels:["Item price","Total cost"],
+    starter:
+`# Pop-up Café Order Calculator
+
+# Input menu item and quantity
+
+# Create a menu dictionary
+
+# Look up the selected item's price
+
+# Calculate the total cost
+
+# Print Item price and Total cost`,
+    expected:v=>{
+      const menu={"Iced Tea":2.5,"Sandwich":4,"Fruit Cup":3};
+      const price=menu[v[0]];
+      return [
+        ["Item price",price],
+        ["Total cost",price*Number(v[1])]
+      ];
+    },
+    visual:"data",
+    preview:["Item price","Total cost"]
+  }
+
 ];
 
-let current=0;
+const TOTAL=challenges.length;
+
+/* =========================================
+   STATE AND NAVIGATION
+========================================= */
+
+let current=-1;
 let completed=new Set();
 let savedCode={};
-let pyodide=null;
-let pyodideLoading=null;
+let savedInputs={};
+let lastRun={};
+let running=false;
+let timers=[];
+let animationToken=0;
 
-const $=id=>document.getElementById(id);
+function schedule(fn,delay){
 
-function normalise(value){
- return String(value).trim().toLowerCase().replace(/\s+/g," ");
-}
-function updateProgress(){
- const count=completed.size;
- $("progressFill").style.width=(count/challenges.length*100)+"%";
- $("progressCount").textContent=count+" / "+challenges.length+" completed";
-}
-function renderDots(){
- $("challengeDots").innerHTML="";
- challenges.forEach((c,i)=>{
-  const b=document.createElement("button");
-  b.className="dot"+(i===current?" active":"")+(completed.has(i)?" done":"");
-  b.textContent=completed.has(i)?"✓":i+1;
-  b.title=c.title;
-  b.onclick=()=>goTo(i);
-  $("challengeDots").appendChild(b);
- });
-}
-function render(){
- const c=challenges[current];
- $("challengeNumber").textContent=`CHALLENGE ${String(current+1).padStart(2,"0")} / 06`;
- $("levelPill").textContent=c.level;
- $("challengeTitle").textContent=c.title;
- $("challengeDescription").textContent=c.description;
- $("challengeIcon").textContent=c.icon;
- $("challengeTask").innerHTML=c.task;
- $("sampleInput").textContent=c.sampleInput;
- $("sampleOutput").textContent=c.sampleOutput;
- $("codeEditor").value=savedCode[current]??c.starter;
- $("customInput").value=c.sampleInput;
- $("output").innerHTML='<span class="output-placeholder">Your program output will appear here...</span>';
- $("feedback").className="feedback";
- $("feedback").textContent="";
- $("prevBtn").disabled=current===0;
- $("prevBtn").style.opacity=current===0?".45":"1";
- $("nextBtn").textContent=current===challenges.length-1?"Finish →":"Next →";
- $("completion").style.display="none";
- renderDots();
- updateProgress();
-}
-function goTo(index){
- savedCode[current]=$("codeEditor").value;
- current=Math.max(0,Math.min(challenges.length-1,index));
- render();
-}
-$("prevBtn").onclick=()=>goTo(current-1);
-$("nextBtn").onclick=()=>{
- if(current<challenges.length-1)goTo(current+1);
- else if(completed.size===challenges.length){
-  $("completion").style.display="block";
-  $("challengePanel").style.opacity=".45";
- }
- else showFeedback("Complete all six challenges to finish!","info");
-};
-$("resetBtn").onclick=()=>{
- $("codeEditor").value=challenges[current].starter;
- savedCode[current]=challenges[current].starter;
- $("output").textContent="Code reset. Ready to try again!";
- $("feedback").className="feedback";
-};
-$("copyBtn").onclick=async()=>{
- try{
-  await navigator.clipboard.writeText($("codeEditor").value);
-  showFeedback("Code copied! You can paste it into your Python editor.","success");
- }catch(e){
-  $("codeEditor").select();
-  document.execCommand("copy");
-  showFeedback("Code copied!","success");
- }
-};
-$("codeEditor").addEventListener("keydown",e=>{
- if(e.key==="Tab"){
-  e.preventDefault();
-  const start=e.target.selectionStart,end=e.target.selectionEnd;
-  e.target.setRangeText("    ",start,end,"end");
- }
-});
-$("codeEditor").addEventListener("input",()=>savedCode[current]=$("codeEditor").value);
+  const token=animationToken;
 
-function showFeedback(message,type){
- $("feedback").textContent=message;
- $("feedback").className="feedback "+type;
-}
-async function getPyodide(){
- if(pyodide)return pyodide;
- if(!pyodideLoading){
-  pyodideLoading=loadPyodide();
- }
- pyodide=await pyodideLoading;
- return pyodide;
-}
-async function executePython(code,inputText){
- const py=await getPyodide();
- py.globals.set("USER_CODE",code);
- py.globals.set("INPUT_TEXT",inputText);
- const result=await py.runPythonAsync(`
-import builtins, sys, io, traceback
+  const timer=setTimeout(()=>{
 
-_original_input = builtins.input
-_original_stdout = sys.stdout
-_lines = INPUT_TEXT.splitlines()
-_position = 0
-_buffer = io.StringIO()
+    if(token===animationToken)fn();
 
-def _student_input(prompt=""):
-    global _position
-    if _position >= len(_lines):
-        raise EOFError("No more input values were provided.")
-    value = _lines[_position]
-    _position += 1
-    return value
+  },delay);
 
-try:
-    builtins.input = _student_input
-    sys.stdout = _buffer
-    _scope = {}
-    exec(compile(USER_CODE, "<student_code>", "exec"), _scope)
-    _result = _buffer.getvalue()
-    _error = ""
-except Exception:
-    _result = _buffer.getvalue()
-    _error = traceback.format_exc()
-finally:
-    builtins.input = _original_input
-    sys.stdout = _original_stdout
-
-(_result, _error)
-`);
- const output=result.get(0);
- const error=result.get(1);
- result.destroy();
- return {output,error};
+  timers.push(timer);
 }
-function outputsMatch(actual,expected){
- const a=normalise(actual);
- const b=normalise(expected);
- if(a===b)return true;
- const aLines=String(actual).trim().split(/\r?\n/);
- const bLines=String(expected).trim().split(/\r?\n/);
- if(aLines.length!==bLines.length)return false;
- return aLines.every((line,i)=>{
-  const x=line.trim(),y=bLines[i].trim();
-  if(x===y)return true;
-  const nx=Number(x),ny=Number(y);
-  return x!==""&&y!==""&&Number.isFinite(nx)&&Number.isFinite(ny)&&Math.abs(nx-ny)<0.000001;
- });
+
+function clearAnimation(){
+
+  animationToken++;
+
+  timers.forEach(clearTimeout);
+
+  timers=[];
 }
-async function runChallenge(){
- const button=$("runBtn");
- const code=$("codeEditor").value;
- const customInput=$("customInput").value;
- savedCode[current]=code;
- button.disabled=true;
- button.textContent="Running...";
- $("output").textContent="Running your Python code...";
- $("feedback").className="feedback";
- try{
-  const result=await executePython(code,customInput);
-  if(result.error){
-   $("output").textContent=result.output+(result.output?"\n":"")+result.error;
-   showFeedback("There is an error in your code. Check the message above and try again.","error");
-   return;
+
+function show(id){
+
+  document.querySelectorAll(".slide").forEach(el=>{
+    el.classList.remove("active");
+  });
+
+  $(id).classList.add("active");
+
+  updateNav();
+}
+
+function start(){
+
+  if(running)return;
+
+  current=0;
+
+  render();
+}
+
+function saveCurrent(){
+
+  if(current>=0&&current<TOTAL){
+
+    savedCode[current]=$("editor").value;
+
+    savedInputs[current]=getValues();
   }
-  $("output").textContent=result.output||"(No output)";
+}
+
+function nextChallenge(){
+
+  if(running||!completed.has(current))return;
+
+  saveCurrent();
+
+  current++;
+
+  render();
+}
+
+function previous(){
+
+  if(running||current<0)return;
+
+  saveCurrent();
+
+  current--;
+
+  render();
+}
+
+function forward(){
+
+  if(running)return;
+
+  if(current===-1){
+
+    start();
+
+  }else if(current<TOTAL){
+
+    nextChallenge();
+  }
+}
+
+function restart(){
+
+  if(running)return;
+
+  clearAnimation();
+
+  current=-1;
+
+  completed.clear();
+
+  savedCode={};
+  savedInputs={};
+  lastRun={};
+
+  show("intro");
+}
+
+function updateNav(){
+
+  $("progress").textContent=completed.size;
+
+  $("progressFill").style.width=
+    completed.size/TOTAL*100+"%";
+
+  $("prevBtn").disabled=running||current<0;
+
+  $("navNext").disabled=
+    running||
+    current>=TOTAL||
+    (current>=0&&!completed.has(current));
+
+  $("navInfo").textContent=
+    current<0
+      ?"Python Data Structures"
+      :current>=TOTAL
+        ?"Level Completed"
+        :`Challenge ${current+1} / ${TOTAL}`;
+
+  $("levelMap").replaceChildren();
+
+  challenges.forEach((c,i)=>{
+
+    const el=document.createElement("div");
+
+    el.className="level";
+
+    el.textContent=completed.has(i)?"✓":i+1;
+
+    if(completed.has(i))el.classList.add("done");
+
+    if(i===current)el.classList.add("current");
+
+    $("levelMap").append(el);
+  });
+}
+
+/* =========================================
+   INPUT HANDLING
+========================================= */
+
+function getValues(){
+
   const c=challenges[current];
-  let allPassed=true;
-  let failMessage="";
-  for(let i=0;i<c.tests.length;i++){
-   const test=c.tests[i];
-   const testResult=await executePython(code,test.input);
-   if(testResult.error||!outputsMatch(testResult.output,test.output)){
-    allPassed=false;
-    failMessage=`Your code ran, but Test ${i+1} did not match the expected result. Check your loop condition and variable updates.`;
-    break;
-   }
-  }
-  if(allPassed){
-   completed.add(current);
-   updateProgress();
-   renderDots();
-   showFeedback("Excellent! Your code passed all test cases. Challenge completed!","success");
-  }else{
-   showFeedback(failMessage,"info");
-  }
- }catch(error){
-  $("output").textContent=String(error);
-  showFeedback("The Python runner could not start. Check your internet connection and try again.","error");
- }finally{
-  button.disabled=false;
-  button.textContent="▶ Run & Test";
- }
+
+  if(!c)return [];
+
+  return c.inputs.map(
+    (_,i)=>$("input"+i).value.trim()
+  );
 }
-$("runBtn").onclick=runChallenge;
-function restartAll(){
- completed.clear();
- savedCode={};
- current=0;
- $("challengePanel").style.opacity="1";
- render();
+
+function validateInputs(c,values){
+
+  for(let i=0;i<c.inputs.length;i++){
+
+    const f=c.inputs[i];
+    const value=values[i];
+
+    if(f.type==="text"){
+      if(!value.trim()){
+        return f.label+": Enter some text.";
+      }
+      continue;
+    }
+
+    if(f.type==="choice"){
+
+      if(!f.options.includes(value)){
+
+        return "Choose a valid value for "+f.label;
+      }
+
+      continue;
+    }
+
+    const pattern=f.type==="int"
+      ?/^\+?\d+$/
+      :/^\+?(?:\d+\.?\d*|\.\d+)(?:e[+-]?\d+)?$/i;
+
+    if(!pattern.test(value)||
+       !Number.isFinite(num(value))){
+
+      return f.label+
+        (f.type==="int"
+          ?": Enter a whole number."
+          :": Enter a valid number.");
+    }
+
+    if(f.type==="int"&&
+       !Number.isSafeInteger(num(value))){
+
+      return f.label+": Enter a smaller number.";
+    }
+
+    if(num(value)<f.min||num(value)>f.max){
+
+      return `${f.label}: Enter a value from ${f.min} to ${f.max}.`;
+    }
+  }
+
+  return null;
 }
-render();
+
+function formatValue(value){
+
+  if(typeof value==="boolean"){
+
+    return value?"True":"False";
+  }
+
+  if(typeof value==="number"){
+
+    return String(Number(value.toPrecision(12)));
+  }
+
+  return String(value);
+}
+
+function displayValue(c,label,value){
+
+  if(typeof value==="number"&&
+     c.moneyLabels?.includes(label)){
+
+    return value.toFixed(2);
+  }
+
+  return formatValue(value);
+}
+
+function expectedText(c,values){
+
+  return c.expected(values).map(item=>{
+
+    if(typeof item==="string")return item;
+
+    const [label,value]=item;
+
+    return label+": "+displayValue(c,label,value);
+
+  }).join("\n");
+}
+
+function updateExpected(){
+
+  const c=challenges[current];
+
+  const values=getValues();
+
+  $("expectedOutput").textContent=
+    validateInputs(c,values)||
+    expectedText(c,values);
+}
+
+function renderInputs(){
+
+  const c=challenges[current];
+
+  $("inputGrid").replaceChildren();
+
+  c.inputs.forEach((f,i)=>{
+
+    const wrap=document.createElement("div");
+
+    wrap.className="input-field";
+
+    const label=document.createElement("label");
+
+    label.textContent=f.label;
+
+    label.htmlFor="input"+i;
+
+    let input;
+
+    if(f.type==="choice"){
+
+      input=document.createElement("select");
+
+      f.options.forEach(value=>{
+
+        const option=document.createElement("option");
+
+        option.value=value;
+
+        option.textContent=value;
+
+        input.append(option);
+      });
+
+    }else{
+
+      input=document.createElement("input");
+
+      input.type="text";
+
+      input.inputMode=
+        f.type==="int"?"numeric":"decimal";
+
+      input.maxLength=f.type==="text"?120:30;
+    }
+
+    input.id="input"+i;
+
+    input.value=savedInputs[current]?.[i]??f.value;
+
+    input.addEventListener("input",()=>{
+
+      savedInputs[current]=getValues();
+
+      updateExpected();
+
+      invalidate();
+    });
+
+    wrap.append(label,input);
+
+    $("inputGrid").append(wrap);
+  });
+
+  updateExpected();
+}
+
+/* =========================================
+   RENDER CHALLENGE
+========================================= */
+
+function render(){
+
+  clearAnimation();
+
+  if(current<0){
+
+    show("intro");
+
+    return;
+  }
+
+  if(current>=TOTAL){
+
+    if(completed.size!==TOTAL){
+
+      current=challenges.findIndex(
+        (_,i)=>!completed.has(i)
+      );
+
+      render();
+
+      return;
+    }
+
+    show("finish");
+
+    celebrate(180);
+
+    return;
+  }
+
+  const c=challenges[current];
+
+  $("counter").textContent=
+    `Challenge ${current+1} of ${TOTAL}`;
+
+  $("topic").textContent=c.topic;
+
+  $("challengeTitle").textContent=c.title;
+
+  $("task").textContent=c.description;
+
+  $("hint").textContent=c.hint;
+
+  $("steps").replaceChildren();
+
+  c.steps.forEach((step,i)=>{
+
+    const row=document.createElement("div");
+
+    row.className="step";
+
+    const number=document.createElement("span");
+
+    number.className="step-number";
+
+    number.textContent=i+1;
+
+    const text=document.createElement("span");
+
+    text.textContent=step;
+
+    row.append(number,text);
+
+    $("steps").append(row);
+  });
+
+  $("rules").replaceChildren();
+
+  c.rules.forEach(([label,value])=>{
+
+    const row=document.createElement("div");
+
+    row.className="rule-row";
+
+    const left=document.createElement("span");
+
+    const right=document.createElement("span");
+
+    left.textContent=label;
+
+    right.textContent=value;
+
+    row.append(left,right);
+
+    $("rules").append(row);
+  });
+
+  $("concepts").replaceChildren();
+
+  c.concepts.forEach(concept=>{
+
+    const span=document.createElement("span");
+
+    span.className="concept";
+
+    span.textContent=concept;
+
+    $("concepts").append(span);
+  });
+
+  $("editor").value=savedCode[current]??c.starter;
+
+  $("output").textContent=
+    lastRun[current]?.output||
+    "Output will appear here...";
+
+  $("feedback").textContent="";
+
+  $("feedback").className="feedback";
+
+  $("nextChallenge").disabled=!completed.has(current);
+
+  $("nextChallenge").textContent=
+    current===TOTAL-1
+      ?"Finish Challenges"
+      :"Next Challenge";
+
+  renderInputs();
+
+  show("challenge");
+
+  buildVisual();
+
+  if(completed.has(current)){
+
+    feedback("Challenge completed!",true);
+
+    animateExecution(lastRun[current]);
+  }
+}
+
+function invalidate(){
+
+  if(current<0||current>=TOTAL)return;
+
+  completed.delete(current);
+
+  delete lastRun[current];
+
+  $("nextChallenge").disabled=true;
+
+  $("feedback").textContent="";
+
+  $("output").textContent="Run your updated code.";
+
+  clearAnimation();
+
+  buildVisual();
+
+  updateNav();
+}
+
+function resetCode(){
+
+  if(running)return;
+
+  $("editor").value=challenges[current].starter;
+
+  savedCode[current]=$("editor").value;
+
+  invalidate();
+}
+
+async function copyCode(){
+
+  try{
+
+    await navigator.clipboard.writeText(
+      $("editor").value
+    );
+
+    feedback("Code copied!",true);
+
+  }catch{
+
+    $("editor").focus();
+
+    $("editor").select();
+
+    feedback("Press Ctrl+C or Cmd+C to copy.",true);
+  }
+}
+
+/* =========================================
+   VISUAL HELPERS
+========================================= */
+
+function visualHeader(title,icon){
+
+  return `
+    <div class="visual-header">
+      <span>${title}</span>
+      <i class="fa-solid ${icon}"></i>
+    </div>
+  `;
+}
+
+function card(label,id,icon,full=false){
+
+  return `
+    <div class="data-card ${full?"full":""}">
+
+      <i class="fa-solid ${icon}"></i>
+
+      <div class="data-label">${label}</div>
+
+      <div class="data-value" id="${id}">—</div>
+
+    </div>
+  `;
+}
+
+function booleanRow(label,id){
+
+  return `
+    <div class="bool-row">
+
+      <span>${label}</span>
+
+      <span class="bool-value" id="${id}">—</span>
+
+    </div>
+  `;
+}
+
+function resultBox(){
+
+  return `
+    <div class="result" id="resultBox">
+
+      <i class="fa-solid fa-hourglass-half"
+        id="resultIcon"></i>
+
+      <strong id="resultText">Awaiting result</strong>
+
+    </div>
+  `;
+}
+
+function setText(id,value){
+
+  if($(id)){
+
+    $(id).textContent=formatValue(value);
+  }
+}
+
+function note(message){
+
+  $("sceneNote").textContent=message;
+}
+
+function setBoolean(id,value){
+
+  const el=$(id);
+
+  if(!el)return;
+
+  el.textContent=value?"True":"False";
+
+  el.classList.remove("true","false");
+
+  el.classList.add(value?"true":"false");
+}
+
+function setResult(message,type="success",icon="fa-circle-check"){
+
+  const box=$("resultBox");
+
+  if(!box)return;
+
+  box.className="result "+type+" pop";
+
+  $("resultIcon").className="fa-solid "+icon;
+
+  setText("resultText",message);
+}
+
+function money(value){
+
+  return "$"+Number(value).toFixed(2);
+}
+
+function animateNumber(
+  id,target,duration=900,prefix="",suffix="",decimals=0
+){
+
+  const frames=30;
+
+  for(let i=1;i<=frames;i++){
+
+    schedule(()=>{
+
+      const progress=i/frames;
+
+      const eased=1-Math.pow(1-progress,3);
+
+      const value=target*eased;
+
+      setText(
+        id,
+        prefix+value.toFixed(decimals)+suffix
+      );
+
+    },duration*i/frames);
+  }
+}
+
+/* =========================================
+   APPLICATION PREVIEWS
+========================================= */
+
+function buildVisual(){
+
+  if(current<0||current>=TOTAL)return;
+
+  const c=challenges[current];
+  const fields=c.preview||[];
+  const cards=fields.map((label,i)=>`
+    <div class="data-card ${fields.length===1?"full":""}">
+      <i class="fa-solid fa-chart-simple"></i>
+      <div class="data-label">${label}</div>
+      <div class="data-value" id="previewValue${i}">—</div>
+    </div>
+  `).join("");
+
+  $("scene").innerHTML=`
+    ${visualHeader("DATA STRUCTURE WORKSPACE","fa-database")}
+    <div class="visual-grid">${cards}</div>
+    <div class="result" id="resultBox">
+      <i class="fa-solid fa-hourglass-half" id="resultIcon"></i>
+      <strong id="resultText">Waiting for your program</strong>
+    </div>
+  `;
+
+  note("Run your code to display the results.");
+}
+
+/* =========================================
+   OUTPUT ANIMATIONS
+========================================= */
+
+function animateExecution(record){
+
+  if(!record)return;
+
+  clearAnimation();
+  buildVisual();
+
+  const c=challenges[current];
+  const parsed=record.parsed||{};
+
+  (c.preview||[]).forEach((label,i)=>{
+    const value=parsed[label];
+    schedule(()=>{
+      setText("previewValue"+i,value===undefined?"—":value);
+    },180+i*180);
+  });
+
+  schedule(()=>{
+    setResult("Results generated successfully","success","fa-circle-check");
+    note("Your data structure solution produced the expected results.");
+  },500+(c.preview||[]).length*180);
+}
+
+function replay(){
+
+  if(running)return;
+
+  if(!lastRun[current]){
+
+    note("Complete the challenge to play its animation.");
+
+    return;
+  }
+
+  animateExecution(lastRun[current]);
+}
+
+/* =========================================
+   PYTHON EXECUTION ENGINE
+========================================= */
+
+const pythonSource=String.raw`
+import ast
+import io
+import json
+import contextlib
+
+def execute_challenge(payload):
+    code = payload["code"]
+    values = payload["inputs"]
+    output = io.StringIO()
+    consumed = 0
+
+    def fail(message):
+        return {
+            "ok": False,
+            "error": message,
+            "output": output.getvalue(),
+            "consumed": consumed
+        }
+
+    try:
+        tree = ast.parse(code)
+    except SyntaxError as e:
+        return fail(f"Syntax error on line {e.lineno}: {e.msg}")
+
+    allowed_nodes = {
+        "Module", "Expr", "Assign", "AugAssign", "AnnAssign",
+        "Name", "Load", "Store", "Del", "Constant", "Call",
+        "keyword", "BinOp", "UnaryOp", "BoolOp", "Compare",
+        "JoinedStr", "FormattedValue", "If", "IfExp",
+        "For", "While", "Break", "Continue", "Pass",
+        "Add", "Sub", "Mult", "Div", "FloorDiv", "Mod", "Pow",
+        "UAdd", "USub", "Eq", "NotEq", "Gt", "Lt", "GtE", "LtE",
+        "And", "Or", "Not", "In", "NotIn",
+        "List", "Tuple", "Dict", "Set", "Subscript", "Slice",
+        "Attribute", "ListComp", "SetComp", "DictComp",
+        "GeneratorExp", "comprehension"
+    }
+
+    allowed_calls = {
+        "print", "input", "int", "float", "str", "bool",
+        "round", "abs", "len", "sum", "min", "max", "sorted",
+        "range", "enumerate", "zip", "reversed", "list", "tuple",
+        "dict", "set", "any", "all", "map", "filter"
+    }
+
+    allowed_methods = {
+        "append", "extend", "insert", "remove", "pop", "clear",
+        "copy", "count", "index", "sort", "reverse", "split",
+        "strip", "lstrip", "rstrip", "join", "lower", "upper",
+        "title", "capitalize", "replace", "find", "startswith",
+        "endswith", "keys", "values", "items", "get", "update",
+        "setdefault"
+    }
+
+    nodes = list(ast.walk(tree))
+    for node in nodes:
+        node_name = type(node).__name__
+        if node_name not in allowed_nodes:
+            return fail(
+                "This Python feature is not supported in this activity: "
+                + node_name + ". Try using the data structure methods "
+                "and basic Python statements covered in class."
+            )
+        if isinstance(node, ast.Name) and node.id.startswith("__"):
+            return fail("Please use ordinary variable names.")
+        if isinstance(node, ast.Attribute):
+            if node.attr.startswith("_") or node.attr not in allowed_methods:
+                return fail("That attribute or method is not available here.")
+        if isinstance(node, ast.Call):
+            if isinstance(node.func, ast.Name):
+                if node.func.id not in allowed_calls:
+                    return fail(node.func.id + "() is not available in this activity.")
+            elif isinstance(node.func, ast.Attribute):
+                if node.func.attr not in allowed_methods:
+                    return fail("That method is not available in this activity.")
+            else:
+                return fail("Use the standard Python functions and methods for this activity.")
+
+    calls = [
+        node.func.id for node in nodes
+        if isinstance(node, ast.Call) and isinstance(node.func, ast.Name)
+    ]
+    if "print" not in calls:
+        return fail("Use print() to display your results.")
+    if calls.count("input") != len(values):
+        return fail(
+            "Use " + str(len(values)) +
+            " input() statement(s), in the order shown."
+        )
+
+    def custom_input(prompt=""):
+        nonlocal consumed
+        if consumed >= len(values):
+            raise ValueError("Your program requested too many inputs.")
+        value = str(values[consumed])
+        consumed += 1
+        return value
+
+    def limited_print(*args, sep=" ", end="\n"):
+        text = sep.join(str(x) for x in args) + end
+        if len(output.getvalue()) + len(text) > 12000:
+            raise ValueError("Your program produced too much output.")
+        output.write(text)
+
+    safe_builtins = {
+        "print": limited_print,
+        "input": custom_input,
+        "int": int, "float": float, "str": str, "bool": bool,
+        "round": round, "abs": abs, "len": len, "sum": sum,
+        "min": min, "max": max, "sorted": sorted, "range": range,
+        "enumerate": enumerate, "zip": zip, "reversed": reversed,
+        "list": list, "tuple": tuple, "dict": dict, "set": set,
+        "any": any, "all": all, "map": map, "filter": filter
+    }
+
+    environment = {"__builtins__": safe_builtins}
+    try:
+        compiled = compile(tree, "<student_code>", "exec")
+        with contextlib.redirect_stdout(output):
+            exec(compiled, environment, environment)
+    except Exception as e:
+        return fail(f"{type(e).__name__}: {str(e)}")
+
+    if consumed != len(values):
+        return fail("Your program did not use all the required inputs.")
+
+    return {
+        "ok": True,
+        "output": output.getvalue(),
+        "consumed": consumed
+    }
+
+_payload = json.loads(_challenge_payload)
+_result = execute_challenge(_payload)
+json.dumps(_result)
+`;
+
+/* =========================================
+   PYODIDE WEB WORKER
+========================================= */
+
+const workerSource=`
+importScripts(
+  "https://cdn.jsdelivr.net/pyodide/v0.27.7/full/pyodide.js"
+);
+
+const pythonSource=${JSON.stringify(pythonSource)};
+
+let pyodidePromise=null;
+
+self.onmessage=async function(event){
+
+  const data=event.data;
+
+  try{
+
+    if(!pyodidePromise){
+
+      pyodidePromise=loadPyodide({
+        indexURL:
+          "https://cdn.jsdelivr.net/pyodide/v0.27.7/full/"
+      });
+    }
+
+    const pyodide=await pyodidePromise;
+
+    pyodide.globals.set(
+      "_challenge_payload",
+      JSON.stringify(data.payload)
+    );
+
+    const result=await pyodide.runPythonAsync(
+      pythonSource
+    );
+
+    self.postMessage({
+      id:data.id,
+      result:JSON.parse(result)
+    });
+
+  }catch(error){
+
+    self.postMessage({
+      id:data.id,
+      engineError:String(error)
+    });
+  }
+};
+`;
+
+let pythonWorker=null;
+let workerURL=null;
+let requestId=0;
+
+function resetWorker(){
+
+  if(pythonWorker){
+
+    pythonWorker.terminate();
+
+    pythonWorker=null;
+  }
+
+  if(workerURL){
+
+    URL.revokeObjectURL(workerURL);
+
+    workerURL=null;
+  }
+}
+
+function ensureWorker(){
+
+  if(pythonWorker)return pythonWorker;
+
+  const blob=new Blob(
+    [workerSource],
+    {type:"application/javascript"}
+  );
+
+  workerURL=URL.createObjectURL(blob);
+
+  pythonWorker=new Worker(workerURL);
+
+  return pythonWorker;
+}
+
+function executePython(code,inputs,challenge){
+
+  return new Promise((resolve,reject)=>{
+
+    const worker=ensureWorker();
+
+    const id=++requestId;
+
+    let timeout;
+
+    function cleanup(){
+
+      clearTimeout(timeout);
+
+      worker.removeEventListener(
+        "message",onMessage
+      );
+
+      worker.removeEventListener(
+        "error",onError
+      );
+    }
+
+    function onMessage(event){
+
+      if(event.data.id!==id)return;
+
+      cleanup();
+
+      if(event.data.engineError){
+
+        resetWorker();
+
+        reject(
+          new Error(event.data.engineError)
+        );
+
+      }else{
+
+        resolve(event.data.result);
+      }
+    }
+
+    function onError(event){
+
+      cleanup();
+
+      resetWorker();
+
+      reject(
+        new Error(
+          event.message||
+          "Unable to load the Python engine."
+        )
+      );
+    }
+
+    worker.addEventListener(
+      "message",onMessage
+    );
+
+    worker.addEventListener(
+      "error",onError
+    );
+
+    timeout=setTimeout(()=>{
+
+      cleanup();
+
+      resetWorker();
+
+      reject(
+        new Error(
+          "Python execution timed out. Please try again."
+        )
+      );
+
+    },90000);
+
+    try{
+
+      worker.postMessage({
+
+        id,
+
+        payload:{
+
+          code,
+
+          inputs,
+
+          requirements:{
+
+            structure:challenge.structure,
+
+            minElif:challenge.minElif||0,
+
+            required:challenge.required||[]
+          }
+        }
+      });
+
+    }catch(error){
+
+      cleanup();
+
+      resetWorker();
+
+      reject(error);
+    }
+  });
+}
+
+/* =========================================
+   FLEXIBLE OUTPUT VALIDATION
+========================================= */
+
+function normalize(value){
+
+  return String(value)
+    .normalize("NFKC")
+    .replace(/\s+/g,"")
+    .toLowerCase();
+}
+
+function normalizeMessage(value){
+
+  return normalize(value)
+    .replace(/[.!]+$/g,"");
+}
+
+function numericEqual(actual,expected){
+
+  if(!Number.isFinite(actual)||
+     !Number.isFinite(expected)){
+
+    return false;
+  }
+
+  const tolerance=Math.max(
+    1e-9,
+    1e-12*Math.max(
+      Math.abs(actual),
+      Math.abs(expected)
+    )
+  );
+
+  return Math.abs(actual-expected)<=tolerance;
+}
+
+function validateOutput(result,challenge,values){
+
+  if(!result.ok){
+
+    return {
+      ok:false,
+      message:result.error||
+        "Your code could not be executed."
+    };
+  }
+
+  const expected=challenge.expected(values);
+
+  const actual=String(result.output||"")
+    .split(/\r?\n/)
+    .map(line=>line.trim())
+    .filter(line=>line.length>0);
+
+  if(actual.length!==expected.length){
+
+    return {
+
+      ok:false,
+
+      message:
+        `Expected ${expected.length} output line(s), `+
+        `but received ${actual.length}.`
+    };
+  }
+
+  const parsed={messages:[]};
+
+  for(let i=0;i<expected.length;i++){
+
+    const target=expected[i];
+
+    const line=actual[i];
+
+    /* Standalone messages */
+
+    if(typeof target==="string"){
+
+      if(
+        normalizeMessage(line)!==
+        normalizeMessage(target)
+      ){
+
+        return {
+
+          ok:false,
+
+          message:
+            `Line ${i+1}: Expected "${target}", `+
+            `but received "${line}".`
+        };
+      }
+
+      parsed.messages.push(target);
+
+      continue;
+    }
+
+    /* Label and value */
+
+    const [label,expectedValue]=target;
+
+    const compact=normalize(line);
+
+    const expectedLabel=normalize(label);
+
+    if(!compact.startsWith(expectedLabel)){
+
+      return {
+
+        ok:false,
+
+        message:
+          `Line ${i+1}: Print the label "${label}".`
+      };
+    }
+
+    let value=compact.slice(expectedLabel.length);
+
+    value=value.replace(/^[:=]/,"");
+
+    if(typeof expectedValue==="number"){
+
+      value=value.replace(/^(?:sgd|s\$|\$)/,"");
+
+      const numberPattern=
+        /^[+-]?(?:\d+\.?\d*|\.\d+)(?:e[+-]?\d+)?$/i;
+
+      if(!numberPattern.test(value)){
+
+        return {
+
+          ok:false,
+
+          message:
+            `"${label}" must contain a valid number.`
+        };
+      }
+
+      const actualNumber=Number(value);
+
+      if(!numericEqual(actualNumber,expectedValue)){
+
+        return {
+
+          ok:false,
+
+          message:
+            `${label}: Expected `+
+            `${displayValue(challenge,label,expectedValue)}, `+
+            `but received ${actualNumber}.`
+        };
+      }
+
+      parsed[label]=actualNumber;
+
+    }else{
+
+      if(
+        normalizeMessage(value)!==
+        normalizeMessage(expectedValue)
+      ){
+
+        return {
+
+          ok:false,
+
+          message:
+            `${label}: Expected "${expectedValue}".`
+        };
+      }
+
+      parsed[label]=expectedValue;
+    }
+  }
+
+  return {
+
+    ok:true,
+
+    parsed
+  };
+}
+
+/* =========================================
+   RUN AND CHECK CODE
+========================================= */
+
+function feedback(message,success){
+
+  $("feedback").textContent=message;
+
+  $("feedback").className=
+    "feedback "+(success?"good":"bad");
+}
+
+function celebrate(amount=100){
+
+  if(
+    window.matchMedia(
+      "(prefers-reduced-motion: reduce)"
+    ).matches
+  )return;
+
+  if(typeof window.confetti==="function"){
+
+    window.confetti({
+
+      particleCount:amount,
+
+      spread:85,
+
+      origin:{y:.65},
+
+      colors:[
+        "#5E48C4",
+        "#FFD071",
+        "#48C89A",
+        "#B7A8FF"
+      ]
+    });
+  }
+}
+
+function setBusy(busy){
+
+  running=busy;
+
+  $("runBtn").disabled=busy;
+
+  $("resetBtn").disabled=busy;
+
+  $("editor").readOnly=busy;
+
+  $("runBtn").innerHTML=busy
+    ?'<i class="fa-solid fa-spinner fa-spin"></i> Running...'
+    :'<i class="fa-solid fa-play"></i> Run Code';
+
+  document.querySelectorAll(
+    "#inputGrid input,#inputGrid select"
+  ).forEach(input=>{
+
+    input.disabled=busy;
+  });
+
+  $("nextChallenge").disabled=
+    busy||!completed.has(current);
+
+  updateNav();
+}
+
+function describeInputs(challenge,values){
+
+  return challenge.inputs.map((field,i)=>{
+
+    return field.label+": "+values[i];
+
+  }).join("\n");
+}
+
+async function runCode(){
+
+  if(running||current<0||current>=TOTAL)return;
+
+  const challenge=challenges[current];
+
+  const code=$("editor").value;
+
+  const values=getValues();
+
+  const inputError=validateInputs(
+    challenge,values
+  );
+
+  if(inputError){
+
+    feedback(inputError,false);
+
+    return;
+  }
+
+  if(!code.trim()){
+
+    feedback(
+      "Write your Python code first.",
+      false
+    );
+
+    return;
+  }
+
+  if(code.length>15000){
+
+    feedback(
+      "Please keep your solution under 15,000 characters.",
+      false
+    );
+
+    return;
+  }
+
+  saveCurrent();
+
+  invalidate();
+
+  setBusy(true);
+
+  $("output").textContent=
+    "Starting Python engine...";
+
+  note("Running your Python code.");
+
+  try{
+
+    /* Run the student's selected test inputs */
+
+    const visibleResult=await executePython(
+      code,values,challenge
+    );
+
+    $("output").textContent=
+      visibleResult.output||
+      "(No output)";
+
+    const visibleCheck=validateOutput(
+      visibleResult,challenge,values
+    );
+
+    if(!visibleCheck.ok){
+
+      feedback(
+        visibleCheck.message,
+        false
+      );
+
+      note("Update your code and try again.");
+
+      return;
+    }
+
+    /* Additional test cases */
+
+    const uniqueTests=[];
+
+    const seen=new Set([
+      JSON.stringify(values)
+    ]);
+
+    for(const test of challenge.tests){
+
+      const key=JSON.stringify(test);
+
+      if(!seen.has(key)){
+
+        seen.add(key);
+
+        uniqueTests.push(test);
+      }
+    }
+
+    let passed=1;
+
+    const totalTests=uniqueTests.length+1;
+
+    for(const test of uniqueTests){
+
+      feedback(
+        `Checking test cases: ${passed}/${totalTests}`,
+        true
+      );
+
+      const result=await executePython(
+        code,test,challenge
+      );
+
+      const check=validateOutput(
+        result,challenge,test
+      );
+
+      if(!check.ok){
+
+        feedback(
+          "Your code passed the displayed inputs, "+
+          "but another test case needs attention.\n\n"+
+          "Test inputs:\n"+
+          describeInputs(challenge,test)+
+          "\n\nExpected output:\n"+
+          expectedText(challenge,test)+
+          "\n\nYour output:\n"+
+          (result.output||"(No output)")+
+          "\n\n"+check.message,
+          false
+        );
+
+        note("Check how your code handles different inputs.");
+
+        return;
+      }
+
+      passed++;
+    }
+
+    /* All tests passed */
+
+    completed.add(current);
+
+    lastRun[current]={
+
+      values:[...values],
+
+      output:visibleResult.output,
+
+      parsed:visibleCheck.parsed
+    };
+
+    feedback(
+      `Excellent! All ${totalTests} test cases passed.`,
+      true
+    );
+
+    celebrate(110);
+
+    animateExecution(lastRun[current]);
+
+  }catch(error){
+
+    $("output").textContent=
+      "Python engine error.";
+
+    feedback(
+      "Unable to complete Python execution. "+
+      "Check your internet connection and try again.\n"+
+      error.message,
+      false
+    );
+
+    note("Python engine unavailable.");
+
+  }finally{
+
+    setBusy(false);
+  }
+}
+
+/* =========================================
+   PYTHON EDITOR CONTROLS
+========================================= */
+
+const editor=$("editor");
+
+editor.addEventListener("input",()=>{
+
+  if(running)return;
+
+  savedCode[current]=editor.value;
+
+  invalidate();
+});
+
+function replaceSelection(text){
+
+  const start=editor.selectionStart;
+
+  const end=editor.selectionEnd;
+
+  editor.setRangeText(
+    text,start,end,"end"
+  );
+
+  editor.dispatchEvent(
+    new Event("input")
+  );
+}
+
+editor.addEventListener("keydown",event=>{
+
+  if(running)return;
+
+  if(
+    event.key==="Enter"&&
+    (event.ctrlKey||event.metaKey)
+  ){
+
+    event.preventDefault();
+
+    runCode();
+
+    return;
+  }
+
+  const start=editor.selectionStart;
+
+  const end=editor.selectionEnd;
+
+  const value=editor.value;
+
+  if(event.key==="Tab"){
+
+    event.preventDefault();
+
+    if(event.shiftKey){
+
+      const lineStart=
+        value.lastIndexOf("\n",start-1)+1;
+
+      const prefix=value.slice(
+        lineStart,start
+      );
+
+      const leading=prefix.match(/^ {1,4}/);
+
+      if(leading){
+
+        const amount=leading[0].length;
+
+        editor.setRangeText(
+          "",
+          lineStart,
+          lineStart+amount,
+          "preserve"
+        );
+
+        editor.setSelectionRange(
+          Math.max(lineStart,start-amount),
+          Math.max(lineStart,end-amount)
+        );
+
+        editor.dispatchEvent(
+          new Event("input")
+        );
+      }
+
+    }else{
+
+      replaceSelection("    ");
+    }
+
+    return;
+  }
+
+  if(event.key==="Enter"){
+
+    event.preventDefault();
+
+    const lineStart=
+      value.lastIndexOf("\n",start-1)+1;
+
+    const currentLine=value.slice(
+      lineStart,start
+    );
+
+    let indent=
+      currentLine.match(/^\s*/)[0];
+
+    if(currentLine.trimEnd().endsWith(":")){
+
+      indent+="    ";
+    }
+
+    replaceSelection("\n"+indent);
+
+    return;
+  }
+
+  if(event.key==="Backspace"&&start===end){
+
+    const lineStart=
+      value.lastIndexOf("\n",start-1)+1;
+
+    const prefix=value.slice(
+      lineStart,start
+    );
+
+    if(/^ +$/.test(prefix)){
+
+      event.preventDefault();
+
+      const amount=
+        prefix.length%4||4;
+
+      editor.setRangeText(
+        "",
+        start-amount,
+        start,
+        "end"
+      );
+
+      editor.dispatchEvent(
+        new Event("input")
+      );
+    }
+  }
+});
+
+/* =========================================
+   KEYBOARD NAVIGATION
+========================================= */
+
+document.addEventListener("keydown",event=>{
+
+  if(running)return;
+
+  const tag=event.target?.tagName;
+
+  if(
+    ["INPUT","TEXTAREA","SELECT","BUTTON"]
+      .includes(tag)
+  )return;
+
+  if(event.key==="ArrowRight"){
+
+    event.preventDefault();
+
+    forward();
+  }
+
+  if(event.key==="ArrowLeft"){
+
+    event.preventDefault();
+
+    previous();
+  }
+});
+
+window.addEventListener("pagehide",resetWorker);
+
+updateNav();
+
 </script>
+
 </body>
 </html>
