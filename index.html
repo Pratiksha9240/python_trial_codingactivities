@@ -67,10 +67,7 @@ header{
   font-weight:800;
 }
 
-.brand-name{
-  font-size:15px;
-  font-weight:800;
-}
+.brand-name{font-size:15px;font-weight:800}
 
 .progress{
   min-width:155px;
@@ -153,13 +150,9 @@ h1 span{color:var(--purple)}
   transition:transform .2s;
 }
 
-.btn:not(:disabled):hover{
-  transform:translateY(-2px);
-}
-
+.btn:not(:disabled):hover{transform:translateY(-2px)}
 .primary{background:var(--purple);color:white}
 .yellow{background:var(--yellow);color:var(--ink)}
-
 .light{
   background:var(--ghost);
   color:var(--purple);
@@ -168,14 +161,14 @@ h1 span{color:var(--purple)}
 
 .hero{
   display:grid;
-  grid-template-columns:repeat(3,1fr);
-  gap:15px;
+  grid-template-columns:repeat(4,1fr);
+  gap:12px;
   width:min(850px,100%);
   margin:25px 0;
 }
 
 .hero-card{
-  min-height:125px;
+  min-height:105px;
   background:var(--ghost);
   border:2px solid var(--pale);
   border-radius:15px;
@@ -183,13 +176,14 @@ h1 span{color:var(--purple)}
   flex-direction:column;
   justify-content:center;
   align-items:center;
-  gap:13px;
+  gap:12px;
+  padding:12px;
   font-size:12px;
   font-weight:700;
 }
 
 .hero-card i{
-  font-size:34px;
+  font-size:29px;
   color:var(--purple);
   animation:float 3s ease-in-out infinite;
 }
@@ -206,9 +200,7 @@ h1 span{color:var(--purple)}
   gap:9px;
 }
 
-.topline,.bottom{
-  justify-content:space-between;
-}
+.topline,.bottom{justify-content:space-between}
 
 .workspace{
   display:grid;
@@ -287,13 +279,11 @@ h1 span{color:var(--purple)}
 
 .rule-row{
   display:grid;
-  grid-template-columns:1fr 1.3fr;
+  grid-template-columns:1.35fr 1fr;
   font-size:12px;
 }
 
-.rule-row:not(:last-child){
-  border-bottom:1px solid var(--pale);
-}
+.rule-row:not(:last-child){border-bottom:1px solid var(--pale)}
 
 .rule-row span{
   padding:10px 11px;
@@ -346,7 +336,7 @@ h1 span{color:var(--purple)}
 
 .editor{
   width:100%;
-  min-height:320px;
+  min-height:340px;
   resize:vertical;
   border:0;
   outline:0;
@@ -379,8 +369,7 @@ h1 span{color:var(--purple)}
   margin-bottom:5px;
 }
 
-.input-field input,
-.input-field select{
+.input-field input,.input-field select{
   width:100%;
   border:1px solid #C8C0E8;
   background:white;
@@ -411,7 +400,9 @@ h1 span{color:var(--purple)}
   line-height:1.6;
 }
 
-.actions{margin-top:11px}
+.actions{
+  margin-top:11px;
+}
 
 .output{
   background:var(--screen);
@@ -431,11 +422,10 @@ h1 span{color:var(--purple)}
   font-size:12px;
   font-weight:700;
   min-height:25px;
-  max-height:240px;
+  max-height:250px;
   overflow:auto;
   margin-top:9px;
   white-space:pre-wrap;
-  overflow-wrap:anywhere;
 }
 
 .good{color:var(--green)}
@@ -507,13 +497,12 @@ h1 span{color:var(--purple)}
   color:var(--purple);
 }
 
-/* APPLICATION VISUALS */
+/* DATA STRUCTURE VISUAL */
 
 .visual-header{
   display:flex;
   align-items:center;
   justify-content:space-between;
-  gap:10px;
   color:#A9B9D6;
   font-size:10px;
   font-weight:700;
@@ -525,14 +514,53 @@ h1 span{color:var(--purple)}
 
 .visual-header i{
   color:var(--yellow);
-  font-size:17px;
+  font-size:18px;
 }
 
-.visual-grid{
-  display:grid;
-  grid-template-columns:repeat(2,minmax(0,1fr));
-  gap:10px;
-  margin-top:12px;
+.structure-title{
+  color:#A9B9D6;
+  font-size:11px;
+  margin:15px 0 10px;
+}
+
+.structure-board{
+  display:flex;
+  flex-wrap:wrap;
+  gap:9px;
+  align-items:center;
+  min-height:100px;
+  padding:15px;
+  background:#1D2940;
+  border:1px solid #35445E;
+  border-radius:12px;
+}
+
+.structure-item{
+  background:#35445E;
+  color:#F3F6FF;
+  border:1px solid #61718F;
+  border-radius:9px;
+  padding:12px 14px;
+  font:12px "Fira Code",monospace;
+  animation:pop .5s ease both;
+  overflow-wrap:anywhere;
+}
+
+.structure-item.highlight{
+  background:#51452B;
+  color:#FFD071;
+  border-color:#FFD071;
+}
+
+.structure-item.key{
+  background:#3D326E;
+  border-color:#8977DD;
+  color:#DAD2FF;
+}
+
+.structure-arrow{
+  color:#FFD071;
+  font-size:18px;
 }
 
 .data-card{
@@ -541,7 +569,7 @@ h1 span{color:var(--purple)}
   border:1px solid #35445E;
   border-radius:10px;
   padding:13px;
-  min-height:90px;
+  flex:1;
 }
 
 .data-card i{
@@ -559,34 +587,36 @@ h1 span{color:var(--purple)}
 
 .data-value{
   color:#F3F6FF;
-  font-size:21px;
+  font-size:18px;
   font-weight:700;
   overflow-wrap:anywhere;
 }
 
-.data-card.full{
-  grid-column:1/-1;
+.visual-grid{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:10px;
+  margin:12px 0;
 }
 
 .result{
   text-align:center;
-  padding:18px;
+  padding:17px;
   border:2px solid #35445E;
   background:#1D2940;
   border-radius:12px;
   margin-top:13px;
   color:white;
-  transition:background .4s,border-color .4s;
 }
 
 .result i{
   display:block;
-  font-size:30px;
+  font-size:28px;
   color:#A9B9D6;
-  margin-bottom:10px;
+  margin-bottom:9px;
 }
 
-.result strong{font-size:19px}
+.result strong{font-size:18px}
 
 .result.success{
   background:#194C3E;
@@ -602,97 +632,11 @@ h1 span{color:var(--purple)}
 
 .result.warning i{color:#FFD071}
 
-.result.failure{
-  background:#542B39;
-  border-color:#C74B57;
-}
-
-.result.failure i{color:#FFB2BA}
-
-.scene svg{
-  display:block;
-  width:100%;
-  height:auto;
-}
-
-.bool-row{
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  gap:10px;
-  background:#1D2940;
-  border:1px solid #35445E;
-  padding:12px;
-  margin:8px 0;
-  border-radius:8px;
-  color:white;
-  font-size:11px;
-  font-weight:600;
-}
-
-.bool-value{
-  color:#A9B9D6;
-  background:#35445E;
-  padding:5px 12px;
-  border-radius:6px;
-  font-family:"Fira Code",monospace;
-}
-
-.bool-value.true{
-  background:#194C3E;
-  color:#85F1BC;
-}
-
-.bool-value.false{
-  background:#542B39;
-  color:#FFB2BA;
-}
-
-.pop{
-  animation:pop .45s ease both;
-}
+.pop{animation:pop .5s ease both}
 
 @keyframes pop{
-  0%{opacity:0;transform:scale(.85)}
-  100%{opacity:1;transform:scale(1)}
-}
-
-#parcelBox,
-#parcelTruck,
-#libraryBook,
-#museumTicket,
-#recycleBottle{
-  transition:transform 1.2s ease,opacity .6s ease;
-}
-
-.weather-drop{
-  opacity:0;
-  animation:rainfall .9s linear infinite;
-}
-
-@keyframes rainfall{
-  from{transform:translateY(-15px)}
-  to{transform:translateY(35px)}
-}
-
-.weather-sun,.weather-cloud{
-  transition:opacity .6s ease;
-}
-
-.competition-cell{
-  fill:#334155;
-  stroke:#64748B;
-  stroke-width:2;
-  transition:fill .4s ease;
-}
-
-.competition-cell.solved{
-  fill:#19855A;
-  stroke:#85F1BC;
-}
-
-.recycle-level{
-  transition:height 1.2s ease,y 1.2s ease;
+  from{opacity:0;transform:scale(.85)}
+  to{opacity:1;transform:scale(1)}
 }
 
 @media(max-width:900px){
@@ -738,54 +682,40 @@ h1 span{color:var(--purple)}
 
 <section id="intro" class="slide center active">
 
-  <span class="tag">PYTHON DEVELOPMENT • DATA STRUCTURES</span>
+  <span class="tag">PYTHON DEVELOPMENT • LEVEL 4</span>
 
-  <h1>Organise. Store. <span>Explore.</span></h1>
+  <h1>Organise <span>Your Data.</span></h1>
 
   <p class="subtitle">
-    Solve practical problems using lists, tuples and dictionaries.
+    Build useful programs using Python data structures.
   </p>
 
   <div class="hero">
-
     <div class="hero-card">
-      <i class="fa-solid fa-list-check"></i>
-      Equipment Checklists
+      <i class="fa-solid fa-list"></i>
+      Lists
     </div>
-
     <div class="hero-card">
-      <i class="fa-solid fa-stopwatch"></i>
-      Sports Results
+      <i class="fa-solid fa-layer-group"></i>
+      Tuples
     </div>
-
     <div class="hero-card">
-      <i class="fa-solid fa-palette"></i>
-      Exhibition Votes
+      <i class="fa-solid fa-book"></i>
+      Dictionaries
     </div>
-
     <div class="hero-card">
-      <i class="fa-solid fa-book-open"></i>
-      Book Swaps
+      <i class="fa-solid fa-database"></i>
+      Data Management
     </div>
-
-    <div class="hero-card">
-      <i class="fa-solid fa-location-dot"></i>
-      Location Records
-    </div>
-
-    <div class="hero-card">
-      <i class="fa-solid fa-gamepad"></i>
-      Game Profiles
-    </div>
-
   </div>
 
   <div class="concepts">
-    <span class="concept">Lists</span>
-    <span class="concept">Tuples</span>
-    <span class="concept">Dictionaries</span>
-    <span class="concept">Indexing</span>
-    <span class="concept">Methods</span>
+    <span class="concept">list</span>
+    <span class="concept">append()</span>
+    <span class="concept">indexing</span>
+    <span class="concept">tuple</span>
+    <span class="concept">dict</span>
+    <span class="concept">key-value</span>
   </div>
 
   <button class="btn yellow" onclick="start()">
@@ -819,22 +749,17 @@ h1 span{color:var(--purple)}
       <div class="panel-label">Application Preview</div>
 
       <div class="visual">
-
         <div class="scene" id="scene"></div>
-
         <div class="scene-note" id="sceneNote">
           Run your code to generate the output.
         </div>
-
       </div>
 
       <div class="actions">
-
         <button class="btn light" onclick="replay()">
           <i class="fa-solid fa-rotate-right"></i>
           Replay Animation
         </button>
-
       </div>
 
     </div>
@@ -844,21 +769,17 @@ h1 span{color:var(--purple)}
       <div class="panel-label">Python Editor</div>
 
       <textarea id="editor" class="editor"
-        aria-label="Python code editor"
         spellcheck="false"
         autocomplete="off"
         autocapitalize="off"></textarea>
 
       <div class="input-area">
-
         <div class="panel-label">Test Inputs</div>
-
         <div class="input-grid" id="inputGrid"></div>
 
         <div class="small-note">
           Values are supplied to input() in the displayed order.
         </div>
-
       </div>
 
       <div class="expected-box">
@@ -868,14 +789,14 @@ h1 span{color:var(--purple)}
 
       <div class="actions">
 
-        <button class="btn primary" id="runBtn"
-          onclick="runCode()">
+        <button class="btn primary" id="runBtn" onclick="runCode()">
           <i class="fa-solid fa-play"></i>
           Run Code
         </button>
 
-        <button class="btn light" id="resetBtn"
-          onclick="resetCode()">Reset</button>
+        <button class="btn light" id="resetBtn" onclick="resetCode()">
+          Reset
+        </button>
 
         <button class="btn light" onclick="copyCode()">
           <i class="fa-solid fa-copy"></i>
@@ -888,8 +809,7 @@ h1 span{color:var(--purple)}
         Output will appear here...
       </div>
 
-      <div class="feedback" id="feedback"
-        aria-live="polite"></div>
+      <div class="feedback" id="feedback" aria-live="polite"></div>
 
     </div>
 
@@ -910,9 +830,9 @@ h1 span{color:var(--purple)}
 
 <section id="finish" class="slide center">
 
-  <span class="tag">DATA STRUCTURES COMPLETED</span>
+  <span class="tag">LEVEL 4 COMPLETED</span>
 
-  <h1>Python <span>Data Explorer!</span></h1>
+  <h1>Python <span>Data Expert!</span></h1>
 
   <div style="font-size:85px;color:#FFD071;margin:20px">
     <i class="fa-solid fa-trophy"></i>
@@ -939,8 +859,7 @@ h1 span{color:var(--purple)}
 
 <div class="navigation">
 
-  <button class="nav-btn" id="prevBtn"
-    onclick="previous()" disabled>
+  <button class="nav-btn" id="prevBtn" onclick="previous()" disabled>
     <i class="fa-solid fa-arrow-left"></i>
     Previous
   </button>
@@ -956,415 +875,611 @@ h1 span{color:var(--purple)}
 <script>
 "use strict";
 
-const $ = id => document.getElementById(id);
-const num = Number;
+const $=id=>document.getElementById(id);
+const num=Number;
 
-const field = (label,value,type="float",min=0,max=100000) => ({
-  label,value:String(value),type,min,max
+const field=(label,value,type="text")=>({
+  label,value:String(value),type
 });
 
-const choice = (label,value,options) => ({
-  label,value,type:"choice",options
-});
+const challenges=[
 
 /* =========================================
-   CHALLENGE DATA
+   LISTS — CHALLENGES 1–4
 ========================================= */
 
-const challenges = [
+/* CHALLENGE 1 */
 
-  {
-    title:"Robotics Team Equipment Checklist",
-    topic:"Lists • Creating + append()",
-    description:"A school robotics team is preparing for a competition. Create a checklist of the equipment packed for the team.",
-    steps:[
-      "Input the equipment names separated by commas.",
-      "Convert the input into a list.",
-      "Add \"Spare Batteries\" to the end of the list.",
-      "Display the number of items, the final item and the equipment names."
-    ],
-    rules:[
-      ["Starting equipment","Items supplied by the user"],
-      ["New item","Spare Batteries"],
-      ["Equipment display","Separate names with commas"]
-    ],
-    concepts:["list","split()","append()","len()"],
-    hint:"Use split(',') to create a list from the input, then append the extra item.",
-    inputs:[field("Equipment names (comma-separated)","Laptop,Controller,Wire Kit","text")],
-    tests:[
-      ["Laptop,Controller,Wire Kit"],
-      ["Microcontroller,Motor,Sensor"],
-      ["Laptop"],
-      ["Battery Pack,LEDs,Resistors,USB Cable"]
-    ],
-    starter:
-`# Robotics Team Equipment Checklist
+{
+  title:"Reading Tracker",
+  short:"Reading Tracker",
+  icon:"fa-book-open",
 
-# Input equipment names
+  topic:"Lists",
 
-# Create a list
+  description:
+    "Create a reading tracker that stores the names of three books.",
 
-# Add Spare Batteries
+  steps:[
+    "Input the names of three books.",
+    "Store all three book names in a list called books.",
+    "Display the complete reading list.",
+    "Print the name of the first book."
+  ],
 
-# Print Item count, Final item and Equipment`,
-    expected:v=>{
-      const items=v[0].split(",").map(x=>x.trim()).filter(Boolean);
-      items.push("Spare Batteries");
-      return [
-        ["Item count",items.length],
-        ["Final item",items[items.length-1]],
-        ["Equipment",items.join(", ")]
-      ];
-    },
-    visual:"data",
-    preview:["Item count","Final item","Equipment"]
+  rules:[
+    ["Data structure","List"],
+    ["Variable name","books"],
+    ["First book","Index 0"]
+  ],
+
+  concepts:["list","input()","print()","indexing"],
+
+  requiredNodes:["List","Subscript"],
+
+  hint:"Create one list containing all three book names.",
+
+  inputs:[
+    field("Book 1","The Hobbit"),
+    field("Book 2","Harry Potter"),
+    field("Book 3","Matilda")
+  ],
+
+  tests:[
+    ["The Hobbit","Harry Potter","Matilda"],
+    ["Atomic Habits","Deep Work","Ikigai"],
+    ["Dune","Foundation","The Martian"],
+    ["Python Basics","Coding World","Data Science"],
+    ["The Alchemist","Wings of Fire","Wonder"]
+  ],
+
+  starter:
+`# Reading Tracker
+
+# Input three book names
+
+# Create a list called books
+
+# Print the complete reading list
+
+# Print the first book
+`,
+
+  expected:v=>[
+    "Reading list: "+v.join(", "),
+    "First book: "+v[0]
+  ],
+
+  visual:"list",
+  visualTitle:"READING TRACKER",
+  visualIcon:"fa-book-open",
+  visualLabels:["Book 1","Book 2","Book 3"]
+},
+
+/* CHALLENGE 2 */
+
+{
+  title:"Cafe Order Manager",
+  short:"Cafe Order",
+  icon:"fa-mug-hot",
+
+  topic:"Lists + len()",
+
+  description:
+    "Create a cafe order manager that stores customer orders and counts the number of items.",
+
+  steps:[
+    "Input three food items ordered by a customer.",
+    "Store the items in a list called order.",
+    "Display all the ordered items.",
+    "Use len() to calculate the number of items."
+  ],
+
+  rules:[
+    ["Data structure","List"],
+    ["Variable name","order"],
+    ["Count","len(order)"]
+  ],
+
+  concepts:["list","len()","input()","print()"],
+
+  requiredNodes:["List","Call"],
+
+  hint:"Use len() to find how many items are in the order.",
+
+  inputs:[
+    field("First item","Sandwich"),
+    field("Second item","Coffee"),
+    field("Third item","Muffin")
+  ],
+
+  tests:[
+    ["Sandwich","Coffee","Muffin"],
+    ["Pizza","Juice","Cookie"],
+    ["Burger","Fries","Milkshake"],
+    ["Tea","Toast","Cake"],
+    ["Pasta","Water","Salad"]
+  ],
+
+  starter:
+`# Cafe Order Manager
+
+# Input three food items
+
+# Create a list called order
+
+# Print all ordered items
+
+# Print the number of items
+`,
+
+  expected:v=>[
+    "Order: "+v.join(", "),
+    "Number of items: 3"
+  ],
+
+  visual:"list",
+  visualTitle:"CAFE ORDER",
+  visualIcon:"fa-mug-hot",
+  visualLabels:["Order 1","Order 2","Order 3"]
+},
+
+/* CHALLENGE 3 */
+
+{
+  title:"Game Scoreboard",
+  short:"Game Scores",
+  icon:"fa-gamepad",
+
+  topic:"Lists + Arithmetic",
+
+  description:
+    "Create a scoreboard that stores three game scores and calculates the player's total score.",
+
+  steps:[
+    "Input three game scores.",
+    "Convert each score into an integer.",
+    "Store the scores in a list called scores.",
+    "Calculate the total using the list values.",
+    "Print the scores and total."
+  ],
+
+  rules:[
+    ["Data structure","List"],
+    ["Variable name","scores"],
+    ["Total","Addition (+)"]
+  ],
+
+  concepts:["list","int()","indexing","+","print()"],
+
+  requiredNodes:["List","Subscript","Add"],
+
+  hint:"Access each score using its index and add the three values.",
+
+  inputs:[
+    field("Game 1 score","120","int"),
+    field("Game 2 score","150","int"),
+    field("Game 3 score","180","int")
+  ],
+
+  tests:[
+    ["120","150","180"],
+    ["50","75","100"],
+    ["200","250","300"],
+    ["10","20","30"],
+    ["450","350","200"]
+  ],
+
+  starter:
+`# Game Scoreboard
+
+# Input three scores
+
+# Convert scores into integers
+
+# Create a list called scores
+
+# Calculate the total score
+
+# Print scores and total
+`,
+
+  expected:v=>{
+    const scores=v.map(Number);
+    return [
+      "Scores: "+scores.join(", "),
+      "Total score: "+scores.reduce((a,b)=>a+b,0)
+    ];
   },
 
-  {
-    title:"Sports Day Lap Time Analyser",
-    topic:"Lists • max() + min() + sum()",
-    description:"A coach has recorded the lap times of a runner during practice. Build a small analyser to summarise the results.",
-    steps:[
-      "Input the lap times in seconds, separated by commas.",
-      "Store the times in a list of numbers.",
-      "Find the fastest time, slowest time and average time.",
-      "Display all three results to 2 decimal places."
-    ],
-    rules:[
-      ["Fastest time","Smallest lap time"],
-      ["Slowest time","Largest lap time"],
-      ["Average time","Total of times ÷ number of times"]
-    ],
-    concepts:["list","split()","float()","min()","max()","sum()"],
-    hint:"Convert each time to a number before calculating the results.",
-    inputs:[field("Lap times (seconds)","68.5,65.2,70.1,66.8","text")],
-    tests:[
-      ["68.5,65.2,70.1,66.8"],
-      ["52,49.5,51"],
-      ["80.25,79.75"],
-      ["61,60,59,58,57"]
-    ],
-    starter:
-`# Sports Day Lap Time Analyser
+  visual:"list",
+  visualTitle:"GAME SCOREBOARD",
+  visualIcon:"fa-trophy",
+  visualLabels:["Game 1","Game 2","Game 3"],
+  numeric:true
+},
 
-# Input lap times
+/* CHALLENGE 4 */
 
-# Create a list of numbers
+{
+  title:"Travel Packing List",
+  short:"Packing List",
+  icon:"fa-suitcase",
 
-# Calculate fastest, slowest and average times
+  topic:"Lists + append()",
 
-# Print Fastest time, Slowest time and Average time`,
-    expected:v=>{
-      const times=v[0].split(",").map(x=>Number(x.trim()));
-      return [
-        ["Fastest time",Math.min(...times)],
-        ["Slowest time",Math.max(...times)],
-        ["Average time",Number((times.reduce((a,b)=>a+b,0)/times.length).toFixed(2))]
-      ];
-    },
-    visual:"data",
-    preview:["Fastest time","Slowest time","Average time"]
+  description:
+    "Create a packing list for a trip. Add a new item to the existing list before displaying the final list.",
+
+  steps:[
+    "Input four items you want to pack.",
+    "Store the items in a list called packing_list.",
+    "Input one more item.",
+    "Use append() to add the new item to the list.",
+    "Print the updated list and its last item."
+  ],
+
+  rules:[
+    ["Data structure","List"],
+    ["Variable name","packing_list"],
+    ["Add an item","append()"],
+    ["Last item","Index -1"]
+  ],
+
+  concepts:["list","append()","indexing","input()"],
+
+  requiredNodes:["List","Attribute","Subscript"],
+
+  hint:"Use append() to add the fifth item to your existing list.",
+
+  inputs:[
+    field("Item 1","Clothes"),
+    field("Item 2","Shoes"),
+    field("Item 3","Camera"),
+    field("Item 4","Charger"),
+    field("New item","Headphones")
+  ],
+
+  tests:[
+    ["Clothes","Shoes","Camera","Charger","Headphones"],
+    ["Passport","Wallet","Phone","Watch","Sunglasses"],
+    ["Notebook","Pen","Laptop","Mouse","Adapter"],
+    ["Towel","Soap","Brush","Bottle","Sunscreen"],
+    ["Jacket","Jeans","Socks","Cap","Umbrella"]
+  ],
+
+  starter:
+`# Travel Packing List
+
+# Input four packing items
+
+# Create a list called packing_list
+
+# Input one more item
+
+# Add the new item using append()
+
+# Print the updated list
+
+# Print the last item
+`,
+
+  expected:v=>[
+    "Packing list: "+v.join(", "),
+    "Last item: "+v[4]
+  ],
+
+  visual:"list",
+  visualTitle:"TRAVEL PACKING",
+  visualIcon:"fa-suitcase",
+  visualLabels:["Item 1","Item 2","Item 3","Item 4","New item"]
+},
+
+/* =========================================
+   TUPLES — CHALLENGES 5–6
+========================================= */
+
+/* CHALLENGE 5 */
+
+{
+  title:"3D Location Tracker",
+  short:"3D Coordinates",
+  icon:"fa-location-dot",
+
+  topic:"Tuples + Indexing",
+
+  description:
+    "Create a 3D location tracker that stores the X, Y and Z coordinates of a location.",
+
+  steps:[
+    "Input the X, Y and Z coordinates.",
+    "Convert the values into numbers.",
+    "Store the coordinates in a tuple called coordinates.",
+    "Print the complete tuple.",
+    "Access and print each coordinate using its index."
+  ],
+
+  rules:[
+    ["Data structure","Tuple"],
+    ["Variable name","coordinates"],
+    ["X coordinate","Index 0"],
+    ["Y coordinate","Index 1"],
+    ["Z coordinate","Index 2"]
+  ],
+
+  concepts:["tuple","float()","indexing","print()"],
+
+  requiredNodes:["Tuple","Subscript"],
+
+  hint:"Store all three coordinates together in one tuple.",
+
+  inputs:[
+    field("X coordinate","10.5","float"),
+    field("Y coordinate","20.5","float"),
+    field("Z coordinate","30.5","float")
+  ],
+
+  tests:[
+    ["10.5","20.5","30.5"],
+    ["0","0","0"],
+    ["15","25","35"],
+    ["-5.5","10.25","8"],
+    ["100.5","200.5","300.5"]
+  ],
+
+  starter:
+`# 3D Location Tracker
+
+# Input X, Y and Z coordinates
+
+# Convert them into numbers
+
+# Create a tuple called coordinates
+
+# Print the complete tuple
+
+# Print each coordinate using indexing
+`,
+
+  expected:v=>{
+    const a=v.map(Number);
+    return [
+      "Coordinates: "+a.join(", "),
+      "X coordinate: "+a[0],
+      "Y coordinate: "+a[1],
+      "Z coordinate: "+a[2]
+    ];
   },
 
-  {
-    title:"Book Swap Queue Manager",
-    topic:"Lists • insert() + remove()",
-    description:"Students are organising a book swap. Manage the list of books waiting to be collected.",
-    steps:[
-      "Input the book titles currently in the queue, separated by commas.",
-      "Input the title of a newly added book.",
-      "Input the title of the book that has been collected.",
-      "Add the new title to the list and remove the collected title.",
-      "Display the updated queue and the number of books remaining."
-    ],
-    rules:[
-      ["New book","Add to the end of the queue"],
-      ["Collected book","Remove the matching title"],
-      ["Updated queue","Display titles separated by commas"]
-    ],
-    concepts:["list","split()","append()","remove()","len()"],
-    hint:"Append the new title, then remove the collected title from the list.",
-    inputs:[
-      field("Current books (comma-separated)","The Wild Robot,Wonder,The Hobbit","text"),
-      field("New book title","The Giver","text"),
-      field("Collected book title","Wonder","text")
-    ],
-    tests:[
-      ["The Wild Robot,Wonder,The Hobbit","The Giver","Wonder"],
-      ["Dune,Matilda,Coraline","The Maze Runner","Dune"],
-      ["Book A,Book B","Book C","Book B"],
-      ["The Hobbit","A New World","The Hobbit"]
-    ],
-    starter:
-`# Book Swap Queue Manager
+  visual:"tuple",
+  visualTitle:"3D LOCATION TRACKER",
+  visualIcon:"fa-location-dot",
+  visualLabels:["X","Y","Z"],
+  numeric:true
+},
 
-# Input current book titles
+/* CHALLENGE 6 */
 
-# Create a list
+{
+  title:"Event Information System",
+  short:"Event Details",
+  icon:"fa-calendar-days",
 
-# Input the new book and collected book
+  topic:"Tuples + Unpacking",
 
-# Update the list
+  description:
+    "Create an event information system that stores event details together and assigns the tuple values to separate variables.",
 
-# Print Updated queue and Books remaining`,
-    expected:v=>{
-      const books=v[0].split(",").map(x=>x.trim()).filter(Boolean);
-      books.push(v[1].trim());
-      const index=books.indexOf(v[2].trim());
-      if(index>=0) books.splice(index,1);
-      return [
-        ["Updated queue",books.join(", ")],
-        ["Books remaining",books.length]
-      ];
-    },
-    visual:"data",
-    preview:["Updated queue","Books remaining"]
-  },
+  steps:[
+    "Input the event name, venue and duration.",
+    "Convert the duration into an integer.",
+    "Store all three values in a tuple called event.",
+    "Unpack the tuple into event_name, venue and duration.",
+    "Print each event detail."
+  ],
 
-  {
-    title:"Art Exhibition Vote Counter",
-    topic:"Lists • count() + index()",
-    description:"Visitors at a school art exhibition vote for their favourite artwork. Create a program that analyses the votes.",
-    steps:[
-      "Input the artwork votes separated by commas.",
-      "Input the artwork title you want to analyse.",
-      "Store the votes in a list.",
-      "Count how many times the selected artwork appears.",
-      "Display the vote count and the position of its first vote (starting from 0)."
-    ],
-    rules:[
-      ["Vote count","Number of matching votes"],
-      ["First vote position","Index of the first matching vote"],
-      ["If no vote matches","Display -1 for the position"]
-    ],
-    concepts:["list","split()","count()","index()","if"],
-    hint:"Use count() to count matching votes and index() to find the first matching position.",
-    inputs:[
-      field("Votes (comma-separated)","Ocean,City,Forest,Ocean,Space,Ocean","text"),
-      field("Artwork to analyse","Ocean","text")
-    ],
-    tests:[
-      ["Ocean,City,Forest,Ocean,Space,Ocean","Ocean"],
-      ["Portrait,Landscape,Portrait","Landscape"],
-      ["Robots,Space,Robots,Space","Nature"],
-      ["A,B,C,A,B","A"]
-    ],
-    starter:
-`# Art Exhibition Vote Counter
+  rules:[
+    ["Data structure","Tuple"],
+    ["Variable name","event"],
+    ["Unpacking","Three variables"],
+    ["Output","Event details"]
+  ],
 
-# Input the votes and artwork to analyse
+  concepts:["tuple","unpacking","assignment","int()"],
 
-# Create a list of votes
+  requiredNodes:["Tuple","Assign"],
 
-# Count the selected artwork
+  hint:"Assign the three tuple values to three separate variables.",
 
-# Find the first position, if it exists
+  inputs:[
+    field("Event name","Tech Fest"),
+    field("Venue","Main Auditorium"),
+    field("Duration (hours)","5","int")
+  ],
 
-# Print Vote count and First vote position`,
-    expected:v=>{
-      const votes=v[0].split(",").map(x=>x.trim());
-      const selected=v[1].trim();
-      return [
-        ["Vote count",votes.filter(x=>x===selected).length],
-        ["First vote position",votes.indexOf(selected)]
-      ];
-    },
-    visual:"data",
-    preview:["Vote count","First vote position"]
-  },
+  tests:[
+    ["Tech Fest","Main Auditorium","5"],
+    ["Science Fair","School Hall","3"],
+    ["Music Night","Open Ground","4"],
+    ["Coding Competition","Lab 2","6"],
+    ["Art Exhibition","Gallery","2"]
+  ],
 
-  {
-    title:"Match Score Snapshot",
-    topic:"Tuples • Creating + unpacking",
-    description:"A school esports team records the final score of a match. Store the two scores together as one fixed record.",
-    steps:[
-      "Input your team's score and the opponent's score.",
-      "Store both scores in a tuple.",
-      "Unpack the tuple into two separate variables.",
-      "Display your team's score, the opponent's score and the total score."
-    ],
-    rules:[
-      ["Score record","(your score, opponent score)"],
-      ["Total score","Add both scores"],
-      ["Scores","Whole numbers"]
-    ],
-    concepts:["tuple","()","unpacking","int()"],
-    hint:"Create a tuple with both scores, then unpack it into two variables.",
-    inputs:[
-      field("Your team's score","4","int",0,999),
-      field("Opponent's score","2","int",0,999)
-    ],
-    tests:[["4","2"],["0","0"],["3","5"],["10","7"]],
-    starter:
-`# Match Score Snapshot
+  starter:
+`# Event Information System
 
-# Input both scores
+# Input event name, venue and duration
 
-# Store the scores in a tuple
+# Create a tuple called event
 
-# Unpack the tuple
+# Unpack the tuple into three variables
 
-# Print Your score, Opponent score and Total score`,
-    expected:v=>{
-      const a=Number(v[0]),b=Number(v[1]);
-      return [
-        ["Your score",a],
-        ["Opponent score",b],
-        ["Total score",a+b]
-      ];
-    },
-    visual:"data",
-    preview:["Your score","Opponent score","Total score"]
-  },
+# Print the event information
+`,
 
-  {
-    title:"Wildlife Photo Location Record",
-    topic:"Tuples • Indexing + fixed data",
-    description:"A nature photography club records the GPS coordinates of a wildlife observation point. Keep the latitude and longitude together in a tuple.",
-    steps:[
-      "Input the latitude and longitude.",
-      "Store the coordinates in a tuple in this order: latitude, longitude.",
-      "Use tuple indexing to access each coordinate.",
-      "Display the latitude and longitude."
-    ],
-    rules:[
-      ["Tuple position 0","Latitude"],
-      ["Tuple position 1","Longitude"],
-      ["Coordinate order","(latitude, longitude)"]
-    ],
-    concepts:["tuple","()","indexing","float()"],
-    hint:"The first tuple item is at index 0 and the second is at index 1.",
-    inputs:[
-      field("Latitude","1.3521","float",-90,90),
-      field("Longitude","103.8198","float",-180,180)
-    ],
-    tests:[
-      ["1.3521","103.8198"],
-      ["1.2903","103.8519"],
-      ["-33.8688","151.2093"],
-      ["35.6762","139.6503"]
-    ],
-    starter:
-`# Wildlife Photo Location Record
+  expected:v=>[
+    "Event: "+v[0],
+    "Venue: "+v[1],
+    "Duration: "+v[2]+" hours"
+  ],
 
-# Input latitude and longitude
+  visual:"tuple",
+  visualTitle:"EVENT INFORMATION",
+  visualIcon:"fa-calendar-days",
+  visualLabels:["Event","Venue","Duration"]
+},
 
-# Store the coordinates in a tuple
+/* =========================================
+   DICTIONARIES — CHALLENGES 7–8
+========================================= */
 
-# Access each coordinate using its index
+/* CHALLENGE 7 */
 
-# Print Latitude and Longitude`,
-    expected:v=>[
-      ["Latitude",Number(v[0])],
-      ["Longitude",Number(v[1])]
-    ],
-    visual:"data",
-    preview:["Latitude","Longitude"]
-  },
+{
+  title:"Player Profile Manager",
+  short:"Player Profile",
+  icon:"fa-user-astronaut",
 
-  {
-    title:"Game Character Profile",
-    topic:"Dictionaries • Keys + values",
-    description:"Create a profile for a character in a game. Store the character's information in a dictionary and update the character's energy after a recharge.",
-    steps:[
-      "Input the character name, level and current energy.",
-      "Create a dictionary with the keys name, level and energy.",
-      "Increase the character's energy by 15.",
-      "Display the character name, level and updated energy."
-    ],
-    rules:[
-      ["name","Character's name"],
-      ["level","Current level"],
-      ["energy","Current energy + 15"]
-    ],
-    concepts:["dictionary","{}","keys","values","update"],
-    hint:"Use meaningful keys to store each value, then update the energy value.",
-    inputs:[
-      field("Character name","Nova","text"),
-      field("Level","12","int",1,100),
-      field("Current energy","60","int",0,85)
-    ],
-    tests:[
-      ["Nova","12","60"],
-      ["Kai","1","0"],
-      ["Rin","25","85"],
-      ["Atlas","7","40"]
-    ],
-    starter:
-`# Game Character Profile
+  topic:"Dictionaries + Keys",
 
-# Input character details
+  description:
+    "Create a player profile that stores information using key-value pairs.",
 
-# Create a dictionary
+  steps:[
+    "Input the player's name, favourite game and level.",
+    "Convert the level into an integer.",
+    "Create a dictionary called player with the three details.",
+    "Use the dictionary keys to access each value.",
+    "Print the complete player profile information."
+  ],
 
-# Increase energy by 15
+  rules:[
+    ["Data structure","Dictionary"],
+    ["Variable name","player"],
+    ["Keys","name, game, level"],
+    ["Access values","Dictionary keys"]
+  ],
 
-# Print Character, Level and Updated energy`,
-    expected:v=>[
-      ["Character",v[0]],
-      ["Level",Number(v[1])],
-      ["Updated energy",Number(v[2])+15]
-    ],
-    visual:"data",
-    preview:["Character","Level","Updated energy"]
-  },
+  concepts:["dictionary","key-value","dict[key]","int()"],
 
-  {
-    title:"Pop-up Café Order Calculator",
-    topic:"Dictionaries • Lookup + calculation",
-    description:"A student-run pop-up café needs a simple order calculator. Use a dictionary to store menu prices and calculate the cost of an order.",
-    steps:[
-      "Input the menu item and the quantity ordered.",
-      "Create a dictionary containing the menu items and their prices.",
-      "Look up the selected item's price using its key.",
-      "Calculate the total cost using the quantity.",
-      "Display the item price and total cost to 2 decimal places."
-    ],
-    rules:[
-      ["Iced Tea","S$2.50 each"],
-      ["Sandwich","S$4.00 each"],
-      ["Fruit Cup","S$3.00 each"],
-      ["Total cost","Item price × quantity"]
-    ],
-    concepts:["dictionary","{}","key lookup","float()","*"],
-    hint:"Use the menu item as the dictionary key to retrieve its price.",
-    inputs:[
-      choice("Menu item","Iced Tea",["Iced Tea","Sandwich","Fruit Cup"]),
-      field("Quantity","2","int",1,50)
-    ],
-    tests:[["Iced Tea","2"],["Sandwich","1"],["Fruit Cup","3"],["Iced Tea","5"]],
-    moneyLabels:["Item price","Total cost"],
-    starter:
-`# Pop-up Café Order Calculator
+  requiredNodes:["Dict","Subscript"],
 
-# Input menu item and quantity
+  hint:"Use the keys 'name', 'game' and 'level' to access the values.",
 
-# Create a menu dictionary
+  inputs:[
+    field("Player name","Alex"),
+    field("Favourite game","Minecraft"),
+    field("Player level","15","int")
+  ],
 
-# Look up the selected item's price
+  tests:[
+    ["Alex","Minecraft","15"],
+    ["Sam","Roblox","20"],
+    ["Jamie","Fortnite","35"],
+    ["Taylor","Chess","10"],
+    ["Jordan","Rocket League","25"]
+  ],
 
-# Calculate the total cost
+  starter:
+`# Player Profile Manager
 
-# Print Item price and Total cost`,
-    expected:v=>{
-      const menu={"Iced Tea":2.5,"Sandwich":4,"Fruit Cup":3};
-      const price=menu[v[0]];
-      return [
-        ["Item price",price],
-        ["Total cost",price*Number(v[1])]
-      ];
-    },
-    visual:"data",
-    preview:["Item price","Total cost"]
-  }
+# Input player name, favourite game and level
+
+# Create a dictionary called player
+
+# Store the details using keys
+
+# Print the player information using dictionary keys
+`,
+
+  expected:v=>[
+    "Player name: "+v[0],
+    "Favourite game: "+v[1],
+    "Player level: "+v[2]
+  ],
+
+  visual:"dictionary",
+  visualTitle:"PLAYER PROFILE",
+  visualIcon:"fa-user-astronaut",
+  visualLabels:["name","game","level"]
+},
+
+/* CHALLENGE 8 */
+
+{
+  title:"Store Inventory Manager",
+  short:"Store Inventory",
+  icon:"fa-boxes-stacked",
+
+  topic:"Dictionaries + Updating Values",
+
+  description:
+    "Create a store inventory system that tracks product stock and updates the quantity after a sale.",
+
+  steps:[
+    "Input the product name and available stock.",
+    "Create a dictionary called inventory using product and stock as keys.",
+    "Input the quantity of products sold.",
+    "Update the stock value by subtracting the quantity sold.",
+    "Print the product name and remaining stock."
+  ],
+
+  rules:[
+    ["Data structure","Dictionary"],
+    ["Variable name","inventory"],
+    ["Keys","product, stock"],
+    ["Update stock","Subtraction (-)"]
+  ],
+
+  concepts:["dictionary","key-value","dict[key]","-","assignment"],
+
+  requiredNodes:["Dict","Subscript","Sub"],
+
+  hint:"Access the stock value using its key and update it after subtracting the quantity sold.",
+
+  inputs:[
+    field("Product name","Wireless Mouse"),
+    field("Available stock","50","int"),
+    field("Quantity sold","12","int")
+  ],
+
+  tests:[
+    ["Wireless Mouse","50","12"],
+    ["Keyboard","100","25"],
+    ["Monitor","40","10"],
+    ["Headphones","75","30"],
+    ["Laptop","20","5"]
+  ],
+
+  starter:
+`# Store Inventory Manager
+
+# Input product name and available stock
+
+# Create a dictionary called inventory
+
+# Input quantity sold
+
+# Update the stock value
+
+# Print product name and remaining stock
+`,
+
+  expected:v=>[
+    "Product: "+v[0],
+    "Remaining stock: "+(Number(v[1])-Number(v[2]))
+  ],
+
+  visual:"dictionary",
+  visualTitle:"STORE INVENTORY",
+  visualIcon:"fa-boxes-stacked",
+  visualLabels:["product","stock"],
+  numeric:true
+}
 
 ];
 
 const TOTAL=challenges.length;
-
-/* =========================================
-   STATE AND NAVIGATION
-========================================= */
 
 let current=-1;
 let completed=new Set();
@@ -1376,107 +1491,70 @@ let timers=[];
 let animationToken=0;
 
 function schedule(fn,delay){
-
   const token=animationToken;
-
-  const timer=setTimeout(()=>{
-
+  timers.push(setTimeout(()=>{
     if(token===animationToken)fn();
-
-  },delay);
-
-  timers.push(timer);
+  },delay));
 }
 
 function clearAnimation(){
-
   animationToken++;
-
   timers.forEach(clearTimeout);
-
   timers=[];
 }
 
 function show(id){
-
   document.querySelectorAll(".slide").forEach(el=>{
     el.classList.remove("active");
   });
-
   $(id).classList.add("active");
-
   updateNav();
 }
 
 function start(){
-
   if(running)return;
-
   current=0;
-
   render();
 }
 
 function saveCurrent(){
-
   if(current>=0&&current<TOTAL){
-
     savedCode[current]=$("editor").value;
-
     savedInputs[current]=getValues();
   }
 }
 
 function nextChallenge(){
-
   if(running||!completed.has(current))return;
-
   saveCurrent();
-
   current++;
-
   render();
 }
 
 function previous(){
-
   if(running||current<0)return;
-
   saveCurrent();
-
   current--;
-
   render();
 }
 
 function forward(){
-
   if(running)return;
-
   if(current===-1){
-
     start();
-
   }else if(current<TOTAL){
-
     nextChallenge();
   }
 }
 
 function restart(){
-
   if(running)return;
-
   clearAnimation();
-
   current=-1;
-
   completed.clear();
-
   savedCode={};
   savedInputs={};
   lastRun={};
-
   show("intro");
 }
 
@@ -1504,34 +1582,21 @@ function updateNav(){
   $("levelMap").replaceChildren();
 
   challenges.forEach((c,i)=>{
-
     const el=document.createElement("div");
-
     el.className="level";
-
     el.textContent=completed.has(i)?"✓":i+1;
-
     if(completed.has(i))el.classList.add("done");
-
     if(i===current)el.classList.add("current");
-
     $("levelMap").append(el);
   });
 }
 
-/* =========================================
-   INPUT HANDLING
-========================================= */
+/* INPUT HANDLING */
 
 function getValues(){
-
   const c=challenges[current];
-
   if(!c)return [];
-
-  return c.inputs.map(
-    (_,i)=>$("input"+i).value.trim()
-  );
+  return c.inputs.map((_,i)=>$("input"+i).value);
 }
 
 function validateInputs(c,values){
@@ -1542,44 +1607,23 @@ function validateInputs(c,values){
     const value=values[i];
 
     if(f.type==="text"){
-      if(!value.trim()){
-        return f.label+": Enter some text.";
+      if(value.trim()===""){
+        return "Enter a value for "+f.label+".";
       }
-      continue;
-    }
-
-    if(f.type==="choice"){
-
-      if(!f.options.includes(value)){
-
-        return "Choose a valid value for "+f.label;
-      }
-
       continue;
     }
 
     const pattern=f.type==="int"
-      ?/^\+?\d+$/
-      :/^\+?(?:\d+\.?\d*|\.\d+)(?:e[+-]?\d+)?$/i;
+      ?/^[+-]?\d+$/
+      :/^[+-]?(?:\d+\.?\d*|\.\d+)(?:e[+-]?\d+)?$/i;
 
-    if(!pattern.test(value)||
+    if(!pattern.test(value.trim())||
        !Number.isFinite(num(value))){
-
-      return f.label+
-        (f.type==="int"
-          ?": Enter a whole number."
-          :": Enter a valid number.");
+      return f.label+": Enter a valid number.";
     }
 
-    if(f.type==="int"&&
-       !Number.isSafeInteger(num(value))){
-
-      return f.label+": Enter a smaller number.";
-    }
-
-    if(num(value)<f.min||num(value)>f.max){
-
-      return `${f.label}: Enter a value from ${f.min} to ${f.max}.`;
+    if(f.type==="int"&&!Number.isSafeInteger(num(value))){
+      return f.label+": Enter a whole number.";
     }
   }
 
@@ -1587,48 +1631,22 @@ function validateInputs(c,values){
 }
 
 function formatValue(value){
-
   if(typeof value==="boolean"){
-
     return value?"True":"False";
   }
-
   if(typeof value==="number"){
-
     return String(Number(value.toPrecision(12)));
   }
-
   return String(value);
 }
 
-function displayValue(c,label,value){
-
-  if(typeof value==="number"&&
-     c.moneyLabels?.includes(label)){
-
-    return value.toFixed(2);
-  }
-
-  return formatValue(value);
-}
-
 function expectedText(c,values){
-
-  return c.expected(values).map(item=>{
-
-    if(typeof item==="string")return item;
-
-    const [label,value]=item;
-
-    return label+": "+displayValue(c,label,value);
-
-  }).join("\n");
+  return c.expected(values).join("\n");
 }
 
 function updateExpected(){
 
   const c=challenges[current];
-
   const values=getValues();
 
   $("expectedOutput").textContent=
@@ -1639,103 +1657,62 @@ function updateExpected(){
 function renderInputs(){
 
   const c=challenges[current];
-
   $("inputGrid").replaceChildren();
 
   c.inputs.forEach((f,i)=>{
 
     const wrap=document.createElement("div");
-
     wrap.className="input-field";
 
     const label=document.createElement("label");
-
     label.textContent=f.label;
-
     label.htmlFor="input"+i;
 
-    let input;
-
-    if(f.type==="choice"){
-
-      input=document.createElement("select");
-
-      f.options.forEach(value=>{
-
-        const option=document.createElement("option");
-
-        option.value=value;
-
-        option.textContent=value;
-
-        input.append(option);
-      });
-
-    }else{
-
-      input=document.createElement("input");
-
-      input.type="text";
-
-      input.inputMode=
-        f.type==="int"?"numeric":"decimal";
-
-      input.maxLength=f.type==="text"?120:30;
-    }
+    const input=document.createElement("input");
+    input.type="text";
+    input.inputMode=
+      f.type==="int"?"numeric":
+      f.type==="float"?"decimal":"text";
 
     input.id="input"+i;
-
     input.value=savedInputs[current]?.[i]??f.value;
 
     input.addEventListener("input",()=>{
-
       savedInputs[current]=getValues();
-
       updateExpected();
-
       invalidate();
     });
 
     wrap.append(label,input);
-
     $("inputGrid").append(wrap);
   });
 
   updateExpected();
 }
 
-/* =========================================
-   RENDER CHALLENGE
-========================================= */
+/* RENDER CHALLENGE */
 
 function render(){
 
   clearAnimation();
 
   if(current<0){
-
     show("intro");
-
     return;
   }
 
   if(current>=TOTAL){
 
     if(completed.size!==TOTAL){
-
       current=challenges.findIndex(
         (_,i)=>!completed.has(i)
       );
-
       render();
-
       return;
     }
 
     show("finish");
-
     celebrate(180);
-
     return;
   }
 
@@ -1745,11 +1722,8 @@ function render(){
     `Challenge ${current+1} of ${TOTAL}`;
 
   $("topic").textContent=c.topic;
-
   $("challengeTitle").textContent=c.title;
-
   $("task").textContent=c.description;
-
   $("hint").textContent=c.hint;
 
   $("steps").replaceChildren();
@@ -1757,21 +1731,16 @@ function render(){
   c.steps.forEach((step,i)=>{
 
     const row=document.createElement("div");
-
     row.className="step";
 
     const number=document.createElement("span");
-
     number.className="step-number";
-
     number.textContent=i+1;
 
     const text=document.createElement("span");
-
     text.textContent=step;
 
     row.append(number,text);
-
     $("steps").append(row);
   });
 
@@ -1780,32 +1749,24 @@ function render(){
   c.rules.forEach(([label,value])=>{
 
     const row=document.createElement("div");
-
     row.className="rule-row";
 
     const left=document.createElement("span");
-
-    const right=document.createElement("span");
-
     left.textContent=label;
 
+    const right=document.createElement("span");
     right.textContent=value;
 
     row.append(left,right);
-
     $("rules").append(row);
   });
 
   $("concepts").replaceChildren();
 
   c.concepts.forEach(concept=>{
-
     const span=document.createElement("span");
-
     span.className="concept";
-
     span.textContent=concept;
-
     $("concepts").append(span);
   });
 
@@ -1816,7 +1777,6 @@ function render(){
     "Output will appear here...";
 
   $("feedback").textContent="";
-
   $("feedback").className="feedback";
 
   $("nextChallenge").disabled=!completed.has(current);
@@ -1827,77 +1787,51 @@ function render(){
       :"Next Challenge";
 
   renderInputs();
-
   show("challenge");
-
   buildVisual();
 
   if(completed.has(current)){
-
     feedback("Challenge completed!",true);
-
     animateExecution(lastRun[current]);
   }
 }
 
 function invalidate(){
 
-  if(current<0||current>=TOTAL)return;
-
   completed.delete(current);
-
   delete lastRun[current];
 
   $("nextChallenge").disabled=true;
-
   $("feedback").textContent="";
-
   $("output").textContent="Run your updated code.";
 
   clearAnimation();
-
   buildVisual();
-
   updateNav();
 }
 
 function resetCode(){
-
   if(running)return;
-
   $("editor").value=challenges[current].starter;
-
   savedCode[current]=$("editor").value;
-
   invalidate();
 }
 
 async function copyCode(){
 
   try{
-
-    await navigator.clipboard.writeText(
-      $("editor").value
-    );
-
+    await navigator.clipboard.writeText($("editor").value);
     feedback("Code copied!",true);
-
   }catch{
-
     $("editor").focus();
-
     $("editor").select();
-
     feedback("Press Ctrl+C or Cmd+C to copy.",true);
   }
 }
 
-/* =========================================
-   VISUAL HELPERS
-========================================= */
+/* VISUALS */
 
 function visualHeader(title,icon){
-
   return `
     <div class="visual-header">
       <span>${title}</span>
@@ -1906,150 +1840,215 @@ function visualHeader(title,icon){
   `;
 }
 
-function card(label,id,icon,full=false){
-
+function card(label,id,icon){
   return `
-    <div class="data-card ${full?"full":""}">
-
+    <div class="data-card">
       <i class="fa-solid ${icon}"></i>
-
       <div class="data-label">${label}</div>
-
       <div class="data-value" id="${id}">—</div>
-
-    </div>
-  `;
-}
-
-function booleanRow(label,id){
-
-  return `
-    <div class="bool-row">
-
-      <span>${label}</span>
-
-      <span class="bool-value" id="${id}">—</span>
-
     </div>
   `;
 }
 
 function resultBox(){
-
   return `
     <div class="result" id="resultBox">
-
-      <i class="fa-solid fa-hourglass-half"
-        id="resultIcon"></i>
-
+      <i class="fa-solid fa-hourglass-half" id="resultIcon"></i>
       <strong id="resultText">Awaiting result</strong>
-
     </div>
   `;
 }
-
-function setText(id,value){
-
-  if($(id)){
-
-    $(id).textContent=formatValue(value);
-  }
-}
-
-function note(message){
-
-  $("sceneNote").textContent=message;
-}
-
-function setBoolean(id,value){
-
-  const el=$(id);
-
-  if(!el)return;
-
-  el.textContent=value?"True":"False";
-
-  el.classList.remove("true","false");
-
-  el.classList.add(value?"true":"false");
-}
-
-function setResult(message,type="success",icon="fa-circle-check"){
-
-  const box=$("resultBox");
-
-  if(!box)return;
-
-  box.className="result "+type+" pop";
-
-  $("resultIcon").className="fa-solid "+icon;
-
-  setText("resultText",message);
-}
-
-function money(value){
-
-  return "$"+Number(value).toFixed(2);
-}
-
-function animateNumber(
-  id,target,duration=900,prefix="",suffix="",decimals=0
-){
-
-  const frames=30;
-
-  for(let i=1;i<=frames;i++){
-
-    schedule(()=>{
-
-      const progress=i/frames;
-
-      const eased=1-Math.pow(1-progress,3);
-
-      const value=target*eased;
-
-      setText(
-        id,
-        prefix+value.toFixed(decimals)+suffix
-      );
-
-    },duration*i/frames);
-  }
-}
-
-/* =========================================
-   APPLICATION PREVIEWS
-========================================= */
 
 function buildVisual(){
 
   if(current<0||current>=TOTAL)return;
 
   const c=challenges[current];
-  const fields=c.preview||[];
-  const cards=fields.map((label,i)=>`
-    <div class="data-card ${fields.length===1?"full":""}">
-      <i class="fa-solid fa-chart-simple"></i>
-      <div class="data-label">${label}</div>
-      <div class="data-value" id="previewValue${i}">—</div>
-    </div>
-  `).join("");
 
-  $("scene").innerHTML=`
-    ${visualHeader("DATA STRUCTURE WORKSPACE","fa-database")}
-    <div class="visual-grid">${cards}</div>
-    <div class="result" id="resultBox">
-      <i class="fa-solid fa-hourglass-half" id="resultIcon"></i>
-      <strong id="resultText">Waiting for your program</strong>
-    </div>
-  `;
+  let html="";
 
-  note("Run your code to display the results.");
+  if(c.visual==="list"){
+
+    html=`
+      ${visualHeader(c.visualTitle,c.visualIcon)}
+
+      <div class="structure-title">
+        LIST STRUCTURE
+      </div>
+
+      <div class="structure-board" id="structureBoard">
+        <div class="structure-item">[ ]</div>
+      </div>
+
+      <div class="visual-grid">
+        ${card("Data structure","structureType","fa-list")}
+        ${card("Number of items","structureCount","fa-hashtag")}
+      </div>
+
+      <div class="structure-title">LIST CONTENTS</div>
+
+      <div class="structure-board" id="structureDetails">
+        <div class="structure-item">Waiting for Python...</div>
+      </div>
+
+      ${resultBox()}
+    `;
+  }
+
+  if(c.visual==="tuple"){
+
+    html=`
+      ${visualHeader(c.visualTitle,c.visualIcon)}
+
+      <div class="structure-title">
+        TUPLE STRUCTURE
+      </div>
+
+      <div class="structure-board" id="structureBoard">
+        <div class="structure-item">( )</div>
+      </div>
+
+      <div class="visual-grid">
+        ${card("Data structure","structureType","fa-layer-group")}
+        ${card("Number of values","structureCount","fa-hashtag")}
+      </div>
+
+      <div class="structure-title">TUPLE VALUES</div>
+
+      <div class="structure-board" id="structureDetails">
+        <div class="structure-item">Waiting for Python...</div>
+      </div>
+
+      ${resultBox()}
+    `;
+  }
+
+  if(c.visual==="dictionary"){
+
+    html=`
+      ${visualHeader(c.visualTitle,c.visualIcon)}
+
+      <div class="structure-title">
+        DICTIONARY KEY-VALUE PAIRS
+      </div>
+
+      <div class="structure-board" id="structureBoard">
+        <div class="structure-item">{ }</div>
+      </div>
+
+      <div class="visual-grid">
+        ${card("Data structure","structureType","fa-book")}
+        ${card("Number of keys","structureCount","fa-key")}
+      </div>
+
+      <div class="structure-title">STORED INFORMATION</div>
+
+      <div class="structure-board" id="structureDetails">
+        <div class="structure-item">Waiting for Python...</div>
+      </div>
+
+      ${resultBox()}
+    `;
+  }
+
+  $("scene").innerHTML=html;
+  note("Run your code to generate the output.");
 }
 
-/* =========================================
-   OUTPUT ANIMATIONS
-========================================= */
+function setText(id,value){
+  if($(id))$(id).textContent=formatValue(value);
+}
+
+function note(message){
+  $("sceneNote").textContent=message;
+}
+
+function setResult(message,type="success",icon="fa-circle-check"){
+
+  $("resultBox").className="result "+type+" pop";
+  $("resultIcon").className="fa-solid "+icon;
+  setText("resultText",message);
+}
+
+function populateBoard(record){
+
+  const c=challenges[current];
+  const values=record.values;
+  const board=$("structureBoard");
+  const details=$("structureDetails");
+
+  if(!board||!details)return;
+
+  board.replaceChildren();
+  details.replaceChildren();
+
+  let items=[];
+  let type="";
+
+  if(current<4){
+    type="List";
+    items=values;
+  }else if(current<6){
+    type="Tuple";
+    items=values;
+  }else{
+    type="Dictionary";
+    items=c.visualLabels.map((key,i)=>[
+      key,
+      current===7&&i===1
+        ?record.parsed.remaining
+        :values[i]
+    ]);
+  }
+
+  setText("structureType",type);
+  setText("structureCount",items.length);
+
+  if(type==="List"||type==="Tuple"){
+
+    items.forEach((value,i)=>{
+
+      const item=document.createElement("div");
+      item.className="structure-item";
+      item.textContent=String(value);
+      item.style.animationDelay=(i*.12)+"s";
+
+      board.append(item);
+
+      const detail=document.createElement("div");
+      detail.className="structure-item";
+      detail.textContent=`[${i}] ${value}`;
+      details.append(detail);
+    });
+
+  }else{
+
+    items.forEach(([key,value],i)=>{
+
+      const item=document.createElement("div");
+      item.className="structure-item key";
+      item.textContent=key;
+
+      const arrow=document.createElement("span");
+      arrow.className="structure-arrow";
+      arrow.innerHTML="→";
+
+      const val=document.createElement("div");
+      val.className="structure-item highlight";
+      val.textContent=String(value);
+
+      item.style.animationDelay=(i*.12)+"s";
+      val.style.animationDelay=(i*.12)+"s";
+
+      board.append(item,arrow,val);
+
+      const detail=document.createElement("div");
+      detail.className="structure-item";
+      detail.textContent=key+": "+value;
+      details.append(detail);
+    });
+  }
+}
 
 function animateExecution(record){
 
@@ -2058,384 +2057,396 @@ function animateExecution(record){
   clearAnimation();
   buildVisual();
 
-  const c=challenges[current];
-  const parsed=record.parsed||{};
-
-  (c.preview||[]).forEach((label,i)=>{
-    const value=parsed[label];
-    schedule(()=>{
-      setText("previewValue"+i,value===undefined?"—":value);
-    },180+i*180);
-  });
+  note("Organising your Python data...");
 
   schedule(()=>{
-    setResult("Results generated successfully","success","fa-circle-check");
-    note("Your data structure solution produced the expected results.");
-  },500+(c.preview||[]).length*180);
+    populateBoard(record);
+  },300);
+
+  schedule(()=>{
+    setResult(
+      "Data Structure Created!",
+      "success",
+      "fa-circle-check"
+    );
+
+    note("Your Python data has been organised successfully.");
+  },900);
 }
 
 function replay(){
 
   if(running)return;
 
-  if(!lastRun[current]){
-
-    note("Complete the challenge to play its animation.");
-
-    return;
+  if(lastRun[current]){
+    animateExecution(lastRun[current]);
+  }else{
+    note("Complete the challenge to play the animation.");
   }
-
-  animateExecution(lastRun[current]);
 }
 
-/* =========================================
-   PYTHON EXECUTION ENGINE
-========================================= */
+/* PYTHON EXECUTION */
 
 const pythonSource=String.raw`
 import ast
 import io
 import json
-import contextlib
 
-def execute_challenge(payload):
-    code = payload["code"]
-    values = payload["inputs"]
-    output = io.StringIO()
-    consumed = 0
+payload = json.loads(_challenge_payload)
 
-    def fail(message):
-        return {
-            "ok": False,
-            "error": message,
-            "output": output.getvalue(),
-            "consumed": consumed
-        }
+source = payload["code"]
+values = payload["values"]
+required = payload["requiredNodes"]
+
+def result(ok, output="", error="", parsed=None):
+    return json.dumps({
+        "ok": ok,
+        "output": output,
+        "error": error,
+        "parsed": parsed or {}
+    })
+
+def run_student():
 
     try:
-        tree = ast.parse(code)
+        tree = ast.parse(source)
     except SyntaxError as e:
-        return fail(f"Syntax error on line {e.lineno}: {e.msg}")
+        return result(
+            False,
+            error=f"Syntax error on line {e.lineno}: {e.msg}"
+        )
 
     allowed_nodes = {
-        "Module", "Expr", "Assign", "AugAssign", "AnnAssign",
-        "Name", "Load", "Store", "Del", "Constant", "Call",
-        "keyword", "BinOp", "UnaryOp", "BoolOp", "Compare",
-        "JoinedStr", "FormattedValue", "If", "IfExp",
-        "For", "While", "Break", "Continue", "Pass",
-        "Add", "Sub", "Mult", "Div", "FloorDiv", "Mod", "Pow",
-        "UAdd", "USub", "Eq", "NotEq", "Gt", "Lt", "GtE", "LtE",
-        "And", "Or", "Not", "In", "NotIn",
-        "List", "Tuple", "Dict", "Set", "Subscript", "Slice",
-        "Attribute", "ListComp", "SetComp", "DictComp",
-        "GeneratorExp", "comprehension"
+        "Module", "Expr", "Assign", "AugAssign",
+        "Name", "Load", "Store", "Constant",
+        "Call", "keyword", "BinOp", "UnaryOp",
+        "List", "Tuple", "Dict", "Set",
+        "Subscript", "Slice", "Attribute",
+        "Add", "Sub", "Mult", "Div",
+        "FloorDiv", "Mod", "Pow",
+        "UAdd", "USub", "Pass",
+        "Starred"
     }
 
     allowed_calls = {
-        "print", "input", "int", "float", "str", "bool",
-        "round", "abs", "len", "sum", "min", "max", "sorted",
-        "range", "enumerate", "zip", "reversed", "list", "tuple",
-        "dict", "set", "any", "all", "map", "filter"
-    }
-
-    allowed_methods = {
-        "append", "extend", "insert", "remove", "pop", "clear",
-        "copy", "count", "index", "sort", "reverse", "split",
-        "strip", "lstrip", "rstrip", "join", "lower", "upper",
-        "title", "capitalize", "replace", "find", "startswith",
-        "endswith", "keys", "values", "items", "get", "update",
-        "setdefault"
+        "print", "input", "int", "float",
+        "str", "len", "sum", "abs", "round"
     }
 
     nodes = list(ast.walk(tree))
-    for node in nodes:
-        node_name = type(node).__name__
-        if node_name not in allowed_nodes:
-            return fail(
-                "This Python feature is not supported in this activity: "
-                + node_name + ". Try using the data structure methods "
-                "and basic Python statements covered in class."
-            )
-        if isinstance(node, ast.Name) and node.id.startswith("__"):
-            return fail("Please use ordinary variable names.")
-        if isinstance(node, ast.Attribute):
-            if node.attr.startswith("_") or node.attr not in allowed_methods:
-                return fail("That attribute or method is not available here.")
-        if isinstance(node, ast.Call):
-            if isinstance(node.func, ast.Name):
-                if node.func.id not in allowed_calls:
-                    return fail(node.func.id + "() is not available in this activity.")
-            elif isinstance(node.func, ast.Attribute):
-                if node.func.attr not in allowed_methods:
-                    return fail("That method is not available in this activity.")
-            else:
-                return fail("Use the standard Python functions and methods for this activity.")
 
-    calls = [
-        node.func.id for node in nodes
-        if isinstance(node, ast.Call) and isinstance(node.func, ast.Name)
+    for node in nodes:
+
+        name = type(node).__name__
+
+        if name not in allowed_nodes:
+            return result(
+                False,
+                error="Check your Python syntax and data structure."
+            )
+
+        if isinstance(node, ast.Name):
+            if node.id.startswith("_"):
+                return result(
+                    False,
+                    error="Use ordinary variable names."
+                )
+
+        if isinstance(node, ast.Call):
+
+            if isinstance(node.func, ast.Name):
+
+                if node.func.id not in allowed_calls:
+                    return result(
+                        False,
+                        error=f"Function {node.func.id} is not needed here."
+                    )
+
+            elif isinstance(node.func, ast.Attribute):
+
+                if node.func.attr not in {"append"}:
+                    return result(
+                        False,
+                        error="Use the appropriate list operation."
+                    )
+
+            else:
+                return result(
+                    False,
+                    error="This function is not needed here."
+                )
+
+    present = {type(node).__name__ for node in nodes}
+
+    for required_node in required:
+
+        if required_node not in present:
+            return result(
+                False,
+                error="Use the required Python data structure or operation."
+            )
+
+    input_calls = [
+        node for node in nodes
+        if isinstance(node, ast.Call)
+        and isinstance(node.func, ast.Name)
+        and node.func.id == "input"
     ]
-    if "print" not in calls:
-        return fail("Use print() to display your results.")
-    if calls.count("input") != len(values):
-        return fail(
-            "Use " + str(len(values)) +
-            " input() statement(s), in the order shown."
+
+    if len(input_calls) != len(values):
+        return result(
+            False,
+            error=f"Use exactly {len(values)} input() call(s)."
         )
 
+    print_calls = [
+        node for node in nodes
+        if isinstance(node, ast.Call)
+        and isinstance(node.func, ast.Name)
+        and node.func.id == "print"
+    ]
+
+    if not print_calls:
+        return result(
+            False,
+            error="Use print() to display the result."
+        )
+
+    output = io.StringIO()
+    consumed = 0
+
     def custom_input(prompt=""):
+
         nonlocal consumed
+
         if consumed >= len(values):
-            raise ValueError("Your program requested too many inputs.")
-        value = str(values[consumed])
+            raise ValueError("Too many input() calls.")
+
+        value = values[consumed]
         consumed += 1
+
         return value
 
     def limited_print(*args, sep=" ", end="\n"):
-        text = sep.join(str(x) for x in args) + end
-        if len(output.getvalue()) + len(text) > 12000:
+
+        if not isinstance(sep, str) or not isinstance(end, str):
+            raise TypeError("sep and end must be strings.")
+
+        text = sep.join(str(arg) for arg in args) + end
+
+        if len(text) + output.tell() > 12000:
             raise ValueError("Your program produced too much output.")
+
         output.write(text)
 
-    safe_builtins = {
-        "print": limited_print,
-        "input": custom_input,
-        "int": int, "float": float, "str": str, "bool": bool,
-        "round": round, "abs": abs, "len": len, "sum": sum,
-        "min": min, "max": max, "sorted": sorted, "range": range,
-        "enumerate": enumerate, "zip": zip, "reversed": reversed,
-        "list": list, "tuple": tuple, "dict": dict, "set": set,
-        "any": any, "all": all, "map": map, "filter": filter
+    environment = {
+        "__builtins__": {
+            "print": limited_print,
+            "input": custom_input,
+            "int": int,
+            "float": float,
+            "str": str,
+            "len": len,
+            "sum": sum,
+            "abs": abs,
+            "round": round
+        }
     }
 
-    environment = {"__builtins__": safe_builtins}
     try:
-        compiled = compile(tree, "<student_code>", "exec")
-        with contextlib.redirect_stdout(output):
-            exec(compiled, environment, environment)
+
+        exec(
+            compile(tree, "<student>", "exec"),
+            environment,
+            environment
+        )
+
+        if consumed != len(values):
+            return result(
+                False,
+                output.getvalue(),
+                "Read all the required input values."
+            )
+
+        return result(
+            True,
+            output.getvalue()
+        )
+
     except Exception as e:
-        return fail(f"{type(e).__name__}: {str(e)}")
 
-    if consumed != len(values):
-        return fail("Your program did not use all the required inputs.")
+        return result(
+            False,
+            output.getvalue(),
+            f"{type(e).__name__}: {str(e)}"
+        )
 
-    return {
-        "ok": True,
-        "output": output.getvalue(),
-        "consumed": consumed
-    }
-
-_payload = json.loads(_challenge_payload)
-_result = execute_challenge(_payload)
-json.dumps(_result)
+run_student()
 `;
 
-/* =========================================
-   PYODIDE WEB WORKER
-========================================= */
-
 const workerSource=`
-importScripts(
-  "https://cdn.jsdelivr.net/pyodide/v0.27.7/full/pyodide.js"
-);
+let pythonPromise=null;
 
-const pythonSource=${JSON.stringify(pythonSource)};
+async function getPython(){
 
-let pyodidePromise=null;
+  if(!pythonPromise){
 
-self.onmessage=async function(event){
+    pythonPromise=(async()=>{
 
-  const data=event.data;
+      importScripts(
+        "https://cdn.jsdelivr.net/pyodide/v0.27.7/full/pyodide.js"
+      );
 
-  try{
-
-    if(!pyodidePromise){
-
-      pyodidePromise=loadPyodide({
+      return await loadPyodide({
         indexURL:
           "https://cdn.jsdelivr.net/pyodide/v0.27.7/full/"
       });
-    }
 
-    const pyodide=await pyodidePromise;
+    })();
+  }
 
-    pyodide.globals.set(
+  return pythonPromise;
+}
+
+self.onmessage=async event=>{
+
+  const {id,payload,source}=event.data;
+
+  try{
+
+    const py=await getPython();
+
+    py.globals.set(
       "_challenge_payload",
-      JSON.stringify(data.payload)
+      JSON.stringify(payload)
     );
 
-    const result=await pyodide.runPythonAsync(
-      pythonSource
-    );
+    const raw=await py.runPythonAsync(source);
 
     self.postMessage({
-      id:data.id,
-      result:JSON.parse(result)
+      id,
+      result:JSON.parse(raw)
     });
 
   }catch(error){
 
     self.postMessage({
-      id:data.id,
-      engineError:String(error)
+      id,
+      error:String(error.message||error)
     });
   }
 };
 `;
 
-let pythonWorker=null;
-let workerURL=null;
+let worker=null;
 let requestId=0;
 
 function resetWorker(){
-
-  if(pythonWorker){
-
-    pythonWorker.terminate();
-
-    pythonWorker=null;
-  }
-
-  if(workerURL){
-
-    URL.revokeObjectURL(workerURL);
-
-    workerURL=null;
+  if(worker){
+    worker.terminate();
+    worker=null;
   }
 }
 
 function ensureWorker(){
 
-  if(pythonWorker)return pythonWorker;
+  if(!worker){
 
-  const blob=new Blob(
-    [workerSource],
-    {type:"application/javascript"}
-  );
+    const blob=new Blob(
+      [workerSource],
+      {type:"application/javascript"}
+    );
 
-  workerURL=URL.createObjectURL(blob);
+    const url=URL.createObjectURL(blob);
 
-  pythonWorker=new Worker(workerURL);
+    try{
+      worker=new Worker(url);
+    }finally{
+      URL.revokeObjectURL(url);
+    }
+  }
 
-  return pythonWorker;
+  return worker;
 }
 
-function executePython(code,inputs,challenge){
+function executePython(c,code,values){
 
   return new Promise((resolve,reject)=>{
 
-    const worker=ensureWorker();
-
+    const w=ensureWorker();
     const id=++requestId;
 
     let timeout;
 
-    function cleanup(){
-
+    const cleanup=()=>{
       clearTimeout(timeout);
+      w.removeEventListener("message",onMessage);
+      w.removeEventListener("error",onError);
+    };
 
-      worker.removeEventListener(
-        "message",onMessage
-      );
-
-      worker.removeEventListener(
-        "error",onError
-      );
-    }
-
-    function onMessage(event){
+    const onMessage=event=>{
 
       if(event.data.id!==id)return;
 
       cleanup();
 
-      if(event.data.engineError){
-
+      if(event.data.error){
         resetWorker();
-
-        reject(
-          new Error(event.data.engineError)
-        );
-
+        reject(new Error(event.data.error));
       }else{
-
         resolve(event.data.result);
       }
-    }
+    };
 
-    function onError(event){
+    const onError=event=>{
 
       cleanup();
-
       resetWorker();
 
-      reject(
-        new Error(
-          event.message||
-          "Unable to load the Python engine."
-        )
-      );
-    }
+      reject(new Error(
+        event.message||"Python engine could not start."
+      ));
+    };
 
-    worker.addEventListener(
-      "message",onMessage
-    );
-
-    worker.addEventListener(
-      "error",onError
-    );
+    w.addEventListener("message",onMessage);
+    w.addEventListener("error",onError);
 
     timeout=setTimeout(()=>{
 
       cleanup();
-
       resetWorker();
 
-      reject(
-        new Error(
-          "Python execution timed out. Please try again."
-        )
-      );
+      reject(new Error(
+        "Python execution timed out. Check your code or connection."
+      ));
 
     },90000);
 
     try{
 
-      worker.postMessage({
+      w.postMessage({
 
         id,
 
+        source:pythonSource,
+
         payload:{
-
           code,
-
-          inputs,
-
-          requirements:{
-
-            structure:challenge.structure,
-
-            minElif:challenge.minElif||0,
-
-            required:challenge.required||[]
-          }
+          values,
+          requiredNodes:c.requiredNodes||[]
         }
       });
 
     }catch(error){
 
       cleanup();
-
       resetWorker();
-
       reject(error);
     }
   });
 }
 
-/* =========================================
-   FLEXIBLE OUTPUT VALIDATION
-========================================= */
+/* OUTPUT VALIDATION */
 
 function normalize(value){
 
@@ -2445,182 +2456,41 @@ function normalize(value){
     .toLowerCase();
 }
 
-function normalizeMessage(value){
+function validateOutput(c,output,values){
 
-  return normalize(value)
-    .replace(/[.!]+$/g,"");
-}
+  const expected=c.expected(values);
 
-function numericEqual(actual,expected){
-
-  if(!Number.isFinite(actual)||
-     !Number.isFinite(expected)){
-
-    return false;
-  }
-
-  const tolerance=Math.max(
-    1e-9,
-    1e-12*Math.max(
-      Math.abs(actual),
-      Math.abs(expected)
-    )
-  );
-
-  return Math.abs(actual-expected)<=tolerance;
-}
-
-function validateOutput(result,challenge,values){
-
-  if(!result.ok){
-
-    return {
-      ok:false,
-      message:result.error||
-        "Your code could not be executed."
-    };
-  }
-
-  const expected=challenge.expected(values);
-
-  const actual=String(result.output||"")
+  const actual=String(output)
     .split(/\r?\n/)
     .map(line=>line.trim())
-    .filter(line=>line.length>0);
+    .filter(Boolean);
 
   if(actual.length!==expected.length){
 
     return {
-
       ok:false,
-
-      message:
+      error:
         `Expected ${expected.length} output line(s), `+
         `but received ${actual.length}.`
     };
   }
 
-  const parsed={messages:[]};
-
   for(let i=0;i<expected.length;i++){
 
-    const target=expected[i];
-
-    const line=actual[i];
-
-    /* Standalone messages */
-
-    if(typeof target==="string"){
-
-      if(
-        normalizeMessage(line)!==
-        normalizeMessage(target)
-      ){
-
-        return {
-
-          ok:false,
-
-          message:
-            `Line ${i+1}: Expected "${target}", `+
-            `but received "${line}".`
-        };
-      }
-
-      parsed.messages.push(target);
-
-      continue;
-    }
-
-    /* Label and value */
-
-    const [label,expectedValue]=target;
-
-    const compact=normalize(line);
-
-    const expectedLabel=normalize(label);
-
-    if(!compact.startsWith(expectedLabel)){
+    if(normalize(actual[i])!==normalize(expected[i])){
 
       return {
-
         ok:false,
-
-        message:
-          `Line ${i+1}: Print the label "${label}".`
+        error:
+          `Line ${i+1}: Expected "${expected[i]}".`
       };
-    }
-
-    let value=compact.slice(expectedLabel.length);
-
-    value=value.replace(/^[:=]/,"");
-
-    if(typeof expectedValue==="number"){
-
-      value=value.replace(/^(?:sgd|s\$|\$)/,"");
-
-      const numberPattern=
-        /^[+-]?(?:\d+\.?\d*|\.\d+)(?:e[+-]?\d+)?$/i;
-
-      if(!numberPattern.test(value)){
-
-        return {
-
-          ok:false,
-
-          message:
-            `"${label}" must contain a valid number.`
-        };
-      }
-
-      const actualNumber=Number(value);
-
-      if(!numericEqual(actualNumber,expectedValue)){
-
-        return {
-
-          ok:false,
-
-          message:
-            `${label}: Expected `+
-            `${displayValue(challenge,label,expectedValue)}, `+
-            `but received ${actualNumber}.`
-        };
-      }
-
-      parsed[label]=actualNumber;
-
-    }else{
-
-      if(
-        normalizeMessage(value)!==
-        normalizeMessage(expectedValue)
-      ){
-
-        return {
-
-          ok:false,
-
-          message:
-            `${label}: Expected "${expectedValue}".`
-        };
-      }
-
-      parsed[label]=expectedValue;
     }
   }
 
-  return {
-
-    ok:true,
-
-    parsed
-  };
+  return {ok:true};
 }
 
-/* =========================================
-   RUN AND CHECK CODE
-========================================= */
+/* RUN AND TEST CODE */
 
 function feedback(message,success){
 
@@ -2630,30 +2500,21 @@ function feedback(message,success){
     "feedback "+(success?"good":"bad");
 }
 
-function celebrate(amount=100){
-
-  if(
-    window.matchMedia(
-      "(prefers-reduced-motion: reduce)"
-    ).matches
-  )return;
+function celebrate(count=100){
 
   if(typeof window.confetti==="function"){
 
     window.confetti({
-
-      particleCount:amount,
-
+      particleCount:count,
       spread:85,
-
       origin:{y:.65},
-
       colors:[
         "#5E48C4",
         "#FFD071",
         "#48C89A",
-        "#B7A8FF"
-      ]
+        "#A99BF3"
+      ],
+      disableForReducedMotion:true
     });
   }
 }
@@ -2663,21 +2524,16 @@ function setBusy(busy){
   running=busy;
 
   $("runBtn").disabled=busy;
-
   $("resetBtn").disabled=busy;
-
   $("editor").readOnly=busy;
 
   $("runBtn").innerHTML=busy
     ?'<i class="fa-solid fa-spinner fa-spin"></i> Running...'
     :'<i class="fa-solid fa-play"></i> Run Code';
 
-  document.querySelectorAll(
-    "#inputGrid input,#inputGrid select"
-  ).forEach(input=>{
-
-    input.disabled=busy;
-  });
+  $("inputGrid")
+    .querySelectorAll("input")
+    .forEach(el=>el.disabled=busy);
 
   $("nextChallenge").disabled=
     busy||!completed.has(current);
@@ -2685,158 +2541,121 @@ function setBusy(busy){
   updateNav();
 }
 
-function describeInputs(challenge,values){
+function testDetails(c,values){
 
-  return challenge.inputs.map((field,i)=>{
-
-    return field.label+": "+values[i];
-
-  }).join("\n");
+  return c.inputs.map(
+    (field,i)=>`${field.label}: ${values[i]}`
+  ).join("\n");
 }
 
 async function runCode(){
 
   if(running||current<0||current>=TOTAL)return;
 
-  const challenge=challenges[current];
-
+  const c=challenges[current];
   const code=$("editor").value;
-
   const values=getValues();
 
-  const inputError=validateInputs(
-    challenge,values
-  );
+  const invalid=validateInputs(c,values);
 
-  if(inputError){
-
-    feedback(inputError,false);
-
+  if(invalid){
+    feedback(invalid,false);
     return;
   }
 
   if(!code.trim()){
-
-    feedback(
-      "Write your Python code first.",
-      false
-    );
-
+    feedback("Write your Python code first.",false);
     return;
   }
 
-  if(code.length>15000){
-
-    feedback(
-      "Please keep your solution under 15,000 characters.",
-      false
-    );
-
+  if(code.length>20000){
+    feedback("Your code is too long for this challenge.",false);
     return;
   }
-
-  saveCurrent();
 
   invalidate();
-
+  saveCurrent();
   setBusy(true);
 
-  $("output").textContent=
-    "Starting Python engine...";
-
-  note("Running your Python code.");
+  $("output").textContent="Starting Python engine...";
+  $("feedback").textContent="The first run may take a few seconds.";
+  $("feedback").className="feedback";
 
   try{
 
-    /* Run the student's selected test inputs */
-
-    const visibleResult=await executePython(
-      code,values,challenge
-    );
+    const visible=await executePython(c,code,values);
 
     $("output").textContent=
-      visibleResult.output||
-      "(No output)";
+      visible.output||"(No output)";
 
-    const visibleCheck=validateOutput(
-      visibleResult,challenge,values
+    if(!visible.ok){
+      feedback(visible.error,false);
+      return;
+    }
+
+    const checked=validateOutput(
+      c,visible.output,values
     );
 
-    if(!visibleCheck.ok){
+    if(!checked.ok){
 
       feedback(
-        visibleCheck.message,
+        checked.error+
+        "\n\nExpected output:\n"+
+        expectedText(c,values),
         false
       );
-
-      note("Update your code and try again.");
 
       return;
     }
 
-    /* Additional test cases */
+    const tests=c.tests.filter(test=>
+      JSON.stringify(test)!==JSON.stringify(values)
+    );
 
-    const uniqueTests=[];
+    for(let i=0;i<tests.length;i++){
 
-    const seen=new Set([
-      JSON.stringify(values)
-    ]);
+      const test=tests[i];
 
-    for(const test of challenge.tests){
+      $("feedback").textContent=
+        `Checking test ${i+1} of ${tests.length}...`;
 
-      const key=JSON.stringify(test);
+      const result=await executePython(c,code,test);
 
-      if(!seen.has(key)){
-
-        seen.add(key);
-
-        uniqueTests.push(test);
-      }
-    }
-
-    let passed=1;
-
-    const totalTests=uniqueTests.length+1;
-
-    for(const test of uniqueTests){
-
-      feedback(
-        `Checking test cases: ${passed}/${totalTests}`,
-        true
-      );
-
-      const result=await executePython(
-        code,test,challenge
-      );
-
-      const check=validateOutput(
-        result,challenge,test
-      );
-
-      if(!check.ok){
+      if(!result.ok){
 
         feedback(
-          "Your code passed the displayed inputs, "+
-          "but another test case needs attention.\n\n"+
+          "Another test case failed.\n\n"+
           "Test inputs:\n"+
-          describeInputs(challenge,test)+
-          "\n\nExpected output:\n"+
-          expectedText(challenge,test)+
-          "\n\nYour output:\n"+
-          (result.output||"(No output)")+
-          "\n\n"+check.message,
+          testDetails(c,test)+
+          "\n\n"+result.error,
           false
         );
-
-        note("Check how your code handles different inputs.");
 
         return;
       }
 
-      passed++;
-    }
+      const validation=validateOutput(
+        c,result.output,test
+      );
 
-    /* All tests passed */
+      if(!validation.ok){
+
+        feedback(
+          "Another test case failed.\n\n"+
+          "Test inputs:\n"+
+          testDetails(c,test)+
+          "\n\nExpected:\n"+
+          expectedText(c,test)+
+          "\n\nYour output:\n"+
+          (result.output||"(No output)")+
+          "\n\n"+validation.error,
+          false
+        );
+
+        return;
+      }
+    }
 
     completed.add(current);
 
@@ -2844,43 +2663,34 @@ async function runCode(){
 
       values:[...values],
 
-      output:visibleResult.output,
+      output:visible.output,
 
-      parsed:visibleCheck.parsed
+      parsed:{}
     };
 
     feedback(
-      `Excellent! All ${totalTests} test cases passed.`,
+      `Excellent! All ${tests.length+1} test cases passed.`,
       true
     );
 
     celebrate(110);
-
     animateExecution(lastRun[current]);
 
   }catch(error){
 
-    $("output").textContent=
-      "Python engine error.";
-
     feedback(
-      "Unable to complete Python execution. "+
-      "Check your internet connection and try again.\n"+
+      "Unable to run Python.\n"+
+      "Check your internet connection and try again.\n\n"+
       error.message,
       false
     );
 
-    note("Python engine unavailable.");
-
   }finally{
-
     setBusy(false);
   }
 }
 
-/* =========================================
-   PYTHON EDITOR CONTROLS
-========================================= */
+/* EDITOR CONTROLS */
 
 const editor=$("editor");
 
@@ -2889,46 +2699,28 @@ editor.addEventListener("input",()=>{
   if(running)return;
 
   savedCode[current]=editor.value;
-
   invalidate();
 });
-
-function replaceSelection(text){
-
-  const start=editor.selectionStart;
-
-  const end=editor.selectionEnd;
-
-  editor.setRangeText(
-    text,start,end,"end"
-  );
-
-  editor.dispatchEvent(
-    new Event("input")
-  );
-}
 
 editor.addEventListener("keydown",event=>{
 
   if(running)return;
 
-  if(
-    event.key==="Enter"&&
-    (event.ctrlKey||event.metaKey)
-  ){
-
+  if((event.ctrlKey||event.metaKey)&&event.key==="Enter"){
     event.preventDefault();
-
     runCode();
-
     return;
   }
 
   const start=editor.selectionStart;
-
   const end=editor.selectionEnd;
-
   const value=editor.value;
+
+  const lineStart=start===0
+    ?0
+    :value.lastIndexOf("\n",start-1)+1;
+
+  const before=value.slice(lineStart,start);
 
   if(event.key==="Tab"){
 
@@ -2936,41 +2728,25 @@ editor.addEventListener("keydown",event=>{
 
     if(event.shiftKey){
 
-      const lineStart=
-        value.lastIndexOf("\n",start-1)+1;
+      const match=before.match(/ {1,4}$/);
 
-      const prefix=value.slice(
-        lineStart,start
-      );
-
-      const leading=prefix.match(/^ {1,4}/);
-
-      if(leading){
-
-        const amount=leading[0].length;
-
+      if(match){
         editor.setRangeText(
           "",
-          lineStart,
-          lineStart+amount,
-          "preserve"
-        );
-
-        editor.setSelectionRange(
-          Math.max(lineStart,start-amount),
-          Math.max(lineStart,end-amount)
-        );
-
-        editor.dispatchEvent(
-          new Event("input")
+          start-match[0].length,
+          start,
+          "end"
         );
       }
 
     }else{
 
-      replaceSelection("    ");
+      editor.setRangeText(
+        "    ",start,end,"end"
+      );
     }
 
+    editor.dispatchEvent(new Event("input"));
     return;
   }
 
@@ -2978,87 +2754,53 @@ editor.addEventListener("keydown",event=>{
 
     event.preventDefault();
 
-    const lineStart=
-      value.lastIndexOf("\n",start-1)+1;
+    const indent=before.match(/^[ \t]*/)[0];
 
-    const currentLine=value.slice(
-      lineStart,start
+    const extra=before.trimEnd().endsWith(":")
+      ?"    ":"";
+
+    editor.setRangeText(
+      "\n"+indent+extra,
+      start,end,"end"
     );
 
-    let indent=
-      currentLine.match(/^\s*/)[0];
-
-    if(currentLine.trimEnd().endsWith(":")){
-
-      indent+="    ";
-    }
-
-    replaceSelection("\n"+indent);
-
+    editor.dispatchEvent(new Event("input"));
     return;
   }
 
-  if(event.key==="Backspace"&&start===end){
+  if(event.key==="Backspace"&&
+     start===end&&
+     before.length>0&&
+     /^ +$/.test(before)){
 
-    const lineStart=
-      value.lastIndexOf("\n",start-1)+1;
+    event.preventDefault();
 
-    const prefix=value.slice(
-      lineStart,start
+    const remove=before.length%4||4;
+
+    editor.setRangeText(
+      "",
+      start-remove,
+      start,
+      "end"
     );
 
-    if(/^ +$/.test(prefix)){
-
-      event.preventDefault();
-
-      const amount=
-        prefix.length%4||4;
-
-      editor.setRangeText(
-        "",
-        start-amount,
-        start,
-        "end"
-      );
-
-      editor.dispatchEvent(
-        new Event("input")
-      );
-    }
+    editor.dispatchEvent(new Event("input"));
   }
 });
-
-/* =========================================
-   KEYBOARD NAVIGATION
-========================================= */
 
 document.addEventListener("keydown",event=>{
 
   if(running)return;
 
-  const tag=event.target?.tagName;
+  const tag=document.activeElement?.tagName;
 
-  if(
-    ["INPUT","TEXTAREA","SELECT","BUTTON"]
-      .includes(tag)
-  )return;
-
-  if(event.key==="ArrowRight"){
-
-    event.preventDefault();
-
-    forward();
+  if(["INPUT","TEXTAREA","SELECT","BUTTON"].includes(tag)){
+    return;
   }
 
-  if(event.key==="ArrowLeft"){
-
-    event.preventDefault();
-
-    previous();
-  }
+  if(event.key==="ArrowLeft")previous();
+  if(event.key==="ArrowRight")forward();
 });
-
-window.addEventListener("pagehide",resetWorker);
 
 updateNav();
 
