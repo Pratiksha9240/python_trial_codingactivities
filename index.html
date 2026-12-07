@@ -659,6 +659,21 @@ h1 span{color:var(--purple)}
     transition-duration:.01ms!important;
   }
 }
+
+.slide.active{animation:slideIn .45s ease both}
+@keyframes slideIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+.hero-card{transition:transform .25s,box-shadow .25s;animation:slideIn .65s both}
+.hero-card:nth-child(2){animation-delay:.12s}.hero-card:nth-child(3){animation-delay:.24s}.hero-card:nth-child(4){animation-delay:.36s}
+.hero-card:hover{transform:translateY(-6px);box-shadow:0 10px 24px #5e48c433}
+.structure-item{animation:arrive .55s cubic-bezier(.2,.8,.3,1.2) both}
+@keyframes arrive{from{opacity:0;transform:translateY(-18px) scale(.8)}to{opacity:1;transform:translateY(0) scale(1)}}
+.result.success{animation:successGlow .8s ease both}
+@keyframes successGlow{0%{transform:scale(.9)}55%{transform:scale(1.035);box-shadow:0 0 25px #48c89a66}100%{transform:scale(1)}}
+.feedback.good{animation:slideIn .35s ease both}.feedback.bad{animation:shake .35s ease}
+@keyframes shake{25%,75%{transform:translateX(-4px)}50%{transform:translateX(4px)}}
+.stock-change{animation:successGlow .65s ease both!important}
+.level.done{animation:pop .4s ease both}.editor:focus{box-shadow:0 0 0 3px #a99bf3}
+#finish .fa-trophy{animation:float 2s ease-in-out infinite}
 </style>
 </head>
 
@@ -1320,7 +1335,7 @@ const challenges=[
   expected:v=>[
     "Event: "+v[0],
     "Venue: "+v[1],
-    "Duration: "+v[2]+" hours"
+    "Duration: "+Number(v[2])+" hours"
   ],
 
   visual:"tuple",
@@ -1395,7 +1410,7 @@ const challenges=[
   expected:v=>[
     "Player name: "+v[0],
     "Favourite game: "+v[1],
-    "Player level: "+v[2]
+    "Player level: "+Number(v[2])
   ],
 
   visual:"dictionary",
@@ -1973,7 +1988,7 @@ function setResult(message,type="success",icon="fa-circle-check"){
 function populateBoard(record){
 
   const c=challenges[current];
-  const values=record.values;
+  const values=Array.isArray(record.parsed.structure)?record.parsed.structure:record.values;
   const board=$("structureBoard");
   const details=$("structureDetails");
 
@@ -2061,6 +2076,19 @@ function animateExecution(record){
 
   schedule(()=>{
     populateBoard(record);
+    note("Watch the values enter the data structure one by one.");
+    if(current===3){
+      const item=$("structureBoard").lastElementChild;
+      item.classList.add("highlight");
+      item.style.animationDelay=".85s";
+      schedule(()=>note("append() adds the new item at the end."),950);
+    }
+    if(current===7){
+      const item=$("structureBoard").lastElementChild;
+      item.textContent=record.values[1];
+      schedule(()=>{item.textContent=record.parsed.remaining;item.classList.add("stock-change");note("Sale recorded: stock reduced by "+record.values[2]);},850);
+    }
+    if(current===4||current===5)schedule(()=>note("Tuple values are stored in a fixed order."),850);
   },300);
 
   schedule(()=>{
@@ -2071,7 +2099,7 @@ function animateExecution(record){
     );
 
     note("Your Python data has been organised successfully.");
-  },900);
+  },1600);
 }
 
 function replay(){
@@ -2125,12 +2153,12 @@ def run_student():
         "Add", "Sub", "Mult", "Div",
         "FloorDiv", "Mod", "Pow",
         "UAdd", "USub", "Pass",
-        "Starred"
+        "Starred", "JoinedStr", "FormattedValue", "For", "If", "Compare", "Eq", "NotEq", "Lt", "LtE", "Gt", "GtE", "ListComp", "comprehension", "IfExp", "BoolOp", "And", "Or", "Not"
     }
 
     allowed_calls = {
         "print", "input", "int", "float",
-        "str", "len", "sum", "abs", "round"
+        "str", "len", "sum", "abs", "round", "list", "tuple", "dict", "range", "enumerate", "map", "min", "max"
     }
 
     nodes = list(ast.walk(tree))
@@ -2152,6 +2180,9 @@ def run_student():
                     error="Use ordinary variable names."
                 )
 
+        if isinstance(node, ast.Attribute) and node.attr not in {"append", "extend", "join", "format", "get", "update", "strip", "lower", "upper"}:
+            return result(False, error="Unsupported attribute.")
+
         if isinstance(node, ast.Call):
 
             if isinstance(node.func, ast.Name):
@@ -2164,7 +2195,7 @@ def run_student():
 
             elif isinstance(node.func, ast.Attribute):
 
-                if node.func.attr not in {"append"}:
+                if node.func.attr not in {"append", "extend", "join", "format", "get", "update", "strip", "lower", "upper"}:
                     return result(
                         False,
                         error="Use the appropriate list operation."
@@ -2175,29 +2206,6 @@ def run_student():
                     False,
                     error="This function is not needed here."
                 )
-
-    present = {type(node).__name__ for node in nodes}
-
-    for required_node in required:
-
-        if required_node not in present:
-            return result(
-                False,
-                error="Use the required Python data structure or operation."
-            )
-
-    input_calls = [
-        node for node in nodes
-        if isinstance(node, ast.Call)
-        and isinstance(node.func, ast.Name)
-        and node.func.id == "input"
-    ]
-
-    if len(input_calls) != len(values):
-        return result(
-            False,
-            error=f"Use exactly {len(values)} input() call(s)."
-        )
 
     print_calls = [
         node for node in nodes
@@ -2249,7 +2257,8 @@ def run_student():
             "len": len,
             "sum": sum,
             "abs": abs,
-            "round": round
+            "round": round, "list": list, "tuple": tuple, "dict": dict,
+            "range": range, "enumerate": enumerate, "map": map, "min": min, "max": max
         }
     }
 
@@ -2268,10 +2277,12 @@ def run_student():
                 "Read all the required input values."
             )
 
-        return result(
-            True,
-            output.getvalue()
-        )
+        name = payload["variable"]
+        structure = environment.get(name)
+        kind = {"list": list, "tuple": tuple, "dictionary": dict}[payload["kind"]]
+        if not isinstance(structure, kind):
+            return result(False, output.getvalue(), f"Create {name} as a {kind.__name__}.")
+        return result(True, output.getvalue(), parsed={"structure": structure})
 
     except Exception as e:
 
@@ -2433,7 +2444,8 @@ function executePython(c,code,values){
         payload:{
           code,
           values,
-          requiredNodes:c.requiredNodes||[]
+          requiredNodes:c.requiredNodes||[],
+          variable:c.rules.find(r=>r[0]==="Variable name")[1], kind:c.visual
         }
       });
 
@@ -2449,44 +2461,42 @@ function executePython(c,code,values){
 /* OUTPUT VALIDATION */
 
 function normalize(value){
-
-  return String(value)
-    .normalize("NFKC")
-    .replace(/\s+/g,"")
-    .toLowerCase();
+  return String(value).normalize("NFKC").replace(/\s+/g, "").toLowerCase();
 }
-
-function validateOutput(c,output,values){
-
+function validateOutput(c,output,values,parsed){
   const expected=c.expected(values);
-
-  const actual=String(output)
-    .split(/\r?\n/)
-    .map(line=>line.trim())
-    .filter(Boolean);
-
-  if(actual.length!==expected.length){
-
-    return {
-      ok:false,
-      error:
-        `Expected ${expected.length} output line(s), `+
-        `but received ${actual.length}.`
-    };
-  }
-
+  const actual=String(output).split(/\r?\n/).map(x=>x.trim()).filter(Boolean);
+  const index=challenges.indexOf(c);
+  const typed=values.map((v,i)=>c.inputs[i].type==="text"?v:Number(v));
+  const wanted=index===6?{name:typed[0],game:typed[1],level:typed[2]}:
+    index===7?{product:typed[0],stock:typed[1]-typed[2]}:typed;
+  const structure=parsed?.structure;
+  const same=Array.isArray(wanted)?Array.isArray(structure)&&wanted.length===structure.length&&wanted.every((v,i)=>v===structure[i]):
+    structure&&Object.keys(structure).length===Object.keys(wanted).length&&Object.keys(wanted).every(k=>structure[k]===wanted[k]);
+  if(!same)return {ok:false,error:"Check the values stored in your data structure."};
+  if(actual.length!==expected.length)return {ok:false,error:`Expected ${expected.length} output line(s), but received ${actual.length}.`};
+  const numeric=(a,b)=>/^[+-]?(?:\d+\.?\d*|\.\d+)(?:e[+-]?\d+)?$/i.test(a)&&Number(a)===Number(b);
   for(let i=0;i<expected.length;i++){
-
-    if(normalize(actual[i])!==normalize(expected[i])){
-
-      return {
-        ok:false,
-        error:
-          `Line ${i+1}: Expected "${expected[i]}".`
-      };
+    const split=expected[i].indexOf(":");
+    const label=expected[i].slice(0,split);
+    const colon=actual[i].indexOf(":");
+    let body=colon>=0&&normalize(actual[i].slice(0,colon))===normalize(label)?actual[i].slice(colon+1).trim():actual[i];
+    const target=expected[i].slice(split+1).trim();
+    if(normalize(body)===normalize(target))continue;
+    if(i===0&&index<=4){
+      const clean=body.replace(/^\s*[\[(]/, "").replace(/[\])]\s*$/, "");
+      const parts=clean.split(",").map(x=>x.trim().replace(/^(['"])(.*)\1$/, "$2"));
+      if(parts.length===typed.length&&parts.every((v,j)=>typeof typed[j]==="number"?numeric(v,typed[j]):normalize(v)===normalize(typed[j])))continue;
+      // Also accept Python repr for strings containing commas or quotes.
+      const repr=typed.map(v=>typeof v==="string"?JSON.stringify(v):String(v)).join(",");
+      if(normalize(clean)===normalize(repr))continue;
     }
+    if((index===1&&i===1)||(index===2&&i===1)||(index===4&&i>0)||(index===6&&i===2)||(index===7&&i===1)){
+      if(numeric(body,target))continue;
+    }
+    if(index===5&&i===2&&numeric(body.replace(/\s*hours?$/i,""),typed[2]))continue;
+    return {ok:false,error:`Line ${i+1}: Expected "${expected[i]}".`};
   }
-
   return {ok:true};
 }
 
@@ -2594,7 +2604,7 @@ async function runCode(){
     }
 
     const checked=validateOutput(
-      c,visible.output,values
+      c,visible.output,values,visible.parsed
     );
 
     if(!checked.ok){
@@ -2636,7 +2646,7 @@ async function runCode(){
       }
 
       const validation=validateOutput(
-        c,result.output,test
+        c,result.output,test,result.parsed
       );
 
       if(!validation.ok){
@@ -2665,7 +2675,7 @@ async function runCode(){
 
       output:visible.output,
 
-      parsed:{}
+      parsed:{...visible.parsed,remaining:visible.parsed.structure?.stock}
     };
 
     feedback(
