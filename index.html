@@ -4,7 +4,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Python Data Structures | Alphagen Learning</title>
+<title>Python Functions | Alphagen Learning</title>
 
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&family=Fira+Code:wght@400;500;600&display=swap" rel="stylesheet">
 <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" rel="stylesheet">
@@ -660,20 +660,33 @@ h1 span{color:var(--purple)}
   }
 }
 
-.slide.active{animation:slideIn .45s ease both}
-@keyframes slideIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
-.hero-card{transition:transform .25s,box-shadow .25s;animation:slideIn .65s both}
-.hero-card:nth-child(2){animation-delay:.12s}.hero-card:nth-child(3){animation-delay:.24s}.hero-card:nth-child(4){animation-delay:.36s}
-.hero-card:hover{transform:translateY(-6px);box-shadow:0 10px 24px #5e48c433}
-.structure-item{animation:arrive .55s cubic-bezier(.2,.8,.3,1.2) both}
-@keyframes arrive{from{opacity:0;transform:translateY(-18px) scale(.8)}to{opacity:1;transform:translateY(0) scale(1)}}
-.result.success{animation:successGlow .8s ease both}
-@keyframes successGlow{0%{transform:scale(.9)}55%{transform:scale(1.035);box-shadow:0 0 25px #48c89a66}100%{transform:scale(1)}}
-.feedback.good{animation:slideIn .35s ease both}.feedback.bad{animation:shake .35s ease}
-@keyframes shake{25%,75%{transform:translateX(-4px)}50%{transform:translateX(4px)}}
-.stock-change{animation:successGlow .65s ease both!important}
-.level.done{animation:pop .4s ease both}.editor:focus{box-shadow:0 0 0 3px #a99bf3}
-#finish .fa-trophy{animation:float 2s ease-in-out infinite}
+/* INDIVIDUAL APPLICATION ANIMATIONS */
+.morning-scene,.launch-scene,.character-scene,.travel-scene,.arcade-scene,.distance-scene{min-height:285px;border-radius:12px;position:relative;overflow:hidden;padding:20px}
+.morning-scene{background:linear-gradient(145deg,#FFF0C9,#F9D98B 58%,#E8B96B);display:flex;align-items:center;gap:20px;color:#49345B}.sun-disc{width:92px;height:92px;flex:none;border-radius:50%;display:grid;place-items:center;background:#FFD071;box-shadow:0 0 0 13px #FFD07144,0 0 40px #fff5b0}.sun-disc i{font-size:43px;color:#FFF9E8;animation:sunTurn 12s linear infinite}.morning-copy{position:relative;z-index:2;display:flex;flex-direction:column;gap:10px;max-width:350px}.scene-kicker{font-size:10px;font-weight:800;letter-spacing:2px;color:#98702B}.morning-copy strong{font-size:22px;line-height:1.25;opacity:0}.morning-copy p{margin:0;font-size:13px;opacity:0}.morning-copy b{font-size:12px;letter-spacing:1px;color:#7650A8;opacity:0}.morning-hills{position:absolute;bottom:-35px;left:0;right:0;height:100px}.morning-hills span{position:absolute;bottom:0;width:75%;height:90px;background:#A8B98A;border-radius:50% 50% 0 0}.morning-hills span+span{right:-10%;width:65%;height:65px;background:#7F9B7A}
+.launch-scene{background:radial-gradient(circle at 50% 35%,#33466B,#11182D 72%);color:#F6F2FF;text-align:center}.launch-stars{color:#FFD071;font-size:20px;letter-spacing:8px}.launch-count{font-size:46px;font-weight:800;color:#FFD071;margin:12px auto 0;position:relative;z-index:2}.rocket-wrap{position:absolute;left:50%;bottom:43px;transform:translateX(-50%);font-size:53px;color:#EAE7FE;transition:bottom 1.5s cubic-bezier(.2,.8,.2,1),transform 1.5s}.rocket-wrap i{transform:rotate(-45deg)}.rocket-flame{position:absolute;width:14px;height:28px;background:linear-gradient(#FFD071,#F07845);border-radius:50%;left:16px;top:42px;opacity:0}.launch-ground{position:absolute;bottom:35px;left:0;right:0;border-top:2px solid #64748B}.launch-status{position:absolute;bottom:10px;left:0;right:0;color:#9EB1D0;font-size:10px;letter-spacing:2px}.rocket-launch{bottom:340px;transform:translateX(-50%) rotate(-45deg)!important}.rocket-launch .rocket-flame{opacity:1}
+.character-scene{background:linear-gradient(135deg,#241B55,#5745A5);display:flex;align-items:center;justify-content:center;gap:24px;color:white}.character-orbit{position:absolute;border:1px solid #B9ADF566;border-radius:50%;width:230px;height:230px;left:7%;top:10%;transform:rotate(-25deg)}.orbit-two{width:285px;height:150px;transform:rotate(35deg)}.character-avatar{width:112px;height:112px;border-radius:32px;background:#FFD071;color:#4A3AAD;display:grid;place-items:center;font-size:52px;z-index:1;opacity:.3;transform:scale(.65);transition:.7s}.avatar-show{opacity:1;transform:scale(1) rotate(-6deg);box-shadow:0 12px 35px #100b3e88}.character-info{z-index:1;opacity:0;transform:translateX(18px);transition:.7s;max-width:230px}.character-show{opacity:1;transform:translateX(0)}.character-info>span{font-size:9px;letter-spacing:1.5px;color:#FFD071;font-weight:800}.character-info>strong{display:block;font-size:25px;margin:8px 0;overflow-wrap:anywhere}.power-chip{display:inline-flex;align-items:center;gap:8px;background:#FFFFFF1C;border:1px solid #FFFFFF44;padding:9px 12px;border-radius:20px;font-size:12px}.power-chip i{color:#FFD071}.character-glow .power-chip{background:#FFD071;color:#38276F;box-shadow:0 0 25px #FFD07166}
+.travel-scene{background:linear-gradient(135deg,#D9F2F5,#EEF3FF);display:flex;align-items:center;justify-content:center}.travel-route{position:absolute;left:8%;right:8%;top:48%;border-top:3px dashed #7B6ED4}.travel-route span{position:absolute;top:-6px;width:10px;height:10px;background:#FFD071;border-radius:50%}.travel-route span:nth-child(1){left:0}.travel-route span:nth-child(2){left:33%}.travel-route span:nth-child(3){left:66%}.travel-route span:nth-child(4){right:0}.travel-plane{position:absolute;top:26%;left:10%;font-size:27px;color:#5E48C4;transform:rotate(10deg);transition:left 1.4s ease}.plane-fly{left:78%}.boarding-pass{position:relative;z-index:2;width:min(330px,90%);background:white;border-radius:14px;padding:16px 20px;box-shadow:0 12px 28px #293b6640;opacity:0;transform:translateY(22px) rotate(-2deg);transition:.7s}.pass-show{opacity:1;transform:translateY(0) rotate(0)}.pass-top,.pass-bottom{display:flex;justify-content:space-between;align-items:center}.pass-top{font-size:10px;font-weight:800;color:#5E48C4;border-bottom:1px dashed #C8C0E8;padding-bottom:10px}.pass-top i{font-size:19px}.boarding-pass small{display:block;color:#85809A;font-size:9px;margin-top:13px;letter-spacing:1px}.boarding-pass>strong{display:block;font-size:24px;color:#28243D;margin:5px 0 13px;overflow-wrap:anywhere}.pass-bottom{border-top:1px dashed #C8C0E8;padding-top:10px;color:#77718D;font-size:10px}.pass-bottom b{color:#5E48C4;font-size:15px}
+.arcade-scene{background:linear-gradient(145deg,#21164D,#11182D);color:#F8F5FF;text-align:center}.arcade-top{display:flex;justify-content:space-between;color:#BDB4EF;font-size:10px;font-weight:800;letter-spacing:1px}.arcade-top i{color:#FFD071;margin-right:6px}.arcade-score{margin:17px auto 10px}.arcade-score small{display:block;color:#9F96D7;font-size:10px;letter-spacing:2px}.arcade-score strong{font:800 48px "Fira Code",monospace;color:#FFD071;display:block}.arcade-multiplication{display:flex;justify-content:center;align-items:center;gap:9px;color:#CFC9F5;font-size:10px}.arcade-multiplication b{font-size:17px;color:white}.arcade-multiplication i{color:#FFD071}.arcade-bar{height:9px;background:#FFFFFF22;border-radius:20px;margin:18px auto;width:75%;overflow:hidden}.arcade-bar span{display:block;width:0;height:100%;background:linear-gradient(90deg,#7B6ED4,#FFD071);border-radius:20px;transition:width 1s}.arcade-win{color:#FFD071;font-size:12px;font-weight:800;opacity:0;transform:scale(.7);transition:.5s}.win-show{opacity:1;transform:scale(1)}
+.distance-scene{background:linear-gradient(180deg,#CDECF8,#F7F5FF);display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}.distance-city{display:flex;flex-direction:column;align-items:center;gap:8px;color:#5E48C4;font-size:10px;font-weight:800;z-index:1}.distance-city i{font-size:29px}.distance-road{position:relative;flex:1;min-width:80px;height:8px;background:#52617A;border-radius:10px}.road-dashes{position:absolute;inset:3px 0;border-top:2px dashed white}.distance-road>i{position:absolute;left:0;top:-19px;font-size:25px;color:#5E48C4;transition:left 1.2s ease}.car-drive{left:calc(100% - 28px)!important}.distance-conversion{width:100%;display:flex;align-items:center;justify-content:center;gap:20px;margin-top:25px;background:#FFFFFFC9;border:1px solid #D9D3F5;border-radius:13px;padding:13px}.distance-conversion>div{display:flex;flex-direction:column;gap:5px;text-align:center}.distance-conversion small{font-size:9px;color:#77718D;font-weight:800;letter-spacing:1px}.distance-conversion strong{font:700 24px "Fira Code",monospace;color:#4A3AAD}.distance-conversion>i{color:#7B6ED4;font-size:20px}.metres-box strong{color:#16845A}.scene-reveal{animation:sceneReveal .6s ease both}.score-pop{animation:scorePop .65s ease both}@keyframes sceneReveal{0%{opacity:0;transform:translateY(12px) scale(.96)}100%{opacity:1;transform:translateY(0) scale(1)}}@keyframes scorePop{0%{transform:scale(.5);opacity:.2}70%{transform:scale(1.15)}100%{transform:scale(1);opacity:1}}@keyframes sunTurn{to{transform:rotate(360deg)}}
+@media(max-width:700px){.morning-scene{flex-direction:column;text-align:center}.character-scene{flex-direction:column;gap:12px;text-align:center}.character-orbit{left:15%;top:5%}.travel-scene{min-height:320px}.distance-conversion{gap:10px}.distance-conversion strong{font-size:18px}}
+
+/* TEEN-LEVEL APPLICATION PREVIEWS */
+.tech-scene{min-height:285px;border-radius:12px;position:relative;overflow:hidden;padding:17px;color:#EAF0FF;background:linear-gradient(145deg,#101B32,#182B49);font-family:"Fira Code",monospace}
+.tech-top,.energy-top,.journey-head,.league-heading,.download-top{display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:10px;letter-spacing:1px;color:#AFC0DF;border-bottom:1px solid #FFFFFF20;padding-bottom:11px}
+.tech-top i,.energy-top i,.league-heading i,.download-top i{color:#FFD071;margin-right:6px}
+.tech-top b,.journey-head b,.league-heading b,.download-top b{font-size:9px;color:#70E3B0}
+.server-rack{display:flex;justify-content:center;gap:13px;margin:20px auto 17px}
+.rack-unit{width:27%;max-width:115px;height:65px;border:1px solid #405777;background:#213653;border-radius:8px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;position:relative}
+.rack-unit i{font-size:20px;color:#8FA7D1}.rack-unit span{font-size:8px;color:#B9C8E3}.rack-unit b{position:absolute;right:8px;top:8px;width:6px;height:6px;border-radius:50%;background:#68758B}.rack-unit b.led-on{background:#55E6A7;box-shadow:0 0 12px #55E6A7}
+.metric-row{display:grid;grid-template-columns:1fr 1fr;gap:14px}.metric-row>div{background:#213653;padding:10px;border-radius:8px}.metric-row small,.journey-data small,.league-stats small,.download-data small{display:block;font-size:8px;letter-spacing:1px;color:#AFC0DF}.metric-row strong{display:block;font-size:22px;color:#FFD071;margin:4px 0}.meter-track{height:6px;display:block;background:#405777;border-radius:9px;overflow:hidden}.meter-track i{display:block;height:100%;width:0;background:#64DDB0;transition:width 1s}.tech-foot{text-align:center;color:#8298BB;font-size:8px;letter-spacing:1px;margin-top:15px}
+.satellite-scene{background:radial-gradient(circle at 25% 45%,#29466D,#101B32 67%)}.telemetry-orbit{position:absolute;border:1px solid #9AB4DF55;border-radius:50%;width:190px;height:95px;left:1%;top:35%;transform:rotate(-28deg)}.orbit-b{width:220px;height:125px;transform:rotate(48deg)}.satellite-icon{position:absolute;left:15%;top:43%;font-size:45px;color:#FFD071;transform:rotate(-18deg);transition:transform .8s}.satellite-active{transform:rotate(12deg) scale(1.15);filter:drop-shadow(0 0 12px #FFD071)}.telemetry-panel{position:relative;z-index:2;width:55%;margin-left:auto;background:#1D3150E8;border:1px solid #526B91;border-radius:10px;padding:13px}.telemetry-heading{font-size:8px;letter-spacing:1px;color:#B8C8E2;border-bottom:1px solid #FFFFFF22;padding-bottom:9px}.telemetry-heading span{float:right;color:#70E3B0}.telemetry-value{display:grid;grid-template-columns:1fr auto auto;align-items:baseline;gap:7px;margin-top:13px}.telemetry-value small{font-size:8px;color:#9EB2D2;letter-spacing:1px}.telemetry-value strong{font-size:19px;color:#FFD071}.telemetry-value em{font-size:9px;color:#AFC0DF;font-style:normal}.signal-bars{display:flex;gap:4px;justify-content:flex-end;margin-top:12px}.signal-bars i{width:13px;height:5px;border-radius:3px;background:#55DDA7}
+.energy-scene{background:linear-gradient(145deg,#102E3C,#152B43)}.energy-meter{display:flex;align-items:center;justify-content:center;gap:28px;margin:20px auto 12px}.meter-ring{width:130px;height:130px;border-radius:50%;border:8px solid #34566A;border-top-color:#FFD071;border-right-color:#4CD6A0;display:grid;place-items:center;box-shadow:0 0 25px #4CD6A033}.meter-ring>div{text-align:center}.meter-ring small{display:block;font-size:8px;color:#AFC0DF;letter-spacing:1px}.meter-ring strong{display:block;font-size:24px;color:#FFD071}.energy-reading{display:flex;flex-direction:column;gap:5px}.energy-reading small{font-size:8px;color:#AFC0DF;letter-spacing:1px}.energy-reading strong{font-size:17px;color:#F0F5FF}.energy-reading .bill-total{font-size:25px;color:#62E2B0}.energy-wave{height:22px;display:flex;align-items:end;justify-content:center;gap:5px}.energy-wave i{width:5px;height:40%;background:#4CD6A0;border-radius:4px;animation:wavePulse .8s ease-in-out infinite alternate}.energy-wave i:nth-child(2n){height:85%;animation-delay:.2s}.energy-wave i:nth-child(3n){height:60%;animation-delay:.4s}@keyframes wavePulse{to{height:100%;opacity:.55}}
+.journey-scene{background:linear-gradient(145deg,#17264A,#1B3854)}.route-line{height:82px;position:relative;margin:17px 18px 5px;border-bottom:3px dashed #637CA2}.route-start,.route-end{position:absolute;bottom:-11px;color:#FFD071;font-size:20px}.route-start{left:0}.route-end{right:0}.route-train{position:absolute;left:4%;bottom:8px;font-size:25px;color:#70DDB2;transition:left 1.2s ease}.train-move{left:83%}.journey-data{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:22px}.journey-data>div{background:#263E5D;border-radius:8px;padding:10px;text-align:center}.journey-data strong{display:block;font-size:15px;color:#FFD071;margin-top:6px}
+.league-scene{background:linear-gradient(145deg,#281A4E,#14213B)}.league-heading{color:#D2C9F4}.league-heading b{color:#FFD071}.league-score{text-align:center;margin:16px 0 12px}.league-score small{display:block;color:#AFA4E4;font-size:8px;letter-spacing:2px}.league-score strong{font-size:49px;color:#FFD071;line-height:1.2}.league-score span{font-size:10px;color:#BFB6E8;margin-left:7px}.league-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}.league-stats>div{background:#392B62;border:1px solid #574780;border-radius:8px;padding:9px;text-align:center}.league-stats strong{display:block;color:#F1EDFF;font-size:18px;margin-top:4px}.league-progress{height:7px;background:#FFFFFF20;border-radius:10px;margin-top:15px;overflow:hidden}.league-progress i{display:block;height:100%;width:0;background:linear-gradient(90deg,#8E7CE5,#FFD071);transition:width 1s}
+.download-scene{background:linear-gradient(145deg,#122A45,#1A2144)}.file-icon{display:flex;align-items:center;justify-content:center;gap:13px;margin:22px auto 16px;color:#D9E5FF;font-size:11px}.file-icon i{font-size:37px;color:#FFD071}.download-data{display:grid;grid-template-columns:1fr 1fr;gap:10px}.download-data>div{background:#263E5D;padding:10px;border-radius:8px}.download-data strong{display:block;color:#FFD071;font-size:16px;margin-top:5px}.download-track{height:9px;background:#405777;border-radius:10px;margin-top:17px;overflow:hidden}.download-track i{display:block;width:0;height:100%;background:linear-gradient(90deg,#7B6ED4,#55E6A7);border-radius:10px;transition:width 1.1s}.download-result{text-align:center;margin-top:12px}.download-result small{display:block;color:#AFC0DF;font-size:8px;letter-spacing:1px}.download-result strong{display:block;color:#65E2B2;font-size:19px;margin-top:4px}
+.number-pop{animation:numberPop .55s ease both}@keyframes numberPop{0%{transform:scale(.7);opacity:.2}70%{transform:scale(1.13)}100%{transform:scale(1);opacity:1}}
+@media(max-width:600px){.telemetry-panel{width:70%}.satellite-icon{left:5%;font-size:32px}.energy-meter{gap:13px}.meter-ring{width:105px;height:105px}.meter-ring strong{font-size:19px}.energy-reading .bill-total{font-size:20px}.journey-data strong{font-size:12px}}
+
 </style>
 </head>
 
@@ -682,11 +695,11 @@ h1 span{color:var(--purple)}
 <header>
   <div class="brand">
     <span class="logo">ALPHAGEN LEARNING</span>
-    <span class="brand-name">Python Data Structures</span>
+    <span class="brand-name">Python Functions • Ages 13–16</span>
   </div>
 
   <div class="progress">
-    Completed: <strong id="progress">0</strong> / 8
+    Completed: <strong id="progress">0</strong> / 6
     <div class="track">
       <div id="progressFill"></div>
     </div>
@@ -697,40 +710,39 @@ h1 span{color:var(--purple)}
 
 <section id="intro" class="slide center active">
 
-  <span class="tag">PYTHON DEVELOPMENT • LEVEL 4</span>
+  <span class="tag">PYTHON DEVELOPMENT • FUNCTIONS / AGES 13–16</span>
 
-  <h1>Organise <span>Your Data.</span></h1>
+  <h1>Build <span>Reusable Systems.</span></h1>
 
   <p class="subtitle">
-    Build useful programs using Python data structures.
+    Solve practical problems using functions, parameters, calculations and return values.
   </p>
 
   <div class="hero">
     <div class="hero-card">
-      <i class="fa-solid fa-list"></i>
-      Lists
+      <i class="fa-solid fa-code"></i>
+      Define
     </div>
     <div class="hero-card">
-      <i class="fa-solid fa-layer-group"></i>
-      Tuples
+      <i class="fa-solid fa-play"></i>
+      Call
     </div>
     <div class="hero-card">
-      <i class="fa-solid fa-book"></i>
-      Dictionaries
+      <i class="fa-solid fa-right-left"></i>
+      Parameters
     </div>
     <div class="hero-card">
-      <i class="fa-solid fa-database"></i>
-      Data Management
+      <i class="fa-solid fa-reply"></i>
+      Return Values
     </div>
   </div>
 
   <div class="concepts">
-    <span class="concept">list</span>
-    <span class="concept">append()</span>
-    <span class="concept">indexing</span>
-    <span class="concept">tuple</span>
-    <span class="concept">dict</span>
-    <span class="concept">key-value</span>
+    <span class="concept">def</span>
+    <span class="concept">function call</span>
+    <span class="concept">parameters</span>
+    <span class="concept">arguments</span>
+    <span class="concept">return</span>
   </div>
 
   <button class="btn yellow" onclick="start()">
@@ -845,9 +857,9 @@ h1 span{color:var(--purple)}
 
 <section id="finish" class="slide center">
 
-  <span class="tag">LEVEL 4 COMPLETED</span>
+  <span class="tag">FUNCTIONS MASTERED</span>
 
-  <h1>Python <span>Data Expert!</span></h1>
+  <h1>Python <span>Function Pro!</span></h1>
 
   <div style="font-size:85px;color:#FFD071;margin:20px">
     <i class="fa-solid fa-trophy"></i>
@@ -855,13 +867,13 @@ h1 span{color:var(--purple)}
 
   <div class="finish-score">
     <div>CHALLENGES COMPLETED</div>
-    <strong>8 / 8</strong>
+    <strong>6 / 6</strong>
   </div>
 
   <div class="concepts">
-    <span class="concept">Lists</span>
-    <span class="concept">Tuples</span>
-    <span class="concept">Dictionaries</span>
+    <span class="concept">Functions</span>
+    <span class="concept">Parameters</span>
+    <span class="concept">Return values</span>
   </div>
 
   <button class="btn yellow" onclick="restart()">
@@ -879,7 +891,7 @@ h1 span{color:var(--purple)}
     Previous
   </button>
 
-  <span id="navInfo">Python Data Structures</span>
+  <span id="navInfo">Python Functions</span>
 
   <button class="nav-btn" id="navNext" onclick="forward()">
     Next <i class="fa-solid fa-arrow-right"></i>
@@ -898,602 +910,147 @@ const field=(label,value,type="text")=>({
 });
 
 const challenges=[
-
-/* =========================================
-   LISTS — CHALLENGES 1–4
-========================================= */
-
-/* CHALLENGE 1 */
-
+/* FUNCTIONS WITHOUT PARAMETERS — 1 */
 {
-  title:"Reading Tracker",
-  short:"Reading Tracker",
-  icon:"fa-book-open",
-
-  topic:"Lists",
-
-  description:
-    "Create a reading tracker that stores the names of three books.",
-
+  title:"Cloud Server Status Monitor",
+  short:"Server Monitor",
+  icon:"fa-server",
+  topic:"Functions without Parameters",
+  description:"Build a reusable status report for a cloud server. The function should display the system information whenever it is called.",
   steps:[
-    "Input the names of three books.",
-    "Store all three book names in a list called books.",
-    "Display the complete reading list.",
-    "Print the name of the first book."
+    "Define a function named server_report() with no parameters.",
+    "Print the three status lines shown in the expected output.",
+    "Keep the print() statements inside the function.",
+    "Call server_report() to generate the report."
   ],
-
-  rules:[
-    ["Data structure","List"],
-    ["Variable name","books"],
-    ["First book","Index 0"]
-  ],
-
-  concepts:["list","input()","print()","indexing"],
-
-  requiredNodes:["List","Subscript"],
-
-  hint:"Create one list containing all three book names.",
-
-  inputs:[
-    field("Book 1","The Hobbit"),
-    field("Book 2","Harry Potter"),
-    field("Book 3","Matilda")
-  ],
-
-  tests:[
-    ["The Hobbit","Harry Potter","Matilda"],
-    ["Atomic Habits","Deep Work","Ikigai"],
-    ["Dune","Foundation","The Martian"],
-    ["Python Basics","Coding World","Data Science"],
-    ["The Alchemist","Wings of Fire","Wonder"]
-  ],
-
-  starter:
-`# Reading Tracker
-
-# Input three book names
-
-# Create a list called books
-
-# Print the complete reading list
-
-# Print the first book
-`,
-
-  expected:v=>[
-    "Reading list: "+v.join(", "),
-    "First book: "+v[0]
-  ],
-
-  visual:"list",
-  visualTitle:"READING TRACKER",
-  visualIcon:"fa-book-open",
-  visualLabels:["Book 1","Book 2","Book 3"]
+  rules:[["Function name","server_report"],["Parameters","None"],["Report","Server, CPU, memory"],["Call","server_report()"]],
+  concepts:["def","function call","print()"],
+  requiredNodes:["FunctionDef"], requiredCalls:["server_report"],
+  requiredFunction:"server_report", requiredParams:0,
+  hint:"A function can group several related instructions into one reusable command.",
+  inputs:[], tests:[[]],
+  starter:`# Cloud Server Status Monitor\n\n# Define server_report()\n\n\n# Call the function\n`,
+  expected:()=>["Server: ONLINE","CPU usage: 42%","Memory usage: 68%"],
+  visualTitle:"CLOUD SERVER MONITOR", visualIcon:"fa-server"
 },
-
-/* CHALLENGE 2 */
-
+/* FUNCTIONS WITH PARAMETERS — 2–3 */
 {
-  title:"Cafe Order Manager",
-  short:"Cafe Order",
-  icon:"fa-mug-hot",
-
-  topic:"Lists + len()",
-
-  description:
-    "Create a cafe order manager that stores customer orders and counts the number of items.",
-
+  title:"Satellite Telemetry Formatter",
+  short:"Satellite Telemetry",
+  icon:"fa-satellite",
+  topic:"Functions with Parameters",
+  description:"Create a function that formats two live-style telemetry values into a readable satellite report.",
   steps:[
-    "Input three food items ordered by a customer.",
-    "Store the items in a list called order.",
-    "Display all the ordered items.",
-    "Use len() to calculate the number of items."
+    "Input the satellite altitude and velocity as whole numbers.",
+    "Define format_telemetry() with altitude and velocity parameters.",
+    "Print both values with the correct labels and units.",
+    "Call the function using the two input variables."
   ],
-
-  rules:[
-    ["Data structure","List"],
-    ["Variable name","order"],
-    ["Count","len(order)"]
-  ],
-
-  concepts:["list","len()","input()","print()"],
-
-  requiredNodes:["List","Call"],
-
-  hint:"Use len() to find how many items are in the order.",
-
-  inputs:[
-    field("First item","Sandwich"),
-    field("Second item","Coffee"),
-    field("Third item","Muffin")
-  ],
-
-  tests:[
-    ["Sandwich","Coffee","Muffin"],
-    ["Pizza","Juice","Cookie"],
-    ["Burger","Fries","Milkshake"],
-    ["Tea","Toast","Cake"],
-    ["Pasta","Water","Salad"]
-  ],
-
-  starter:
-`# Cafe Order Manager
-
-# Input three food items
-
-# Create a list called order
-
-# Print all ordered items
-
-# Print the number of items
-`,
-
-  expected:v=>[
-    "Order: "+v.join(", "),
-    "Number of items: 3"
-  ],
-
-  visual:"list",
-  visualTitle:"CAFE ORDER",
-  visualIcon:"fa-mug-hot",
-  visualLabels:["Order 1","Order 2","Order 3"]
+  rules:[["Function name","format_telemetry"],["Parameters","altitude, velocity"],["Altitude unit","metres (m)"],["Velocity unit","metres per second (m/s)"]],
+  concepts:["def","parameters","arguments","f-strings"],
+  requiredNodes:["FunctionDef","arg"], requiredCalls:["format_telemetry"],
+  requiredFunction:"format_telemetry", requiredParams:2,
+  hint:"Use the parameter names in the function body. Include the units in each output line.",
+  inputs:[field("Altitude (m)","42000","int"),field("Velocity (m/s)","7600","int")],
+  tests:[["42000","7600"],["38500","7450"],["51000","8100"],["28000","6900"],["46500","7800"]],
+  starter:`# Satellite Telemetry Formatter\n# Define format_telemetry() with two parameters\n\n\n# Call the function\n`,
+  expected:v=>["Altitude: "+v[0]+" m","Velocity: "+v[1]+" m/s"],
+  visualTitle:"SATELLITE TELEMETRY", visualIcon:"fa-satellite"
 },
-
-/* CHALLENGE 3 */
-
 {
-  title:"Game Scoreboard",
-  short:"Game Scores",
-  icon:"fa-gamepad",
-
-  topic:"Lists + Arithmetic",
-
-  description:
-    "Create a scoreboard that stores three game scores and calculates the player's total score.",
-
+  title:"Smart Building Energy Bill",
+  short:"Energy Calculator",
+  icon:"fa-bolt",
+  topic:"Functions with Parameters",
+  description:"A smart building tracks electricity usage. Create a function that calculates the bill from energy units and the price per unit.",
   steps:[
-    "Input three game scores.",
-    "Convert each score into an integer.",
-    "Store the scores in a list called scores.",
-    "Calculate the total using the list values.",
-    "Print the scores and total."
+    "Input the energy used in kWh and the cost per kWh.",
+    "Define calculate_energy_cost() with units and rate as parameters.",
+    "Multiply units by rate and print the returned bill amount.",
+    "Call the function with the input values."
   ],
-
-  rules:[
-    ["Data structure","List"],
-    ["Variable name","scores"],
-    ["Total","Addition (+)"]
-  ],
-
-  concepts:["list","int()","indexing","+","print()"],
-
-  requiredNodes:["List","Subscript","Add"],
-
-  hint:"Access each score using its index and add the three values.",
-
-  inputs:[
-    field("Game 1 score","120","int"),
-    field("Game 2 score","150","int"),
-    field("Game 3 score","180","int")
-  ],
-
-  tests:[
-    ["120","150","180"],
-    ["50","75","100"],
-    ["200","250","300"],
-    ["10","20","30"],
-    ["450","350","200"]
-  ],
-
-  starter:
-`# Game Scoreboard
-
-# Input three scores
-
-# Convert scores into integers
-
-# Create a list called scores
-
-# Calculate the total score
-
-# Print scores and total
-`,
-
-  expected:v=>{
-    const scores=v.map(Number);
-    return [
-      "Scores: "+scores.join(", "),
-      "Total score: "+scores.reduce((a,b)=>a+b,0)
-    ];
-  },
-
-  visual:"list",
-  visualTitle:"GAME SCOREBOARD",
-  visualIcon:"fa-trophy",
-  visualLabels:["Game 1","Game 2","Game 3"],
-  numeric:true
+  rules:[["Function name","calculate_energy_cost"],["Parameters","units, rate"],["Calculation","units × rate"],["Output","Energy cost: $amount"]],
+  concepts:["parameters","arguments","multiplication","return"],
+  requiredNodes:["FunctionDef","arg","Return"], requiredCalls:["calculate_energy_cost"],
+  requiredFunction:"calculate_energy_cost", requiredParams:2,
+  hint:"Return the calculated amount from the function. Use round(amount, 2) to keep two decimal places.",
+  inputs:[field("Energy used (kWh)","245","int"),field("Rate per kWh ($)","0.18","float")],
+  tests:[["245","0.18"],["120","0.22"],["380","0.15"],["96","0.25"],["510","0.14"]],
+  starter:`# Smart Building Energy Bill\n# Define calculate_energy_cost()\n# Return the bill amount rounded to 2 decimal places\n\n\n# Call the function and store the returned value\ncost = calculate_energy_cost(units, rate)\n\nprint(f"Energy cost: \${cost:.2f}")\n`,
+  expected:v=>["Energy cost: $"+(Number(v[0])*Number(v[1])).toFixed(2)],
+  visualTitle:"SMART ENERGY METER", visualIcon:"fa-bolt"
 },
-
-/* CHALLENGE 4 */
-
+/* FUNCTIONS WITH PARAMETERS + RETURN — 4–6 */
 {
-  title:"Travel Packing List",
-  short:"Packing List",
-  icon:"fa-suitcase",
-
-  topic:"Lists + append()",
-
-  description:
-    "Create a packing list for a trip. Add a new item to the existing list before displaying the final list.",
-
+  title:"Public Transport Journey Planner",
+  short:"Journey Planner",
+  icon:"fa-train-subway",
+  topic:"Parameters + return",
+  description:"Build a journey-time calculator that estimates how long a trip will take at a given average speed.",
   steps:[
-    "Input four items you want to pack.",
-    "Store the items in a list called packing_list.",
-    "Input one more item.",
-    "Use append() to add the new item to the list.",
-    "Print the updated list and its last item."
+    "Input the journey distance in kilometres and average speed in km/h.",
+    "Define estimate_journey_time() with distance and speed parameters.",
+    "Return distance divided by speed, rounded to two decimal places.",
+    "Print the returned travel time in hours."
   ],
-
-  rules:[
-    ["Data structure","List"],
-    ["Variable name","packing_list"],
-    ["Add an item","append()"],
-    ["Last item","Index -1"]
-  ],
-
-  concepts:["list","append()","indexing","input()"],
-
-  requiredNodes:["List","Attribute","Subscript"],
-
-  hint:"Use append() to add the fifth item to your existing list.",
-
-  inputs:[
-    field("Item 1","Clothes"),
-    field("Item 2","Shoes"),
-    field("Item 3","Camera"),
-    field("Item 4","Charger"),
-    field("New item","Headphones")
-  ],
-
-  tests:[
-    ["Clothes","Shoes","Camera","Charger","Headphones"],
-    ["Passport","Wallet","Phone","Watch","Sunglasses"],
-    ["Notebook","Pen","Laptop","Mouse","Adapter"],
-    ["Towel","Soap","Brush","Bottle","Sunscreen"],
-    ["Jacket","Jeans","Socks","Cap","Umbrella"]
-  ],
-
-  starter:
-`# Travel Packing List
-
-# Input four packing items
-
-# Create a list called packing_list
-
-# Input one more item
-
-# Add the new item using append()
-
-# Print the updated list
-
-# Print the last item
-`,
-
-  expected:v=>[
-    "Packing list: "+v.join(", "),
-    "Last item: "+v[4]
-  ],
-
-  visual:"list",
-  visualTitle:"TRAVEL PACKING",
-  visualIcon:"fa-suitcase",
-  visualLabels:["Item 1","Item 2","Item 3","Item 4","New item"]
+  rules:[["Function name","estimate_journey_time"],["Parameters","distance, speed"],["Calculation","distance ÷ speed"],["Return","Hours, rounded to 2 decimals"]],
+  concepts:["parameters","return","division","round()"],
+  requiredNodes:["FunctionDef","arg","Return"], requiredCalls:["estimate_journey_time"],
+  requiredFunction:"estimate_journey_time", requiredParams:2,
+  hint:"The function should return round(distance / speed, 2). Print the returned value outside the function.",
+  inputs:[field("Distance (km)","36","int"),field("Average speed (km/h)","48","int")],
+  tests:[["36","48"],["125","50"],["18","30"],["72","60"],["210","80"]],
+  starter:`# Public Transport Journey Planner\n# Define estimate_journey_time()\n# Return the journey time rounded to 2 decimal places\n\n\n# Call the function\nhours = estimate_journey_time(distance, speed)\nprint("Journey time: ", hours, " hours", sep="")\n`,
+  expected:v=>["Journey time: "+pythonRound(Number(v[0])/Number(v[1]),2).toFixed(2)+" hours"],
+  visualTitle:"JOURNEY PLANNER", visualIcon:"fa-train-subway"
 },
-
-/* =========================================
-   TUPLES — CHALLENGES 5–6
-========================================= */
-
-/* CHALLENGE 5 */
-
 {
-  title:"3D Location Tracker",
-  short:"3D Coordinates",
-  icon:"fa-location-dot",
-
-  topic:"Tuples + Indexing",
-
-  description:
-    "Create a 3D location tracker that stores the X, Y and Z coordinates of a location.",
-
+  title:"Esports League Points Table",
+  short:"League Points",
+  icon:"fa-ranking-star",
+  topic:"Multiple Parameters + return",
+  description:"Create a points calculator for a league table. Teams earn points for wins and draws, while losses earn zero points.",
   steps:[
-    "Input the X, Y and Z coordinates.",
-    "Convert the values into numbers.",
-    "Store the coordinates in a tuple called coordinates.",
-    "Print the complete tuple.",
-    "Access and print each coordinate using its index."
+    "Input the number of wins, draws and losses.",
+    "Define calculate_league_points() with wins, draws and losses parameters.",
+    "Calculate 3 points for each win and 1 point for each draw.",
+    "Return the total and print the league points."
   ],
-
-  rules:[
-    ["Data structure","Tuple"],
-    ["Variable name","coordinates"],
-    ["X coordinate","Index 0"],
-    ["Y coordinate","Index 1"],
-    ["Z coordinate","Index 2"]
-  ],
-
-  concepts:["tuple","float()","indexing","print()"],
-
-  requiredNodes:["Tuple","Subscript"],
-
-  hint:"Store all three coordinates together in one tuple.",
-
-  inputs:[
-    field("X coordinate","10.5","float"),
-    field("Y coordinate","20.5","float"),
-    field("Z coordinate","30.5","float")
-  ],
-
-  tests:[
-    ["10.5","20.5","30.5"],
-    ["0","0","0"],
-    ["15","25","35"],
-    ["-5.5","10.25","8"],
-    ["100.5","200.5","300.5"]
-  ],
-
-  starter:
-`# 3D Location Tracker
-
-# Input X, Y and Z coordinates
-
-# Convert them into numbers
-
-# Create a tuple called coordinates
-
-# Print the complete tuple
-
-# Print each coordinate using indexing
-`,
-
-  expected:v=>{
-    const a=v.map(Number);
-    return [
-      "Coordinates: "+a.join(", "),
-      "X coordinate: "+a[0],
-      "Y coordinate: "+a[1],
-      "Z coordinate: "+a[2]
-    ];
-  },
-
-  visual:"tuple",
-  visualTitle:"3D LOCATION TRACKER",
-  visualIcon:"fa-location-dot",
-  visualLabels:["X","Y","Z"],
-  numeric:true
+  rules:[["Function name","calculate_league_points"],["Parameters","wins, draws, losses"],["Win","3 points"],["Draw / loss","1 point / 0 points"]],
+  concepts:["three parameters","return","multiplication","addition"],
+  requiredNodes:["FunctionDef","arg","Return"], requiredCalls:["calculate_league_points"],
+  requiredFunction:"calculate_league_points", requiredParams:3,
+  hint:"Use wins * 3 + draws. You still need the losses parameter even though it adds zero points.",
+  inputs:[field("Wins","8","int"),field("Draws","3","int"),field("Losses","2","int")],
+  tests:[["8","3","2"],["5","4","3"],["10","0","1"],["2","6","4"],["12","2","0"]],
+  starter:`# Esports League Points Table\n\n# Define calculate_league_points() with three parameters\n# Return the total league points\n\n\n# Call the function and print the result\npoints = calculate_league_points(wins, draws, losses)\nprint("League points: ", points, sep="")\n`,
+  expected:v=>["League points: "+(Number(v[0])*3+Number(v[1]))],
+  visualTitle:"ESPORTS LEAGUE TABLE", visualIcon:"fa-ranking-star"
 },
-
-/* CHALLENGE 6 */
-
 {
-  title:"Event Information System",
-  short:"Event Details",
-  icon:"fa-calendar-days",
-
-  topic:"Tuples + Unpacking",
-
-  description:
-    "Create an event information system that stores event details together and assigns the tuple values to separate variables.",
-
+  title:"Software Download Estimator",
+  short:"Download Estimator",
+  icon:"fa-cloud-arrow-down",
+  topic:"Parameters + return + rounding",
+  description:"Estimate how long a software download will take based on file size and download speed.",
   steps:[
-    "Input the event name, venue and duration.",
-    "Convert the duration into an integer.",
-    "Store all three values in a tuple called event.",
-    "Unpack the tuple into event_name, venue and duration.",
-    "Print each event detail."
+    "Input the file size in MB and download speed in MB per second.",
+    "Define estimate_download_time() with file_size and speed parameters.",
+    "Calculate file_size divided by speed and return the result rounded to two decimals.",
+    "Print the estimated time in seconds."
   ],
-
-  rules:[
-    ["Data structure","Tuple"],
-    ["Variable name","event"],
-    ["Unpacking","Three variables"],
-    ["Output","Event details"]
-  ],
-
-  concepts:["tuple","unpacking","assignment","int()"],
-
-  requiredNodes:["Tuple","Assign"],
-
-  hint:"Assign the three tuple values to three separate variables.",
-
-  inputs:[
-    field("Event name","Tech Fest"),
-    field("Venue","Main Auditorium"),
-    field("Duration (hours)","5","int")
-  ],
-
-  tests:[
-    ["Tech Fest","Main Auditorium","5"],
-    ["Science Fair","School Hall","3"],
-    ["Music Night","Open Ground","4"],
-    ["Coding Competition","Lab 2","6"],
-    ["Art Exhibition","Gallery","2"]
-  ],
-
-  starter:
-`# Event Information System
-
-# Input event name, venue and duration
-
-# Create a tuple called event
-
-# Unpack the tuple into three variables
-
-# Print the event information
-`,
-
-  expected:v=>[
-    "Event: "+v[0],
-    "Venue: "+v[1],
-    "Duration: "+Number(v[2])+" hours"
-  ],
-
-  visual:"tuple",
-  visualTitle:"EVENT INFORMATION",
-  visualIcon:"fa-calendar-days",
-  visualLabels:["Event","Venue","Duration"]
-},
-
-/* =========================================
-   DICTIONARIES — CHALLENGES 7–8
-========================================= */
-
-/* CHALLENGE 7 */
-
-{
-  title:"Player Profile Manager",
-  short:"Player Profile",
-  icon:"fa-user-astronaut",
-
-  topic:"Dictionaries + Keys",
-
-  description:
-    "Create a player profile that stores information using key-value pairs.",
-
-  steps:[
-    "Input the player's name, favourite game and level.",
-    "Convert the level into an integer.",
-    "Create a dictionary called player with the three details.",
-    "Use the dictionary keys to access each value.",
-    "Print the complete player profile information."
-  ],
-
-  rules:[
-    ["Data structure","Dictionary"],
-    ["Variable name","player"],
-    ["Keys","name, game, level"],
-    ["Access values","Dictionary keys"]
-  ],
-
-  concepts:["dictionary","key-value","dict[key]","int()"],
-
-  requiredNodes:["Dict","Subscript"],
-
-  hint:"Use the keys 'name', 'game' and 'level' to access the values.",
-
-  inputs:[
-    field("Player name","Alex"),
-    field("Favourite game","Minecraft"),
-    field("Player level","15","int")
-  ],
-
-  tests:[
-    ["Alex","Minecraft","15"],
-    ["Sam","Roblox","20"],
-    ["Jamie","Fortnite","35"],
-    ["Taylor","Chess","10"],
-    ["Jordan","Rocket League","25"]
-  ],
-
-  starter:
-`# Player Profile Manager
-
-# Input player name, favourite game and level
-
-# Create a dictionary called player
-
-# Store the details using keys
-
-# Print the player information using dictionary keys
-`,
-
-  expected:v=>[
-    "Player name: "+v[0],
-    "Favourite game: "+v[1],
-    "Player level: "+Number(v[2])
-  ],
-
-  visual:"dictionary",
-  visualTitle:"PLAYER PROFILE",
-  visualIcon:"fa-user-astronaut",
-  visualLabels:["name","game","level"]
-},
-
-/* CHALLENGE 8 */
-
-{
-  title:"Store Inventory Manager",
-  short:"Store Inventory",
-  icon:"fa-boxes-stacked",
-
-  topic:"Dictionaries + Updating Values",
-
-  description:
-    "Create a store inventory system that tracks product stock and updates the quantity after a sale.",
-
-  steps:[
-    "Input the product name and available stock.",
-    "Create a dictionary called inventory using product and stock as keys.",
-    "Input the quantity of products sold.",
-    "Update the stock value by subtracting the quantity sold.",
-    "Print the product name and remaining stock."
-  ],
-
-  rules:[
-    ["Data structure","Dictionary"],
-    ["Variable name","inventory"],
-    ["Keys","product, stock"],
-    ["Update stock","Subtraction (-)"]
-  ],
-
-  concepts:["dictionary","key-value","dict[key]","-","assignment"],
-
-  requiredNodes:["Dict","Subscript","Sub"],
-
-  hint:"Access the stock value using its key and update it after subtracting the quantity sold.",
-
-  inputs:[
-    field("Product name","Wireless Mouse"),
-    field("Available stock","50","int"),
-    field("Quantity sold","12","int")
-  ],
-
-  tests:[
-    ["Wireless Mouse","50","12"],
-    ["Keyboard","100","25"],
-    ["Monitor","40","10"],
-    ["Headphones","75","30"],
-    ["Laptop","20","5"]
-  ],
-
-  starter:
-`# Store Inventory Manager
-
-# Input product name and available stock
-
-# Create a dictionary called inventory
-
-# Input quantity sold
-
-# Update the stock value
-
-# Print product name and remaining stock
-`,
-
-  expected:v=>[
-    "Product: "+v[0],
-    "Remaining stock: "+(Number(v[1])-Number(v[2]))
-  ],
-
-  visual:"dictionary",
-  visualTitle:"STORE INVENTORY",
-  visualIcon:"fa-boxes-stacked",
-  visualLabels:["product","stock"],
-  numeric:true
+  rules:[["Function name","estimate_download_time"],["Parameters","file_size, speed"],["Calculation","file_size ÷ speed"],["Return","Seconds, rounded to 2 decimals"]],
+  concepts:["parameters","return","division","round()"],
+  requiredNodes:["FunctionDef","arg","Return"], requiredCalls:["estimate_download_time"],
+  requiredFunction:"estimate_download_time", requiredParams:2,
+  hint:"Use return round(file_size / speed, 2). Make sure you call the function and print its returned value.",
+  inputs:[field("File size (MB)","850","int"),field("Download speed (MB/s)","25","int")],
+  tests:[["850","25"],["1200","40"],["500","12"],["2400","80"],["675","15"]],
+  starter:`# Software Download Estimator\n\n# Define estimate_download_time()\n# Return the download time rounded to 2 decimal places\n\n\n# Call the function and display the result\nseconds = estimate_download_time(file_size, speed)\nprint("Estimated time: ", seconds, " seconds", sep="")\n`,
+  expected:v=>["Estimated time: "+pythonRound(Number(v[0])/Number(v[1]),2).toFixed(2)+" seconds"],
+  visualTitle:"DOWNLOAD ESTIMATOR", visualIcon:"fa-cloud-arrow-down"
 }
-
 ];
-
 const TOTAL=challenges.length;
 
 let current=-1;
@@ -1589,7 +1146,7 @@ function updateNav(){
 
   $("navInfo").textContent=
     current<0
-      ?"Python Data Structures"
+      ?"Python Functions"
       :current>=TOTAL
         ?"Level Completed"
         :`Challenge ${current+1} / ${TOTAL}`;
@@ -1653,6 +1210,22 @@ function formatValue(value){
     return String(Number(value.toPrecision(12)));
   }
   return String(value);
+}
+
+// Match Python round() behaviour (ties to even), used by the Python challenges.
+function pythonRound(value,digits=2){
+  const factor=10**digits;
+  const scaled=value*factor;
+  const lower=Math.floor(scaled);
+  const fraction=scaled-lower;
+  const tolerance=Number.EPSILON*Math.max(1,Math.abs(scaled))*2;
+  let rounded;
+  if(Math.abs(fraction-0.5)<=tolerance){
+    rounded=(lower%2===0)?lower:lower+1;
+  }else{
+    rounded=Math.round(scaled);
+  }
+  return rounded/factor;
 }
 
 function expectedText(c,values){
@@ -1844,274 +1417,29 @@ async function copyCode(){
   }
 }
 
-/* VISUALS */
-
-function visualHeader(title,icon){
-  return `
-    <div class="visual-header">
-      <span>${title}</span>
-      <i class="fa-solid ${icon}"></i>
-    </div>
-  `;
-}
-
-function card(label,id,icon){
-  return `
-    <div class="data-card">
-      <i class="fa-solid ${icon}"></i>
-      <div class="data-label">${label}</div>
-      <div class="data-value" id="${id}">—</div>
-    </div>
-  `;
-}
-
-function resultBox(){
-  return `
-    <div class="result" id="resultBox">
-      <i class="fa-solid fa-hourglass-half" id="resultIcon"></i>
-      <strong id="resultText">Awaiting result</strong>
-    </div>
-  `;
-}
-
+/* SCENE-BASED APPLICATION VISUALS */
+function visualHeader(title,icon){return `<div class="visual-header"><span>${title}</span><i class="fa-solid ${icon}"></i></div>`;}
 function buildVisual(){
-
-  if(current<0||current>=TOTAL)return;
-
-  const c=challenges[current];
-
-  let html="";
-
-  if(c.visual==="list"){
-
-    html=`
-      ${visualHeader(c.visualTitle,c.visualIcon)}
-
-      <div class="structure-title">
-        LIST STRUCTURE
-      </div>
-
-      <div class="structure-board" id="structureBoard">
-        <div class="structure-item">[ ]</div>
-      </div>
-
-      <div class="visual-grid">
-        ${card("Data structure","structureType","fa-list")}
-        ${card("Number of items","structureCount","fa-hashtag")}
-      </div>
-
-      <div class="structure-title">LIST CONTENTS</div>
-
-      <div class="structure-board" id="structureDetails">
-        <div class="structure-item">Waiting for Python...</div>
-      </div>
-
-      ${resultBox()}
-    `;
-  }
-
-  if(c.visual==="tuple"){
-
-    html=`
-      ${visualHeader(c.visualTitle,c.visualIcon)}
-
-      <div class="structure-title">
-        TUPLE STRUCTURE
-      </div>
-
-      <div class="structure-board" id="structureBoard">
-        <div class="structure-item">( )</div>
-      </div>
-
-      <div class="visual-grid">
-        ${card("Data structure","structureType","fa-layer-group")}
-        ${card("Number of values","structureCount","fa-hashtag")}
-      </div>
-
-      <div class="structure-title">TUPLE VALUES</div>
-
-      <div class="structure-board" id="structureDetails">
-        <div class="structure-item">Waiting for Python...</div>
-      </div>
-
-      ${resultBox()}
-    `;
-  }
-
-  if(c.visual==="dictionary"){
-
-    html=`
-      ${visualHeader(c.visualTitle,c.visualIcon)}
-
-      <div class="structure-title">
-        DICTIONARY KEY-VALUE PAIRS
-      </div>
-
-      <div class="structure-board" id="structureBoard">
-        <div class="structure-item">{ }</div>
-      </div>
-
-      <div class="visual-grid">
-        ${card("Data structure","structureType","fa-book")}
-        ${card("Number of keys","structureCount","fa-key")}
-      </div>
-
-      <div class="structure-title">STORED INFORMATION</div>
-
-      <div class="structure-board" id="structureDetails">
-        <div class="structure-item">Waiting for Python...</div>
-      </div>
-
-      ${resultBox()}
-    `;
-  }
-
-  $("scene").innerHTML=html;
-  note("Run your code to generate the output.");
+ if(current<0||current>=TOTAL)return; const c=challenges[current]; let scene='';
+ if(current===0)scene=`<div class="tech-scene server-scene"><div class="tech-top"><span><i class="fa-solid fa-cloud"></i> CLOUD NODE / 07</span><b id="serverState">CONNECTING</b></div><div class="server-rack"><div class="rack-unit"><i class="fa-solid fa-server"></i><span>CORE 01</span><b id="serverLed1"></b></div><div class="rack-unit"><i class="fa-solid fa-server"></i><span>CORE 02</span><b id="serverLed2"></b></div><div class="rack-unit"><i class="fa-solid fa-server"></i><span>CORE 03</span><b id="serverLed3"></b></div></div><div class="metric-row"><div><small>CPU LOAD</small><strong id="serverCpu">--%</strong><span class="meter-track"><i id="serverCpuBar"></i></span></div><div><small>MEMORY</small><strong id="serverMemory">--%</strong><span class="meter-track"><i id="serverMemoryBar"></i></span></div></div><div class="tech-foot" id="serverFoot">SYSTEM DIAGNOSTICS · WAITING FOR REPORT</div></div>`;
+ else if(current===1)scene=`<div class="tech-scene satellite-scene"><div class="telemetry-orbit orbit-a"></div><div class="telemetry-orbit orbit-b"></div><div class="satellite-icon" id="satelliteIcon"><i class="fa-solid fa-satellite"></i></div><div class="telemetry-panel"><div class="telemetry-heading">LIVE TELEMETRY <span>● RECEIVING</span></div><div class="telemetry-value"><small>ALTITUDE</small><strong id="telemetryAltitude">--</strong><em>m</em></div><div class="telemetry-value"><small>VELOCITY</small><strong id="telemetryVelocity">--</strong><em>m/s</em></div><div class="signal-bars"><i></i><i></i><i></i><i></i><i></i></div></div></div>`;
+ else if(current===2)scene=`<div class="tech-scene energy-scene"><div class="energy-top"><span><i class="fa-solid fa-building"></i> SMART BUILDING / POWER</span><span id="energyStatus">METER IDLE</span></div><div class="energy-meter"><div class="meter-ring"><div><small>ENERGY</small><strong id="energyUnits">---</strong><small>kWh USED</small></div></div><div class="energy-reading"><small>COST PER UNIT</small><strong id="energyRate">$ --</strong><small>ESTIMATED BILL</small><strong class="bill-total" id="energyCost">$ --</strong></div></div><div class="energy-wave"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="tech-foot">SMART GRID · LIVE USAGE ANALYSIS</div></div>`;
+ else if(current===3)scene=`<div class="tech-scene journey-scene"><div class="journey-head"><span>ROUTE ANALYSIS</span><b id="journeyStatus">READY</b></div><div class="route-line"><span class="route-start"><i class="fa-solid fa-location-dot"></i></span><span class="route-end"><i class="fa-solid fa-flag-checkered"></i></span><i class="route-train fa-solid fa-train-subway" id="routeTrain"></i></div><div class="journey-data"><div><small>DISTANCE</small><strong id="journeyDistance">-- km</strong></div><div><small>AVG. SPEED</small><strong id="journeySpeed">-- km/h</strong></div><div><small>EST. TIME</small><strong id="journeyTime">-- h</strong></div></div><div class="tech-foot">PUBLIC TRANSPORT · JOURNEY PLANNER</div></div>`;
+ else if(current===4)scene=`<div class="tech-scene league-scene"><div class="league-heading"><span><i class="fa-solid fa-ranking-star"></i> LEAGUE DASHBOARD</span><b>SEASON 04</b></div><div class="league-score"><small>TEAM POINTS</small><strong id="leaguePoints">--</strong><span>PTS</span></div><div class="league-stats"><div><small>WINS</small><strong id="leagueWins">-</strong></div><div><small>DRAWS</small><strong id="leagueDraws">-</strong></div><div><small>LOSSES</small><strong id="leagueLosses">-</strong></div></div><div class="league-progress"><i id="leagueProgress"></i></div><div class="tech-foot" id="leagueFoot">CALCULATING LEAGUE POSITION</div></div>`;
+ else scene=`<div class="tech-scene download-scene"><div class="download-top"><span><i class="fa-solid fa-cloud-arrow-down"></i> DOWNLOAD MANAGER</span><b id="downloadState">QUEUED</b></div><div class="file-icon"><i class="fa-solid fa-file-code"></i><span>SOFTWARE_PACKAGE.zip</span></div><div class="download-data"><div><small>FILE SIZE</small><strong id="downloadSize">-- MB</strong></div><div><small>DOWNLOAD SPEED</small><strong id="downloadSpeed">-- MB/s</strong></div></div><div class="download-track"><i id="downloadBar"></i></div><div class="download-result"><small>ESTIMATED TIME</small><strong id="downloadTime">-- seconds</strong></div><div class="tech-foot">NETWORK PERFORMANCE · ESTIMATE</div></div>`;
+ $('scene').innerHTML=visualHeader(c.visualTitle,c.visualIcon)+scene; note('Run your code to simulate the application.');
 }
-
-function setText(id,value){
-  if($(id))$(id).textContent=formatValue(value);
-}
-
-function note(message){
-  $("sceneNote").textContent=message;
-}
-
-function setResult(message,type="success",icon="fa-circle-check"){
-
-  $("resultBox").className="result "+type+" pop";
-  $("resultIcon").className="fa-solid "+icon;
-  setText("resultText",message);
-}
-
-function populateBoard(record){
-
-  const c=challenges[current];
-  const values=Array.isArray(record.parsed.structure)?record.parsed.structure:record.values;
-  const board=$("structureBoard");
-  const details=$("structureDetails");
-
-  if(!board||!details)return;
-
-  board.replaceChildren();
-  details.replaceChildren();
-
-  let items=[];
-  let type="";
-
-  if(current<4){
-    type="List";
-    items=values;
-  }else if(current<6){
-    type="Tuple";
-    items=values;
-  }else{
-    type="Dictionary";
-    items=c.visualLabels.map((key,i)=>[
-      key,
-      current===7&&i===1
-        ?record.parsed.remaining
-        :values[i]
-    ]);
-  }
-
-  setText("structureType",type);
-  setText("structureCount",items.length);
-
-  if(type==="List"||type==="Tuple"){
-
-    items.forEach((value,i)=>{
-
-      const item=document.createElement("div");
-      item.className="structure-item";
-      item.textContent=String(value);
-      item.style.animationDelay=(i*.12)+"s";
-
-      board.append(item);
-
-      const detail=document.createElement("div");
-      detail.className="structure-item";
-      detail.textContent=`[${i}] ${value}`;
-      details.append(detail);
-    });
-
-  }else{
-
-    items.forEach(([key,value],i)=>{
-
-      const item=document.createElement("div");
-      item.className="structure-item key";
-      item.textContent=key;
-
-      const arrow=document.createElement("span");
-      arrow.className="structure-arrow";
-      arrow.innerHTML="→";
-
-      const val=document.createElement("div");
-      val.className="structure-item highlight";
-      val.textContent=String(value);
-
-      item.style.animationDelay=(i*.12)+"s";
-      val.style.animationDelay=(i*.12)+"s";
-
-      board.append(item,arrow,val);
-
-      const detail=document.createElement("div");
-      detail.className="structure-item";
-      detail.textContent=key+": "+value;
-      details.append(detail);
-    });
-  }
-}
-
+function note(message){$('sceneNote').textContent=message;}
 function animateExecution(record){
-
-  if(!record)return;
-
-  clearAnimation();
-  buildVisual();
-
-  note("Organising your Python data...");
-
-  schedule(()=>{
-    populateBoard(record);
-    note("Watch the values enter the data structure one by one.");
-    if(current===3){
-      const item=$("structureBoard").lastElementChild;
-      item.classList.add("highlight");
-      item.style.animationDelay=".85s";
-      schedule(()=>note("append() adds the new item at the end."),950);
-    }
-    if(current===7){
-      const item=$("structureBoard").lastElementChild;
-      item.textContent=record.values[1];
-      schedule(()=>{item.textContent=record.parsed.remaining;item.classList.add("stock-change");note("Sale recorded: stock reduced by "+record.values[2]);},850);
-    }
-    if(current===4||current===5)schedule(()=>note("Tuple values are stored in a fixed order."),850);
-  },300);
-
-  schedule(()=>{
-    setResult(
-      "Data Structure Created!",
-      "success",
-      "fa-circle-check"
-    );
-
-    note("Your Python data has been organised successfully.");
-  },1600);
+ if(!record)return; clearAnimation(); buildVisual(); const v=record.values; note('Executing your function...');
+ if(current===0){schedule(()=>{$('serverState').textContent='ONLINE';['serverLed1','serverLed2','serverLed3'].forEach(id=>$(id).classList.add('led-on'));$('serverCpu').textContent='42%';$('serverMemory').textContent='68%';$('serverCpuBar').style.width='42%';$('serverMemoryBar').style.width='68%';$('serverFoot').textContent='ALL SYSTEMS OPERATIONAL · REPORT GENERATED';note('The function generated the server status report.');},450);}
+ else if(current===1){schedule(()=>{$('satelliteIcon').classList.add('satellite-active');$('telemetryAltitude').textContent=Number(v[0]).toLocaleString('en-US');$('telemetryVelocity').textContent=Number(v[1]).toLocaleString('en-US');note('Telemetry values received from the satellite.');},350);schedule(()=>{$('telemetryAltitude').classList.add('number-pop');$('telemetryVelocity').classList.add('number-pop');note('Your function formatted the telemetry report.');},1000);}
+ else if(current===2){const units=Number(v[0]),rate=Number(v[1]),cost=Math.round(units*rate*100)/100;schedule(()=>{$('energyStatus').textContent='READING DATA';$('energyUnits').textContent=units.toLocaleString('en-US');$('energyRate').textContent='$ '+rate;$('energyCost').textContent='$ --';note('Reading the smart meter values.');},300);schedule(()=>{$('energyStatus').textContent='CALCULATED';$('energyCost').textContent='$ '+cost.toFixed(2);$('energyCost').classList.add('number-pop');note('The function returned the estimated energy bill.');},1100);}
+ else if(current===3){const distance=Number(v[0]),speed=Number(v[1]),hours=Math.round(distance/speed*100)/100;schedule(()=>{$('journeyDistance').textContent=distance+' km';$('journeySpeed').textContent=speed+' km/h';$('journeyStatus').textContent='ROUTE LOADED';$('routeTrain').classList.add('train-move');note('Journey details loaded.');},300);schedule(()=>{$('journeyTime').textContent=hours+' h';$('journeyTime').classList.add('number-pop');$('journeyStatus').textContent='ESTIMATE READY';note('The function returned the estimated journey time.');},1250);}
+ else if(current===4){const wins=Number(v[0]),draws=Number(v[1]),losses=Number(v[2]),points=wins*3+draws;schedule(()=>{$('leagueWins').textContent=wins;$('leagueDraws').textContent=draws;$('leagueLosses').textContent=losses;$('leagueFoot').textContent='MATCH RECORD LOADED';note('The match record has been loaded.');},300);schedule(()=>{$('leaguePoints').textContent=points;$('leaguePoints').classList.add('number-pop');$('leagueProgress').style.width=Math.min(points/36*100,100)+'%';$('leagueFoot').textContent='POINTS TOTALLED · '+points+' PTS';note('Three points per win and one per draw.');},1050);}
+ else {const size=Number(v[0]),speed=Number(v[1]),seconds=Math.round(size/speed*100)/100;schedule(()=>{$('downloadState').textContent='TRANSFERRING';$('downloadSize').textContent=size+' MB';$('downloadSpeed').textContent=speed+' MB/s';$('downloadBar').style.width='45%';note('Reading file size and network speed.');},300);schedule(()=>{$('downloadBar').style.width='100%';$('downloadTime').textContent=seconds+' seconds';$('downloadTime').classList.add('number-pop');$('downloadState').textContent='ESTIMATE READY';note('The function returned the estimated download time.');},1150);}
 }
-
-function replay(){
-
-  if(running)return;
-
-  if(lastRun[current]){
-    animateExecution(lastRun[current]);
-  }else{
-    note("Complete the challenge to play the animation.");
-  }
-}
+function replay(){if(running)return;if(lastRun[current])animateExecution(lastRun[current]);else note('Run the challenge first to see its animation.');}
 
 /* PYTHON EXECUTION */
 
@@ -2121,10 +1449,10 @@ import io
 import json
 
 payload = json.loads(_challenge_payload)
-
 source = payload["code"]
 values = payload["values"]
-required = payload["requiredNodes"]
+required = payload.get("requiredNodes", [])
+required_calls = payload.get("requiredCalls", [])
 
 def result(ok, output="", error="", parsed=None):
     return json.dumps({
@@ -2135,116 +1463,122 @@ def result(ok, output="", error="", parsed=None):
     })
 
 def run_student():
-
     try:
         tree = ast.parse(source)
     except SyntaxError as e:
-        return result(
-            False,
-            error=f"Syntax error on line {e.lineno}: {e.msg}"
-        )
+        return result(False, error=f"Syntax error on line {e.lineno}: {e.msg}")
 
+    # Common beginner Python syntax is supported. The checker does not
+    # require one particular spelling or arrangement of otherwise valid code.
     allowed_nodes = {
-        "Module", "Expr", "Assign", "AugAssign",
-        "Name", "Load", "Store", "Constant",
-        "Call", "keyword", "BinOp", "UnaryOp",
-        "List", "Tuple", "Dict", "Set",
-        "Subscript", "Slice", "Attribute",
-        "Add", "Sub", "Mult", "Div",
-        "FloorDiv", "Mod", "Pow",
-        "UAdd", "USub", "Pass",
-        "Starred", "JoinedStr", "FormattedValue", "For", "If", "Compare", "Eq", "NotEq", "Lt", "LtE", "Gt", "GtE", "ListComp", "comprehension", "IfExp", "BoolOp", "And", "Or", "Not"
+        "Module", "Expr", "Assign", "AugAssign", "AnnAssign",
+        "FunctionDef", "arguments", "arg", "Return",
+        "Name", "Load", "Store", "Constant", "Call", "keyword",
+        "BinOp", "UnaryOp", "BoolOp", "Compare", "If", "IfExp",
+        "For", "Break", "Continue", "Pass", "JoinedStr",
+        "FormattedValue", "List", "Tuple", "Dict", "Set",
+        "Subscript", "Slice", "Attribute", "Starred",
+        "ListComp", "SetComp", "DictComp", "GeneratorExp",
+        "comprehension", "NamedExpr",
+        "Add", "Sub", "Mult", "Div", "FloorDiv", "Mod", "Pow",
+        "UAdd", "USub", "Not", "And", "Or",
+        "Eq", "NotEq", "Gt", "Lt", "GtE", "LtE",
+        "In", "NotIn", "Is", "IsNot"
     }
 
     allowed_calls = {
-        "print", "input", "int", "float",
-        "str", "len", "sum", "abs", "round", "list", "tuple", "dict", "range", "enumerate", "map", "min", "max"
+        "print", "input", "int", "float", "str", "len", "sum",
+        "abs", "round", "range", "list", "tuple", "dict",
+        "min", "max", "sorted", "enumerate", "zip"
     }
 
     nodes = list(ast.walk(tree))
+    present = {type(node).__name__ for node in nodes}
+    calls = set()
+    function_defs = {node.name: len(node.args.args) for node in nodes if isinstance(node, ast.FunctionDef)}
 
     for node in nodes:
-
-        name = type(node).__name__
-
-        if name not in allowed_nodes:
+        if type(node).__name__ not in allowed_nodes:
             return result(
                 False,
-                error="Check your Python syntax and data structure."
+                error="There is a Python feature in the code that this activity does not use. Check the syntax and try again."
             )
 
-        if isinstance(node, ast.Name):
-            if node.id.startswith("_"):
-                return result(
-                    False,
-                    error="Use ordinary variable names."
-                )
+        if isinstance(node, ast.Name) and node.id.startswith("_"):
+            return result(False, error="Use ordinary variable names.")
 
-        if isinstance(node, ast.Attribute) and node.attr not in {"append", "extend", "join", "format", "get", "update", "strip", "lower", "upper"}:
-            return result(False, error="Unsupported attribute.")
+        if isinstance(node, ast.Attribute) and node.attr.startswith("_"):
+            return result(False, error="Use ordinary Python data and methods.")
 
         if isinstance(node, ast.Call):
-
             if isinstance(node.func, ast.Name):
-
-                if node.func.id not in allowed_calls:
-                    return result(
-                        False,
-                        error=f"Function {node.func.id} is not needed here."
-                    )
-
+                function_name = node.func.id
+                if function_name not in allowed_calls and function_name not in function_defs:
+                    return result(False, error=f"The function {function_name} is not available in this activity.")
+                calls.add(function_name)
             elif isinstance(node.func, ast.Attribute):
-
-                if node.func.attr not in {"append", "extend", "join", "format", "get", "update", "strip", "lower", "upper"}:
-                    return result(
-                        False,
-                        error="Use the appropriate list operation."
-                    )
-
+                method_name = node.func.attr
+                if method_name not in {
+                    "append", "extend", "insert", "remove", "pop",
+                    "clear", "copy", "count", "index", "sort",
+                    "reverse", "join", "get", "keys", "values",
+                    "items", "update", "setdefault"
+                }:
+                    return result(False, error="This method is not available in the activity.")
+                calls.add(method_name)
             else:
-                return result(
-                    False,
-                    error="This function is not needed here."
-                )
+                return result(False, error="This function call is not available in this activity.")
 
-    print_calls = [
-        node for node in nodes
-        if isinstance(node, ast.Call)
-        and isinstance(node.func, ast.Name)
-        and node.func.id == "print"
-    ]
+    required_function = payload.get("requiredFunction")
+    required_params = payload.get("requiredParams")
+    if required_function:
+        if required_function not in function_defs:
+            return result(False, error=f"Define the function {required_function}() as requested.")
+        if function_defs[required_function] != required_params:
+            return result(False, error=f"{required_function}() should have {required_params} parameter(s).")
 
-    if not print_calls:
-        return result(
-            False,
-            error="Use print() to display the result."
-        )
+    for required_node in required:
+        if required_node not in present:
+            return result(
+                False,
+                error="Your code must use the data structure requested in the challenge."
+            )
+
+    for required_call in required_calls:
+        if required_call not in calls:
+            label = "len()" if required_call == "len" else required_call + "()"
+            return result(
+                False,
+                error=f"Remember to use {label}, as requested in the challenge."
+            )
+
+    if "print" not in calls:
+        return result(False, error="Use print() to display your result.")
 
     output = io.StringIO()
     consumed = 0
 
     def custom_input(prompt=""):
-
         nonlocal consumed
-
         if consumed >= len(values):
-            raise ValueError("Too many input() calls.")
-
+            raise ValueError("Your code asked for more input values than the activity provides.")
         value = values[consumed]
         consumed += 1
-
+        # The prompt is intentionally not printed into the output being checked.
         return value
 
-    def limited_print(*args, sep=" ", end="\n"):
+    def limited_range(*args):
+        result_range = range(*args)
+        if len(result_range) > 1000:
+            raise ValueError("Keep loops within a reasonable number of repetitions.")
+        return result_range
 
+    def limited_print(*args, sep=" ", end="\n"):
         if not isinstance(sep, str) or not isinstance(end, str):
             raise TypeError("sep and end must be strings.")
-
         text = sep.join(str(arg) for arg in args) + end
-
         if len(text) + output.tell() > 12000:
             raise ValueError("Your program produced too much output.")
-
         output.write(text)
 
     environment = {
@@ -2257,40 +1591,30 @@ def run_student():
             "len": len,
             "sum": sum,
             "abs": abs,
-            "round": round, "list": list, "tuple": tuple, "dict": dict,
-            "range": range, "enumerate": enumerate, "map": map, "min": min, "max": max
+            "round": round,
+            "range": limited_range,
+            "list": list,
+            "tuple": tuple,
+            "dict": dict,
+            "min": min,
+            "max": max,
+            "sorted": sorted,
+            "enumerate": enumerate,
+            "zip": zip
         }
     }
 
     try:
-
-        exec(
-            compile(tree, "<student>", "exec"),
-            environment,
-            environment
-        )
-
+        exec(compile(tree, "<student>", "exec"), environment, environment)
         if consumed != len(values):
             return result(
                 False,
                 output.getvalue(),
-                "Read all the required input values."
+                f"Your code used {consumed} of the {len(values)} provided input value(s). Read each required value."
             )
-
-        name = payload["variable"]
-        structure = environment.get(name)
-        kind = {"list": list, "tuple": tuple, "dictionary": dict}[payload["kind"]]
-        if not isinstance(structure, kind):
-            return result(False, output.getvalue(), f"Create {name} as a {kind.__name__}.")
-        return result(True, output.getvalue(), parsed={"structure": structure})
-
+        return result(True, output.getvalue())
     except Exception as e:
-
-        return result(
-            False,
-            output.getvalue(),
-            f"{type(e).__name__}: {str(e)}"
-        )
+        return result(False, output.getvalue(), f"{type(e).__name__}: {str(e)}")
 
 run_student()
 `;
@@ -2445,7 +1769,9 @@ function executePython(c,code,values){
           code,
           values,
           requiredNodes:c.requiredNodes||[],
-          variable:c.rules.find(r=>r[0]==="Variable name")[1], kind:c.visual
+          requiredCalls:c.requiredCalls||[],
+          requiredFunction:c.requiredFunction||null,
+          requiredParams:c.requiredParams??null
         }
       });
 
@@ -2461,43 +1787,96 @@ function executePython(c,code,values){
 /* OUTPUT VALIDATION */
 
 function normalize(value){
-  return String(value).normalize("NFKC").replace(/\s+/g, "").toLowerCase();
+
+  return String(value)
+    .normalize("NFKC")
+    .replace(/\s+/g,"")
+    .toLowerCase();
 }
-function validateOutput(c,output,values,parsed){
-  const expected=c.expected(values);
-  const actual=String(output).split(/\r?\n/).map(x=>x.trim()).filter(Boolean);
-  const index=challenges.indexOf(c);
-  const typed=values.map((v,i)=>c.inputs[i].type==="text"?v:Number(v));
-  const wanted=index===6?{name:typed[0],game:typed[1],level:typed[2]}:
-    index===7?{product:typed[0],stock:typed[1]-typed[2]}:typed;
-  const structure=parsed?.structure;
-  const same=Array.isArray(wanted)?Array.isArray(structure)&&wanted.length===structure.length&&wanted.every((v,i)=>v===structure[i]):
-    structure&&Object.keys(structure).length===Object.keys(wanted).length&&Object.keys(wanted).every(k=>structure[k]===wanted[k]);
-  if(!same)return {ok:false,error:"Check the values stored in your data structure."};
-  if(actual.length!==expected.length)return {ok:false,error:`Expected ${expected.length} output line(s), but received ${actual.length}.`};
-  const numeric=(a,b)=>/^[+-]?(?:\d+\.?\d*|\.\d+)(?:e[+-]?\d+)?$/i.test(a)&&Number(a)===Number(b);
-  for(let i=0;i<expected.length;i++){
-    const split=expected[i].indexOf(":");
-    const label=expected[i].slice(0,split);
-    const colon=actual[i].indexOf(":");
-    let body=colon>=0&&normalize(actual[i].slice(0,colon))===normalize(label)?actual[i].slice(colon+1).trim():actual[i];
-    const target=expected[i].slice(split+1).trim();
-    if(normalize(body)===normalize(target))continue;
-    if(i===0&&index<=4){
-      const clean=body.replace(/^\s*[\[(]/, "").replace(/[\])]\s*$/, "");
-      const parts=clean.split(",").map(x=>x.trim().replace(/^(['"])(.*)\1$/, "$2"));
-      if(parts.length===typed.length&&parts.every((v,j)=>typeof typed[j]==="number"?numeric(v,typed[j]):normalize(v)===normalize(typed[j])))continue;
-      // Also accept Python repr for strings containing commas or quotes.
-      const repr=typed.map(v=>typeof v==="string"?JSON.stringify(v):String(v)).join(",");
-      if(normalize(clean)===normalize(repr))continue;
-    }
-    if((index===1&&i===1)||(index===2&&i===1)||(index===4&&i>0)||(index===6&&i===2)||(index===7&&i===1)){
-      if(numeric(body,target))continue;
-    }
-    if(index===5&&i===2&&numeric(body.replace(/\s*hours?$/i,""),typed[2]))continue;
-    return {ok:false,error:`Line ${i+1}: Expected "${expected[i]}".`};
+
+function pythonRepr(value){
+
+  if(typeof value==="number")return String(value);
+
+  const text=String(value);
+
+  if(!text.includes("'")){
+    return "'"+text.replace(/\\/g,"\\\\")+"'";
   }
-  return {ok:true};
+
+  if(!text.includes('"')){
+    return '"'+text.replace(/\\/g,"\\\\")+'"';
+  }
+
+  return "'"+text
+    .replace(/\\/g,"\\\\")
+    .replace(/'/g,"\\'")+"'";
+}
+
+function pythonListRepr(values,numeric=false){
+  return "["+values.map(value=>
+    numeric?String(Number(value)):pythonRepr(value)
+  ).join(", ")+"]";
+}
+
+function expectedVariants(c,values){
+  const variants=[c.expected(values)];
+
+  return variants;
+}
+
+// Compare numeric values rather than their display format, so 57 and 57.0
+// are treated as equal while labels, units and other text remain checked.
+function linesMatch(expectedLine,actualLine){
+  const numberPattern=/[-+]?(?:\d+\.?\d*|\.\d+)(?:e[-+]?\d+)?/gi;
+  const expected=String(expectedLine);
+  const actual=String(actualLine);
+  const expectedParts=expected.split(numberPattern);
+  const actualParts=actual.split(numberPattern);
+  const expectedNumbers=expected.match(numberPattern)||[];
+  const actualNumbers=actual.match(numberPattern)||[];
+
+  if(expectedParts.length!==actualParts.length ||
+     expectedNumbers.length!==actualNumbers.length) return false;
+
+  for(let i=0;i<expectedParts.length;i++){
+    if(normalize(expectedParts[i])!==normalize(actualParts[i])) return false;
+    if(i<expectedNumbers.length){
+      const a=Number(expectedNumbers[i]);
+      const b=Number(actualNumbers[i]);
+      if(!Number.isFinite(a)||!Number.isFinite(b)){
+        if(expectedNumbers[i]!==actualNumbers[i]) return false;
+      }else if(Math.abs(a-b)>1e-9*Math.max(1,Math.abs(a),Math.abs(b))){
+        return false;
+      }
+    }
+  }
+  return true;
+}
+
+function validateOutput(c,output,values){
+
+  const actual=String(output)
+    .split(/\r?\n/)
+    .map(line=>line.trim())
+    .filter(Boolean);
+
+  const variants=expectedVariants(c,values);
+
+  const matches=variants.some(expected=>
+    actual.length===expected.length&&
+    expected.every((line,i)=>linesMatch(line,actual[i]))
+  );
+
+  if(matches)return {ok:true};
+
+  const expected=variants[0];
+  return {
+    ok:false,
+    error:
+      `Your output does not match the required information. `+
+      `Check the values and labels. Expected output:\n${expected.join("\n")}`
+  };
 }
 
 /* RUN AND TEST CODE */
@@ -2604,7 +1983,7 @@ async function runCode(){
     }
 
     const checked=validateOutput(
-      c,visible.output,values,visible.parsed
+      c,visible.output,values
     );
 
     if(!checked.ok){
@@ -2646,7 +2025,7 @@ async function runCode(){
       }
 
       const validation=validateOutput(
-        c,result.output,test,result.parsed
+        c,result.output,test
       );
 
       if(!validation.ok){
@@ -2675,7 +2054,7 @@ async function runCode(){
 
       output:visible.output,
 
-      parsed:{...visible.parsed,remaining:visible.parsed.structure?.stock}
+      parsed:{}
     };
 
     feedback(
