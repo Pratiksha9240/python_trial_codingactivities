@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -687,6 +686,8 @@ h1 span{color:var(--purple)}
 .number-pop{animation:numberPop .55s ease both}@keyframes numberPop{0%{transform:scale(.7);opacity:.2}70%{transform:scale(1.13)}100%{transform:scale(1);opacity:1}}
 @media(max-width:600px){.telemetry-panel{width:70%}.satellite-icon{left:5%;font-size:32px}.energy-meter{gap:13px}.meter-ring{width:105px;height:105px}.meter-ring strong{font-size:19px}.energy-reading .bill-total{font-size:20px}.journey-data strong{font-size:12px}}
 
+
+.sim{color:#e9f2ff;background:linear-gradient(145deg,#182c49,#10182b);border-radius:12px;padding:14px}.simhead{font-size:11px;letter-spacing:1px;display:flex;justify-content:space-between}.simhead span{color:#ffd071}.world{height:190px;position:relative;overflow:hidden;margin:12px 0;background:linear-gradient(#33577b,#9bb9d1);border-radius:10px}.ground{position:absolute;bottom:0;height:35px;background:#34465b;width:100%;border-top:3px dashed #f4df9a}.actor,.target,.cloud{position:absolute;font-size:48px;z-index:2}.actor{left:5%;bottom:30px;transition:left 1.5s ease, bottom 1s ease,transform 1s}.target{right:8%;bottom:30px}.cloud{top:5px;left:20%;opacity:.7;animation:float 3s infinite}.go .actor{left:72%}.drone.go .actor{bottom:105px;left:72%}.drone.denied .actor{left:5%;bottom:45px;animation:float .5s 2}.tank .world,.solar .world{background:#253a50;border:3px solid #8ba7c4}.tank .fill,.solar .fill{position:absolute;bottom:0;width:100%;height:0;background:linear-gradient(#5be4f0,#1978d5);transition:height 1.5s ease}.solar .fill{background:linear-gradient(#b4ed6e,#238d60)}.tank .ground,.solar .ground{display:none}.tank .actor,.solar .actor{top:8px;bottom:auto}.tank.go .actor,.solar.go .actor{left:45%;transform:rotate(15deg)}.game .world{background:radial-gradient(#7053ad,#231a50)}.game.go .actor{transform:rotate(360deg) scale(1.2)}.flow{display:flex;align-items:center;justify-content:center;gap:6px;flex-wrap:wrap;font-size:10px}.flow span{padding:7px;background:#30466b;border-radius:6px}.go .flow span{animation:pop .6s both}.go .flow span:nth-of-type(2){animation-delay:.4s}.go .flow span:nth-of-type(3){animation-delay:.8s}.simresult{text-align:center;padding:13px;color:#ffd071;font-weight:700}.done .simresult{color:#81f0b5;animation:pop .5s both}.slide.active{animation:pop .25s ease}.feedback.bad{animation:pop .25s ease}@media(prefers-reduced-motion:reduce){.sim *{animation:none!important;transition:none!important}}
 </style>
 </head>
 
@@ -695,7 +696,7 @@ h1 span{color:var(--purple)}
 <header>
   <div class="brand">
     <span class="logo">ALPHAGEN LEARNING</span>
-    <span class="brand-name">Python Functions • Ages 13–16</span>
+    <span class="brand-name">Advanced Python Functions </span>
   </div>
 
   <div class="progress">
@@ -710,9 +711,9 @@ h1 span{color:var(--purple)}
 
 <section id="intro" class="slide center active">
 
-  <span class="tag">PYTHON DEVELOPMENT • FUNCTIONS / AGES 13–16</span>
+  <span class="tag">PYTHON DEVELOPMENT • FUNCTIONS</span>
 
-  <h1>Build <span>Reusable Systems.</span></h1>
+  <h1>Build <span>Smarter Systems.</span></h1>
 
   <p class="subtitle">
     Solve practical problems using functions, parameters, calculations and return values.
@@ -805,7 +806,7 @@ h1 span{color:var(--purple)}
         <div class="input-grid" id="inputGrid"></div>
 
         <div class="small-note">
-          Values are supplied to input() in the displayed order.
+          Values are supplied to input() in the displayed order. Spaces in printed output are ignored.
         </div>
       </div>
 
@@ -909,148 +910,9 @@ const field=(label,value,type="text")=>({
   label,value:String(value),type
 });
 
-const challenges=[
-/* FUNCTIONS WITHOUT PARAMETERS — 1 */
-{
-  title:"Cloud Server Status Monitor",
-  short:"Server Monitor",
-  icon:"fa-server",
-  topic:"Functions without Parameters",
-  description:"Build a reusable status report for a cloud server. The function should display the system information whenever it is called.",
-  steps:[
-    "Define a function named server_report() with no parameters.",
-    "Print the three status lines shown in the expected output.",
-    "Keep the print() statements inside the function.",
-    "Call server_report() to generate the report."
-  ],
-  rules:[["Function name","server_report"],["Parameters","None"],["Report","Server, CPU, memory"],["Call","server_report()"]],
-  concepts:["def","function call","print()"],
-  requiredNodes:["FunctionDef"], requiredCalls:["server_report"],
-  requiredFunction:"server_report", requiredParams:0,
-  hint:"A function can group several related instructions into one reusable command.",
-  inputs:[], tests:[[]],
-  starter:`# Cloud Server Status Monitor\n\n# Define server_report()\n\n\n# Call the function\n`,
-  expected:()=>["Server: ONLINE","CPU usage: 42%","Memory usage: 68%"],
-  visualTitle:"CLOUD SERVER MONITOR", visualIcon:"fa-server"
-},
-/* FUNCTIONS WITH PARAMETERS — 2–3 */
-{
-  title:"Satellite Telemetry Formatter",
-  short:"Satellite Telemetry",
-  icon:"fa-satellite",
-  topic:"Functions with Parameters",
-  description:"Create a function that formats two live-style telemetry values into a readable satellite report.",
-  steps:[
-    "Input the satellite altitude and velocity as whole numbers.",
-    "Define format_telemetry() with altitude and velocity parameters.",
-    "Print both values with the correct labels and units.",
-    "Call the function using the two input variables."
-  ],
-  rules:[["Function name","format_telemetry"],["Parameters","altitude, velocity"],["Altitude unit","metres (m)"],["Velocity unit","metres per second (m/s)"]],
-  concepts:["def","parameters","arguments","f-strings"],
-  requiredNodes:["FunctionDef","arg"], requiredCalls:["format_telemetry"],
-  requiredFunction:"format_telemetry", requiredParams:2,
-  hint:"Use the parameter names in the function body. Include the units in each output line.",
-  inputs:[field("Altitude (m)","42000","int"),field("Velocity (m/s)","7600","int")],
-  tests:[["42000","7600"],["38500","7450"],["51000","8100"],["28000","6900"],["46500","7800"]],
-  starter:`# Satellite Telemetry Formatter\n# Define format_telemetry() with two parameters\n\n\n# Call the function\n`,
-  expected:v=>["Altitude: "+v[0]+" m","Velocity: "+v[1]+" m/s"],
-  visualTitle:"SATELLITE TELEMETRY", visualIcon:"fa-satellite"
-},
-{
-  title:"Smart Building Energy Bill",
-  short:"Energy Calculator",
-  icon:"fa-bolt",
-  topic:"Functions with Parameters",
-  description:"A smart building tracks electricity usage. Create a function that calculates the bill from energy units and the price per unit.",
-  steps:[
-    "Input the energy used in kWh and the cost per kWh.",
-    "Define calculate_energy_cost() with units and rate as parameters.",
-    "Multiply units by rate and print the returned bill amount.",
-    "Call the function with the input values."
-  ],
-  rules:[["Function name","calculate_energy_cost"],["Parameters","units, rate"],["Calculation","units × rate"],["Output","Energy cost: $amount"]],
-  concepts:["parameters","arguments","multiplication","return"],
-  requiredNodes:["FunctionDef","arg","Return"], requiredCalls:["calculate_energy_cost"],
-  requiredFunction:"calculate_energy_cost", requiredParams:2,
-  hint:"Return the calculated amount from the function. Use round(amount, 2) to keep two decimal places.",
-  inputs:[field("Energy used (kWh)","245","int"),field("Rate per kWh ($)","0.18","float")],
-  tests:[["245","0.18"],["120","0.22"],["380","0.15"],["96","0.25"],["510","0.14"]],
-  starter:`# Smart Building Energy Bill\n# Define calculate_energy_cost()\n# Return the bill amount rounded to 2 decimal places\n\n\n# Call the function and store the returned value\ncost = calculate_energy_cost(units, rate)\n\nprint(f"Energy cost: \${cost:.2f}")\n`,
-  expected:v=>["Energy cost: $"+(Number(v[0])*Number(v[1])).toFixed(2)],
-  visualTitle:"SMART ENERGY METER", visualIcon:"fa-bolt"
-},
-/* FUNCTIONS WITH PARAMETERS + RETURN — 4–6 */
-{
-  title:"Public Transport Journey Planner",
-  short:"Journey Planner",
-  icon:"fa-train-subway",
-  topic:"Parameters + return",
-  description:"Build a journey-time calculator that estimates how long a trip will take at a given average speed.",
-  steps:[
-    "Input the journey distance in kilometres and average speed in km/h.",
-    "Define estimate_journey_time() with distance and speed parameters.",
-    "Return distance divided by speed, rounded to two decimal places.",
-    "Print the returned travel time in hours."
-  ],
-  rules:[["Function name","estimate_journey_time"],["Parameters","distance, speed"],["Calculation","distance ÷ speed"],["Return","Hours, rounded to 2 decimals"]],
-  concepts:["parameters","return","division","round()"],
-  requiredNodes:["FunctionDef","arg","Return"], requiredCalls:["estimate_journey_time"],
-  requiredFunction:"estimate_journey_time", requiredParams:2,
-  hint:"The function should return round(distance / speed, 2). Print the returned value outside the function.",
-  inputs:[field("Distance (km)","36","int"),field("Average speed (km/h)","48","int")],
-  tests:[["36","48"],["125","50"],["18","30"],["72","60"],["210","80"]],
-  starter:`# Public Transport Journey Planner\n# Define estimate_journey_time()\n# Return the journey time rounded to 2 decimal places\n\n\n# Call the function\nhours = estimate_journey_time(distance, speed)\nprint("Journey time: ", hours, " hours", sep="")\n`,
-  expected:v=>["Journey time: "+pythonRound(Number(v[0])/Number(v[1]),2).toFixed(2)+" hours"],
-  visualTitle:"JOURNEY PLANNER", visualIcon:"fa-train-subway"
-},
-{
-  title:"Esports League Points Table",
-  short:"League Points",
-  icon:"fa-ranking-star",
-  topic:"Multiple Parameters + return",
-  description:"Create a points calculator for a league table. Teams earn points for wins and draws, while losses earn zero points.",
-  steps:[
-    "Input the number of wins, draws and losses.",
-    "Define calculate_league_points() with wins, draws and losses parameters.",
-    "Calculate 3 points for each win and 1 point for each draw.",
-    "Return the total and print the league points."
-  ],
-  rules:[["Function name","calculate_league_points"],["Parameters","wins, draws, losses"],["Win","3 points"],["Draw / loss","1 point / 0 points"]],
-  concepts:["three parameters","return","multiplication","addition"],
-  requiredNodes:["FunctionDef","arg","Return"], requiredCalls:["calculate_league_points"],
-  requiredFunction:"calculate_league_points", requiredParams:3,
-  hint:"Use wins * 3 + draws. You still need the losses parameter even though it adds zero points.",
-  inputs:[field("Wins","8","int"),field("Draws","3","int"),field("Losses","2","int")],
-  tests:[["8","3","2"],["5","4","3"],["10","0","1"],["2","6","4"],["12","2","0"]],
-  starter:`# Esports League Points Table\n\n# Define calculate_league_points() with three parameters\n# Return the total league points\n\n\n# Call the function and print the result\npoints = calculate_league_points(wins, draws, losses)\nprint("League points: ", points, sep="")\n`,
-  expected:v=>["League points: "+(Number(v[0])*3+Number(v[1]))],
-  visualTitle:"ESPORTS LEAGUE TABLE", visualIcon:"fa-ranking-star"
-},
-{
-  title:"Software Download Estimator",
-  short:"Download Estimator",
-  icon:"fa-cloud-arrow-down",
-  topic:"Parameters + return + rounding",
-  description:"Estimate how long a software download will take based on file size and download speed.",
-  steps:[
-    "Input the file size in MB and download speed in MB per second.",
-    "Define estimate_download_time() with file_size and speed parameters.",
-    "Calculate file_size divided by speed and return the result rounded to two decimals.",
-    "Print the estimated time in seconds."
-  ],
-  rules:[["Function name","estimate_download_time"],["Parameters","file_size, speed"],["Calculation","file_size ÷ speed"],["Return","Seconds, rounded to 2 decimals"]],
-  concepts:["parameters","return","division","round()"],
-  requiredNodes:["FunctionDef","arg","Return"], requiredCalls:["estimate_download_time"],
-  requiredFunction:"estimate_download_time", requiredParams:2,
-  hint:"Use return round(file_size / speed, 2). Make sure you call the function and print its returned value.",
-  inputs:[field("File size (MB)","850","int"),field("Download speed (MB/s)","25","int")],
-  tests:[["850","25"],["1200","40"],["500","12"],["2400","80"],["675","15"]],
-  starter:`# Software Download Estimator\n\n# Define estimate_download_time()\n# Return the download time rounded to 2 decimal places\n\n\n# Call the function and display the result\nseconds = estimate_download_time(file_size, speed)\nprint("Estimated time: ", seconds, " seconds", sep="")\n`,
-  expected:v=>["Estimated time: "+pythonRound(Number(v[0])/Number(v[1]),2).toFixed(2)+" seconds"],
-  visualTitle:"DOWNLOAD ESTIMATOR", visualIcon:"fa-cloud-arrow-down"
-}
-];
+const challenges=[{"title": "Smart Checkout", "topic": "Parameters + return", "description": "Calculate subtotal, then subtract the percentage discount. Return the final amount rounded to 2 decimals.", "steps": ["Read the test inputs as integers in the displayed order.", "Define checkout(price, quantity, discount).", "Calculate subtotal, then subtract the percentage discount. Return the final amount rounded to 2 decimals.", "Call the function and print its returned value with the expected label."], "rules": [["Function", "checkout"], ["Parameters", "price, quantity, discount"], ["Return", "Computed result"]], "concepts": ["def", "parameters", "return", "if / else", "arithmetic"], "requiredNodes": ["FunctionDef", "Return"], "requiredCalls": ["checkout"], "requiredFunction": "checkout", "requiredParams": 3, "hint": "Calculate using the parameters, not fixed sample values.", "inputs": [{"label": "Price", "value": "120", "type": "int"}, {"label": "Quantity", "value": "3", "type": "int"}, {"label": "Discount", "value": "10", "type": "int"}], "tests": [["120", "3", "10"], ["80", "2", "0"], ["50", "4", "25"], ["200", "1", "50"], ["99", "3", "20"]], "starter": "# Smart Checkout\n\nprice = int(input())\nquantity = int(input())\ndiscount = int(input())\n\n# Complete the function\ndef checkout(price, quantity, discount):\n    pass\n\nresult = checkout(price, quantity, discount)\nprint(\"Final bill: \", result)\n", "formula": "round(price * quantity * (100-discount)/100,2)", "kind": "cart", "visualTitle": "SMART CHECKOUT"}, {"title": "Parking Fee Calculator", "topic": "Parameters + return", "description": "The first 2 hours cost the normal rate. Each additional hour costs twice the rate. Return the total fee.", "steps": ["Read the test inputs as integers in the displayed order.", "Define parking_fee(hours, rate).", "The first 2 hours cost the normal rate. Each additional hour costs twice the rate. Return the total fee.", "Call the function and print its returned value with the expected label."], "rules": [["Function", "parking_fee"], ["Parameters", "hours, rate"], ["Return", "Computed result"]], "concepts": ["def", "parameters", "return", "if / else", "arithmetic"], "requiredNodes": ["FunctionDef", "Return"], "requiredCalls": ["parking_fee"], "requiredFunction": "parking_fee", "requiredParams": 2, "hint": "Calculate using the parameters, not fixed sample values.", "inputs": [{"label": "Hours", "value": "5", "type": "int"}, {"label": "Rate", "value": "20", "type": "int"}], "tests": [["5", "20"], ["1", "20"], ["2", "30"], ["3", "10"], ["0", "15"]], "starter": "# Parking Fee Calculator\n\nhours = int(input())\nrate = int(input())\n\n# Complete the function\ndef parking_fee(hours, rate):\n    pass\n\nresult = parking_fee(hours, rate)\nprint(\"Parking fee: \", result)\n", "formula": "min(hours,2)*rate+max(0,hours-2)*rate*2", "kind": "car", "visualTitle": "PARKING FEE CALCULATOR"}, {"title": "Drone Delivery Range", "topic": "Parameters + return", "description": "A drone must travel to the destination and back. Return \"Approved\" if battery is at least distance × 2 × usage, otherwise return \"Denied\".", "steps": ["Read the test inputs as integers in the displayed order.", "Define can_deliver(distance, battery, usage).", "A drone must travel to the destination and back. Return \"Approved\" if battery is at least distance × 2 × usage, otherwise return \"Denied\".", "Call the function and print its returned value with the expected label."], "rules": [["Function", "can_deliver"], ["Parameters", "distance, battery, usage"], ["Return", "Computed result"]], "concepts": ["def", "parameters", "return", "if / else", "arithmetic"], "requiredNodes": ["FunctionDef", "Return"], "requiredCalls": ["can_deliver"], "requiredFunction": "can_deliver", "requiredParams": 3, "hint": "Calculate using the parameters, not fixed sample values.", "inputs": [{"label": "Distance", "value": "8", "type": "int"}, {"label": "Battery", "value": "80", "type": "int"}, {"label": "Usage", "value": "4", "type": "int"}], "tests": [["8", "80", "4"], ["10", "80", "4"], ["11", "80", "4"], ["2", "20", "3"], ["5", "10", "2"]], "starter": "# Drone Delivery Range\n\ndistance = int(input())\nbattery = int(input())\nusage = int(input())\n\n# Complete the function\ndef can_deliver(distance, battery, usage):\n    pass\n\nresult = can_deliver(distance, battery, usage)\nprint(\"Delivery: \", result)\n", "formula": "\"Approved\" if battery>=distance*2*usage else \"Denied\"", "kind": "drone", "visualTitle": "DRONE DELIVERY RANGE"}, {"title": "Water Tank Controller", "topic": "Parameters + return", "description": "Add inflow to current water. Return the new level, but never exceed capacity.", "steps": ["Read the test inputs as integers in the displayed order.", "Define tank_level(capacity, current, inflow).", "Add inflow to current water. Return the new level, but never exceed capacity.", "Call the function and print its returned value with the expected label."], "rules": [["Function", "tank_level"], ["Parameters", "capacity, current, inflow"], ["Return", "Computed result"]], "concepts": ["def", "parameters", "return", "if / else", "arithmetic"], "requiredNodes": ["FunctionDef", "Return"], "requiredCalls": ["tank_level"], "requiredFunction": "tank_level", "requiredParams": 3, "hint": "Calculate using the parameters, not fixed sample values.", "inputs": [{"label": "Capacity", "value": "100", "type": "int"}, {"label": "Current", "value": "35", "type": "int"}, {"label": "Inflow", "value": "45", "type": "int"}], "tests": [["100", "35", "45"], ["100", "90", "30"], ["80", "10", "20"], ["50", "50", "10"], ["120", "0", "0"]], "starter": "# Water Tank Controller\n\ncapacity = int(input())\ncurrent = int(input())\ninflow = int(input())\n\n# Complete the function\ndef tank_level(capacity, current, inflow):\n    pass\n\nresult = tank_level(capacity, current, inflow)\nprint(\"Water level: \", result)\n", "formula": "min(capacity,current+inflow)", "kind": "tank", "visualTitle": "WATER TANK CONTROLLER"}, {"title": "Arcade Reward System", "topic": "Parameters + return", "description": "Earn 10 points per win plus existing coins. If streak is at least 3, add 25 bonus points. Return the total.", "steps": ["Read the test inputs as integers in the displayed order.", "Define reward_points(wins, streak, coins).", "Earn 10 points per win plus existing coins. If streak is at least 3, add 25 bonus points. Return the total.", "Call the function and print its returned value with the expected label."], "rules": [["Function", "reward_points"], ["Parameters", "wins, streak, coins"], ["Return", "Computed result"]], "concepts": ["def", "parameters", "return", "if / else", "arithmetic"], "requiredNodes": ["FunctionDef", "Return"], "requiredCalls": ["reward_points"], "requiredFunction": "reward_points", "requiredParams": 3, "hint": "Calculate using the parameters, not fixed sample values.", "inputs": [{"label": "Wins", "value": "6", "type": "int"}, {"label": "Streak", "value": "3", "type": "int"}, {"label": "Coins", "value": "15", "type": "int"}], "tests": [["6", "3", "15"], ["2", "2", "0"], ["4", "4", "10"], ["0", "0", "5"], ["8", "3", "0"]], "starter": "# Arcade Reward System\n\nwins = int(input())\nstreak = int(input())\ncoins = int(input())\n\n# Complete the function\ndef reward_points(wins, streak, coins):\n    pass\n\nresult = reward_points(wins, streak, coins)\nprint(\"Reward points: \", result)\n", "formula": "wins*10+coins+(25 if streak>=3 else 0)", "kind": "game", "visualTitle": "ARCADE REWARD SYSTEM"}, {"title": "Solar Battery Planner", "topic": "Parameters + return", "description": "Add generated energy and subtract used energy. Return the result limited to the range 0 to capacity.", "steps": ["Read the test inputs as integers in the displayed order.", "Define battery_after(capacity, charge, generated, used).", "Add generated energy and subtract used energy. Return the result limited to the range 0 to capacity.", "Call the function and print its returned value with the expected label."], "rules": [["Function", "battery_after"], ["Parameters", "capacity, charge, generated, used"], ["Return", "Computed result"]], "concepts": ["def", "parameters", "return", "if / else", "arithmetic"], "requiredNodes": ["FunctionDef", "Return"], "requiredCalls": ["battery_after"], "requiredFunction": "battery_after", "requiredParams": 4, "hint": "Calculate using the parameters, not fixed sample values.", "inputs": [{"label": "Capacity", "value": "100", "type": "int"}, {"label": "Charge", "value": "45", "type": "int"}, {"label": "Generated", "value": "40", "type": "int"}, {"label": "Used", "value": "15", "type": "int"}], "tests": [["100", "45", "40", "15"], ["100", "90", "30", "5"], ["80", "10", "0", "30"], ["60", "20", "20", "10"], ["50", "50", "0", "0"]], "starter": "# Solar Battery Planner\n\ncapacity = int(input())\ncharge = int(input())\ngenerated = int(input())\nused = int(input())\n\n# Complete the function\ndef battery_after(capacity, charge, generated, used):\n    pass\n\nresult = battery_after(capacity, charge, generated, used)\nprint(\"Battery level: \", result)\n", "formula": "max(0,min(capacity,charge+generated-used))", "kind": "solar", "visualTitle": "SOLAR BATTERY PLANNER"}];
+const formulas=[(p,q,d)=>Math.round(p*q*(100-d))/100,(h,r)=>Math.min(h,2)*r+Math.max(0,h-2)*r*2,(d,b,u)=>b>=d*2*u?"Approved":"Denied",(c,l,i)=>Math.min(c,l+i),(w,s,c)=>w*10+c+(s>=3?25:0),(c,l,g,u)=>Math.max(0,Math.min(c,l+g-u))];
+challenges.forEach((c,i)=>{c.answer=v=>formulas[i](...v.map(Number));c.expected=v=>[["Final bill: ", "Parking fee: ", "Delivery: ", "Water level: ", "Reward points: ", "Battery level: "][i]+c.answer(v)];});
 const TOTAL=challenges.length;
 
 let current=-1;
@@ -1172,6 +1034,10 @@ function getValues(){
 }
 
 function validateInputs(c,values){
+ if(values.some(v=>Number(v)<0))return "Use non-negative values.";
+ if(current===0&&Number(values[2])>100)return "Discount must be 0–100.";
+ if((current===3||current===5)&&(Number(values[0])<=0||Number(values[1])>Number(values[0])))return "Capacity must be positive and initial level cannot exceed capacity.";
+
 
   for(let i=0;i<c.inputs.length;i++){
 
@@ -1420,29 +1286,14 @@ async function copyCode(){
 /* SCENE-BASED APPLICATION VISUALS */
 function visualHeader(title,icon){return `<div class="visual-header"><span>${title}</span><i class="fa-solid ${icon}"></i></div>`;}
 function buildVisual(){
- if(current<0||current>=TOTAL)return; const c=challenges[current]; let scene='';
- if(current===0)scene=`<div class="tech-scene server-scene"><div class="tech-top"><span><i class="fa-solid fa-cloud"></i> CLOUD NODE / 07</span><b id="serverState">CONNECTING</b></div><div class="server-rack"><div class="rack-unit"><i class="fa-solid fa-server"></i><span>CORE 01</span><b id="serverLed1"></b></div><div class="rack-unit"><i class="fa-solid fa-server"></i><span>CORE 02</span><b id="serverLed2"></b></div><div class="rack-unit"><i class="fa-solid fa-server"></i><span>CORE 03</span><b id="serverLed3"></b></div></div><div class="metric-row"><div><small>CPU LOAD</small><strong id="serverCpu">--%</strong><span class="meter-track"><i id="serverCpuBar"></i></span></div><div><small>MEMORY</small><strong id="serverMemory">--%</strong><span class="meter-track"><i id="serverMemoryBar"></i></span></div></div><div class="tech-foot" id="serverFoot">SYSTEM DIAGNOSTICS · WAITING FOR REPORT</div></div>`;
- else if(current===1)scene=`<div class="tech-scene satellite-scene"><div class="telemetry-orbit orbit-a"></div><div class="telemetry-orbit orbit-b"></div><div class="satellite-icon" id="satelliteIcon"><i class="fa-solid fa-satellite"></i></div><div class="telemetry-panel"><div class="telemetry-heading">LIVE TELEMETRY <span>● RECEIVING</span></div><div class="telemetry-value"><small>ALTITUDE</small><strong id="telemetryAltitude">--</strong><em>m</em></div><div class="telemetry-value"><small>VELOCITY</small><strong id="telemetryVelocity">--</strong><em>m/s</em></div><div class="signal-bars"><i></i><i></i><i></i><i></i><i></i></div></div></div>`;
- else if(current===2)scene=`<div class="tech-scene energy-scene"><div class="energy-top"><span><i class="fa-solid fa-building"></i> SMART BUILDING / POWER</span><span id="energyStatus">METER IDLE</span></div><div class="energy-meter"><div class="meter-ring"><div><small>ENERGY</small><strong id="energyUnits">---</strong><small>kWh USED</small></div></div><div class="energy-reading"><small>COST PER UNIT</small><strong id="energyRate">$ --</strong><small>ESTIMATED BILL</small><strong class="bill-total" id="energyCost">$ --</strong></div></div><div class="energy-wave"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="tech-foot">SMART GRID · LIVE USAGE ANALYSIS</div></div>`;
- else if(current===3)scene=`<div class="tech-scene journey-scene"><div class="journey-head"><span>ROUTE ANALYSIS</span><b id="journeyStatus">READY</b></div><div class="route-line"><span class="route-start"><i class="fa-solid fa-location-dot"></i></span><span class="route-end"><i class="fa-solid fa-flag-checkered"></i></span><i class="route-train fa-solid fa-train-subway" id="routeTrain"></i></div><div class="journey-data"><div><small>DISTANCE</small><strong id="journeyDistance">-- km</strong></div><div><small>AVG. SPEED</small><strong id="journeySpeed">-- km/h</strong></div><div><small>EST. TIME</small><strong id="journeyTime">-- h</strong></div></div><div class="tech-foot">PUBLIC TRANSPORT · JOURNEY PLANNER</div></div>`;
- else if(current===4)scene=`<div class="tech-scene league-scene"><div class="league-heading"><span><i class="fa-solid fa-ranking-star"></i> LEAGUE DASHBOARD</span><b>SEASON 04</b></div><div class="league-score"><small>TEAM POINTS</small><strong id="leaguePoints">--</strong><span>PTS</span></div><div class="league-stats"><div><small>WINS</small><strong id="leagueWins">-</strong></div><div><small>DRAWS</small><strong id="leagueDraws">-</strong></div><div><small>LOSSES</small><strong id="leagueLosses">-</strong></div></div><div class="league-progress"><i id="leagueProgress"></i></div><div class="tech-foot" id="leagueFoot">CALCULATING LEAGUE POSITION</div></div>`;
- else scene=`<div class="tech-scene download-scene"><div class="download-top"><span><i class="fa-solid fa-cloud-arrow-down"></i> DOWNLOAD MANAGER</span><b id="downloadState">QUEUED</b></div><div class="file-icon"><i class="fa-solid fa-file-code"></i><span>SOFTWARE_PACKAGE.zip</span></div><div class="download-data"><div><small>FILE SIZE</small><strong id="downloadSize">-- MB</strong></div><div><small>DOWNLOAD SPEED</small><strong id="downloadSpeed">-- MB/s</strong></div></div><div class="download-track"><i id="downloadBar"></i></div><div class="download-result"><small>ESTIMATED TIME</small><strong id="downloadTime">-- seconds</strong></div><div class="tech-foot">NETWORK PERFORMANCE · ESTIMATE</div></div>`;
- $('scene').innerHTML=visualHeader(c.visualTitle,c.visualIcon)+scene; note('Run your code to simulate the application.');
+ const c=challenges[current]; if(!c)return;
+ const scenes={cart:'🛒',car:'🚗',drone:'🚁',tank:'💧',game:'🎮',solar:'☀️'};
+ $('scene').innerHTML=`<div class="sim ${c.kind}"><div class="simhead">${c.visualTitle} <span>SIMULATION</span></div><div class="world"><div class="cloud">☁️</div><div class="target">${({cart:'▥',car:'🅿️',drone:'📦',tank:'',game:'🏆',solar:'🔋'})[c.kind]}</div><div class="actor">${scenes[c.kind]}</div><div class="fill"></div><div class="ground"></div></div><div class="flow"><span>Arguments</span><b>→</b><span>${c.requiredFunction}()</span><b>→</b><span>return</span></div><div class="simresult" id="simresult">Awaiting code</div></div>`;
+ note('Run your code to activate the simulation.');
 }
-function note(message){$('sceneNote').textContent=message;}
-function animateExecution(record){
- if(!record)return; clearAnimation(); buildVisual(); const v=record.values; note('Executing your function...');
- if(current===0){schedule(()=>{$('serverState').textContent='ONLINE';['serverLed1','serverLed2','serverLed3'].forEach(id=>$(id).classList.add('led-on'));$('serverCpu').textContent='42%';$('serverMemory').textContent='68%';$('serverCpuBar').style.width='42%';$('serverMemoryBar').style.width='68%';$('serverFoot').textContent='ALL SYSTEMS OPERATIONAL · REPORT GENERATED';note('The function generated the server status report.');},450);}
- else if(current===1){schedule(()=>{$('satelliteIcon').classList.add('satellite-active');$('telemetryAltitude').textContent=Number(v[0]).toLocaleString('en-US');$('telemetryVelocity').textContent=Number(v[1]).toLocaleString('en-US');note('Telemetry values received from the satellite.');},350);schedule(()=>{$('telemetryAltitude').classList.add('number-pop');$('telemetryVelocity').classList.add('number-pop');note('Your function formatted the telemetry report.');},1000);}
- else if(current===2){const units=Number(v[0]),rate=Number(v[1]),cost=Math.round(units*rate*100)/100;schedule(()=>{$('energyStatus').textContent='READING DATA';$('energyUnits').textContent=units.toLocaleString('en-US');$('energyRate').textContent='$ '+rate;$('energyCost').textContent='$ --';note('Reading the smart meter values.');},300);schedule(()=>{$('energyStatus').textContent='CALCULATED';$('energyCost').textContent='$ '+cost.toFixed(2);$('energyCost').classList.add('number-pop');note('The function returned the estimated energy bill.');},1100);}
- else if(current===3){const distance=Number(v[0]),speed=Number(v[1]),hours=Math.round(distance/speed*100)/100;schedule(()=>{$('journeyDistance').textContent=distance+' km';$('journeySpeed').textContent=speed+' km/h';$('journeyStatus').textContent='ROUTE LOADED';$('routeTrain').classList.add('train-move');note('Journey details loaded.');},300);schedule(()=>{$('journeyTime').textContent=hours+' h';$('journeyTime').classList.add('number-pop');$('journeyStatus').textContent='ESTIMATE READY';note('The function returned the estimated journey time.');},1250);}
- else if(current===4){const wins=Number(v[0]),draws=Number(v[1]),losses=Number(v[2]),points=wins*3+draws;schedule(()=>{$('leagueWins').textContent=wins;$('leagueDraws').textContent=draws;$('leagueLosses').textContent=losses;$('leagueFoot').textContent='MATCH RECORD LOADED';note('The match record has been loaded.');},300);schedule(()=>{$('leaguePoints').textContent=points;$('leaguePoints').classList.add('number-pop');$('leagueProgress').style.width=Math.min(points/36*100,100)+'%';$('leagueFoot').textContent='POINTS TOTALLED · '+points+' PTS';note('Three points per win and one per draw.');},1050);}
- else {const size=Number(v[0]),speed=Number(v[1]),seconds=Math.round(size/speed*100)/100;schedule(()=>{$('downloadState').textContent='TRANSFERRING';$('downloadSize').textContent=size+' MB';$('downloadSpeed').textContent=speed+' MB/s';$('downloadBar').style.width='45%';note('Reading file size and network speed.');},300);schedule(()=>{$('downloadBar').style.width='100%';$('downloadTime').textContent=seconds+' seconds';$('downloadTime').classList.add('number-pop');$('downloadState').textContent='ESTIMATE READY';note('The function returned the estimated download time.');},1150);}
-}
-function replay(){if(running)return;if(lastRun[current])animateExecution(lastRun[current]);else note('Run the challenge first to see its animation.');}
-
-/* PYTHON EXECUTION */
-
+function note(t){$('sceneNote').textContent=t;}
+function animateExecution(record){if(!record)return;clearAnimation();buildVisual();const c=challenges[current],v=record.values.map(Number),r=record.parsed.returned;const sim=$('scene').querySelector('.sim');note('Passing arguments into your function…');schedule(()=>{sim.classList.add('go');if(c.kind==='drone'&&r==='Denied')sim.classList.add('denied');if(c.kind==='tank'||c.kind==='solar'){const fill=sim.querySelector('.fill');fill.style.height=Math.max(0,Math.min(100,v[1]/Math.max(1,v[0])*100))+'%';schedule(()=>fill.style.height=Math.max(0,Math.min(100,r/Math.max(1,v[0])*100))+'%',100);}note('Applying your returned value to the simulation.');},300);schedule(()=>{$('simresult').textContent=c.expected(record.values)[0];sim.classList.add('done');note('Function returned successfully.');},1900);}
+function replay(){if(!running&&lastRun[current])animateExecution(lastRun[current]);}
 const pythonSource=String.raw`
 import ast
 import io
@@ -1612,7 +1463,12 @@ def run_student():
                 output.getvalue(),
                 f"Your code used {consumed} of the {len(values)} provided input value(s). Read each required value."
             )
-        return result(True, output.getvalue())
+        fn = environment[required_function]
+        definition = next(n for n in tree.body if isinstance(n, ast.FunctionDef) and n.name == required_function)
+        if not any(isinstance(n, ast.Return) and n.value is not None for n in ast.walk(definition)):
+            return result(False, output.getvalue(), "Return a value from the requested function.")
+        returned = fn(*[int(v) for v in values])
+        return result(True, output.getvalue(), parsed={"returned": returned})
     except Exception as e:
         return result(False, output.getvalue(), f"{type(e).__name__}: {str(e)}")
 
@@ -1854,6 +1710,7 @@ function linesMatch(expectedLine,actualLine){
   return true;
 }
 
+function returnMatches(c,result,values){const a=c.answer(values),b=result.parsed?.returned;return typeof a==='number'?typeof b==='number'&&Math.abs(a-b)<1e-8:a===b;}
 function validateOutput(c,output,values){
 
   const actual=String(output)
@@ -1982,6 +1839,7 @@ async function runCode(){
       return;
     }
 
+    if(!returnMatches(c,visible,values)){feedback("Your function must return the correct value, not just print it.",false);return;}
     const checked=validateOutput(
       c,visible.output,values
     );
@@ -2024,6 +1882,7 @@ async function runCode(){
         return;
       }
 
+      if(!returnMatches(c,result,test)){feedback("Function return failed for: "+testDetails(c,test),false);return;}
       const validation=validateOutput(
         c,result.output,test
       );
@@ -2054,7 +1913,7 @@ async function runCode(){
 
       output:visible.output,
 
-      parsed:{}
+      parsed:visible.parsed
     };
 
     feedback(
