@@ -48,76 +48,67 @@ button {
   font-weight:600;
 }
 
-header {
-  background:white;
-  padding:16px 5%;
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  gap:25px;
+header{
+    max-width:1320px;
+    width:calc(100% - 24px);
+    margin:12px auto 12px;
+    padding:15px 20px;
+    background:var(--purple);
+    color:white;
+    border-radius:14px;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:15px;
+    flex-wrap:wrap;
 }
 
-.brand {
-  display:flex;
-  align-items:center;
-  gap:10px;
+.brand{
+    display:flex;
+    align-items:center;
+    gap:12px;
 }
 
-.brand-icon {
-  width:42px;
-  height:42px;
-  border-radius:12px;
-  background:var(--purple);
-  color:white;
-  display:grid;
-  place-items:center;
-  font-size:29px;
-  font-weight:800;
+.logo{
+    background:var(--yellow);
+    color:var(--ink);
+    padding:10px 12px;
+    border-radius:8px;
+    font-size:11px;
+    font-weight:800;
 }
 
-.brand-name {
-  font-size:23px;
-  font-weight:800;
-  color:var(--purple);
-  letter-spacing:-1px;
+.brand-name{
+    font-size:15px;
+    font-weight:800;
 }
 
-.brand-name span {
-  color:var(--ink);
+.progress{
+    min-width:180px;
+    background:var(--dark);
+    padding:9px 14px;
+    border-radius:10px;
+    font-size:12px;
+    font-weight:700;
 }
 
-.brand small {
-  display:block;
-  font-size:9px;
-  letter-spacing:3px;
-  color:var(--mid);
+.progress strong{
+    color:var(--yellow);
 }
 
-.progress-area {
-  width:280px;
+.progress-track{
+    height:6px;
+    background:#ffffff30;
+    border-radius:10px;
+    overflow:hidden;
+    margin-top:7px;
 }
 
-.progress-label {
-  display:flex;
-  justify-content:space-between;
-  font-size:12px;
-  font-weight:600;
-  margin-bottom:6px;
-}
-
-.progress-track {
-  height:9px;
-  border-radius:20px;
-  background:var(--pale);
-  overflow:hidden;
-}
-
-.progress-fill {
-  height:100%;
-  width:0;
-  background:var(--purple);
-  border-radius:20px;
-  transition:width .5s;
+.progress-fill{
+    height:100%;
+    width:0;
+    background:var(--yellow);
+    transition:width .6s ease;
 }
 
 .stage {
@@ -914,8 +905,7 @@ textarea::placeholder {
   .workspace {grid-template-columns:1fr}
   .mission-map {grid-template-columns:repeat(2,1fr)}
   .slide {padding:20px}
-  .progress-area {width:140px}
-  .brand-name {font-size:19px}
+  .brand-name {font-size:12px}
   .scene {height:240px}
   h2 {font-size:24px}
 }
@@ -931,23 +921,21 @@ textarea::placeholder {
 <body>
 
 <header>
-  <div class="brand">
-    <div class="brand-icon">α</div>
-    <div>
-      <div class="brand-name">alpha<span>gen</span></div>
-      <small>LEARNING</small>
-    </div>
-  </div>
 
-  <div class="progress-area">
-    <div class="progress-label">
-      <span>Mission Progress</span>
-      <span id="progressText">0 / 8</span>
+    <div class="brand">
+        <span class="logo">ALPHAGEN LEARNING</span>
+        <span class="brand-name">Python EduBlocks Adventures</span>
     </div>
-    <div class="progress-track">
-      <div class="progress-fill" id="progressFill"></div>
+
+    <div class="progress">
+        Completed:
+        <strong id="progressText">0 / 8</strong>
+
+        <div class="progress-track">
+            <div class="progress-fill" id="progressFill"></div>
+        </div>
     </div>
-  </div>
+
 </header>
 
 <main class="stage">
