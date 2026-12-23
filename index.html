@@ -4,836 +4,926 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Student Productivity Manager | AlphaGen Learning</title>
+<title>Python EduBlocks Missions | Alphagen Learning</title>
 
-<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&family=Fira+Code:wght@400;500;600&display=swap" rel="stylesheet">
-<script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
+
+<script src="https://cdn.jsdelivr.net/npm/skulpt@1.2.0/dist/skulpt.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/skulpt@1.2.0/dist/skulpt-stdlib.js"></script>
 
 <style>
 :root {
-    --purple: #5E48C4;
-    --purple-dark: #4A3AAD;
-    --purple-pale: #EAE7FE;
-    --purple-ghost: #F5F4FF;
-    --yellow: #FFD071;
-    --yellow-pale: #FFF3CC;
-    --cyan: #59E4FB;
-    --cyan-pale: #E0FAFE;
-    --coral: #ED5661;
-    --green: #16A34A;
-    --black: #1A1A1A;
-    --grey: #888896;
-    --light: #F2F2F4;
+  --purple:#5E48C4;
+  --dark:#4A3AAD;
+  --mid:#7B6ED4;
+  --pale:#EAE7FE;
+  --ghost:#F5F4FF;
+  --yellow:#FFD071;
+  --ink:#25243B;
+  --green:#16875D;
+  --red:#C74458;
 }
 
-* {
-    box-sizing: border-box;
-}
+* {box-sizing:border-box}
 
 body {
-    margin: 0;
-    font-family: 'Poppins', sans-serif;
-    background: var(--light);
-    color: var(--black);
+  margin:0;
+  font-family:Poppins,sans-serif;
+  background:#17102D;
+  color:var(--ink);
+  min-height:100vh;
 }
 
-button, input {
-    font-family: inherit;
+button,textarea,a {
+  -webkit-tap-highlight-color:transparent;
+}
+
+button,a {
+  font-family:inherit;
 }
 
 button {
-    cursor: pointer;
-    transition: 0.2s ease;
-}
-
-button:disabled {
-    cursor: not-allowed;
-    opacity: 0.45;
-}
-
-button:not(:disabled):hover {
-    transform: translateY(-2px);
+  cursor:pointer;
+  border:none;
+  font-weight:600;
 }
 
 header {
-    background: var(--purple);
-    color: white;
-    padding: 15px 28px;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 16px;
-    flex-wrap: wrap;
+  background:white;
+  padding:16px 5%;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:25px;
 }
 
 .brand {
-    display: inline-block;
-    background: var(--yellow);
-    color: var(--black);
-    font-size: 13px;
-    font-weight: 800;
-    padding: 10px 16px;
-    border-radius: 10px;
+  display:flex;
+  align-items:center;
+  gap:10px;
 }
 
-.header-title {
-    font-size: 17px;
-    font-weight: 700;
+.brand-icon {
+  width:42px;
+  height:42px;
+  border-radius:12px;
+  background:var(--purple);
+  color:white;
+  display:grid;
+  place-items:center;
+  font-size:29px;
+  font-weight:800;
 }
 
-.header-left {
-    display: flex;
-    align-items: center;
-    flex-wrap: wrap;
-    gap: 18px;
+.brand-name {
+  font-size:23px;
+  font-weight:800;
+  color:var(--purple);
+  letter-spacing:-1px;
 }
 
-.xp-display {
-    background: var(--purple-dark);
-    border: 1px solid #ffffff45;
-    padding: 10px 18px;
-    border-radius: 12px;
-    font-weight: 800;
-    color: var(--yellow);
+.brand-name span {
+  color:var(--ink);
+}
+
+.brand small {
+  display:block;
+  font-size:9px;
+  letter-spacing:3px;
+  color:var(--mid);
+}
+
+.progress-area {
+  width:280px;
+}
+
+.progress-label {
+  display:flex;
+  justify-content:space-between;
+  font-size:12px;
+  font-weight:600;
+  margin-bottom:6px;
 }
 
 .progress-track {
-    height: 7px;
-    background: var(--purple-pale);
-    overflow: hidden;
+  height:9px;
+  border-radius:20px;
+  background:var(--pale);
+  overflow:hidden;
 }
 
 .progress-fill {
-    width: 0%;
-    height: 100%;
-    background: var(--yellow);
-    transition: width 0.6s ease;
+  height:100%;
+  width:0;
+  background:var(--purple);
+  border-radius:20px;
+  transition:width .5s;
 }
 
-.layout {
-    max-width: 1450px;
-    margin: auto;
-    display: grid;
-    grid-template-columns: 265px minmax(0, 1fr);
-    gap: 20px;
-    padding: 24px;
+.stage {
+  max-width:1250px;
+  margin:24px auto;
+  width:94%;
+  background:white;
+  border-radius:24px;
+  overflow:hidden;
 }
 
-.sidebar {
-    background: white;
-    border-radius: 24px;
-    padding: 18px;
-    border: 1px solid var(--purple-pale);
-    align-self: start;
+.slide {
+  display:none;
+  padding:30px;
 }
 
-.sidebar-heading {
-    color: var(--purple);
-    font-weight: 800;
-    margin: 0 0 16px;
-    font-size: 16px;
-}
-
-.mission-item {
-    width: 100%;
-    display: flex;
-    align-items: center;
-    text-align: left;
-    gap: 11px;
-    padding: 12px;
-    background: white;
-    border: 2px solid transparent;
-    border-radius: 13px;
-    margin-bottom: 7px;
-}
-
-.mission-item.active {
-    background: var(--purple-ghost);
-    border-color: var(--purple);
-}
-
-.mission-item.completed {
-    background: #F0FDF4;
-}
-
-.mission-item.locked {
-    background: #F7F7F9;
-    opacity: 0.55;
-}
-
-.mission-icon {
-    height: 38px;
-    width: 38px;
-    flex-shrink: 0;
-    display: grid;
-    place-items: center;
-    background: var(--purple-pale);
-    border-radius: 11px;
-    font-size: 19px;
-}
-
-.mission-item.completed .mission-icon {
-    background: #DCFCE7;
-}
-
-.mission-number {
-    font-size: 10px;
-    font-weight: 700;
-    color: var(--grey);
-}
-
-.mission-name {
-    font-size: 12px;
-    font-weight: 700;
-    color: var(--black);
-}
-
-.main-panel {
-    background: white;
-    border-radius: 26px;
-    padding: 32px;
-    min-height: 680px;
-    border: 1px solid var(--purple-pale);
-    box-shadow: 0 8px 30px #35285a08;
-}
-
-.eyebrow {
-    display: inline-block;
-    padding: 7px 13px;
-    border-radius: 8px;
-    background: var(--purple-ghost);
-    color: var(--purple);
-    font-size: 12px;
-    font-weight: 800;
-    text-transform: uppercase;
-    letter-spacing: 0.7px;
-}
-
-h1 {
-    font-size: clamp(30px, 4vw, 49px);
-    line-height: 1.19;
-    margin: 18px 0;
-    font-weight: 800;
-}
-
-h2 {
-    font-size: clamp(25px, 3vw, 34px);
-    color: var(--purple);
-    margin: 12px 0;
-    line-height: 1.3;
-}
-
-h3 {
-    font-size: 16px;
-    margin: 0 0 13px;
-}
-
-p {
-    line-height: 1.7;
-}
-
-.highlight {
-    color: var(--purple);
-    box-shadow: inset 0 -12px var(--yellow);
-}
-
-.subtitle {
-    font-size: 15px;
-    color: #62626E;
-    max-width: 720px;
-}
-
-.primary-btn {
-    padding: 14px 24px;
-    border: none;
-    border-radius: 13px;
-    color: var(--black);
-    background: var(--yellow);
-    font-size: 14px;
-    font-weight: 800;
-    box-shadow: 0 4px 0 #E6B84A;
-}
-
-.purple-btn {
-    background: var(--purple);
-    color: white;
-    box-shadow: 0 4px 0 var(--purple-dark);
-}
-
-.secondary-btn {
-    background: white;
-    color: var(--purple);
-    border: 2px solid var(--purple-pale);
-    border-radius: 12px;
-    padding: 12px 18px;
-    font-weight: 700;
-}
-
-.hero {
-    display: grid;
-    grid-template-columns: 1.05fr 1fr;
-    align-items: center;
-    gap: 28px;
-    min-height: 440px;
-}
-
-.hero-visual {
-    position: relative;
-    background: var(--purple-ghost);
-    border: 2px solid var(--purple-pale);
-    border-radius: 25px;
-    padding: 24px;
-}
-
-.hero-float {
-    animation: float 3s ease-in-out infinite;
-}
-
-@keyframes float {
-    0%, 100% { transform: translateY(0); }
-    50% { transform: translateY(-7px); }
-}
-
-.stats-grid {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 12px;
-    margin: 25px 0;
-}
-
-.stat {
-    background: var(--purple-ghost);
-    border: 1px solid var(--purple-pale);
-    border-radius: 16px;
-    text-align: center;
-    padding: 16px 8px;
-}
-
-.stat strong {
-    display: block;
-    color: var(--purple);
-    font-size: 29px;
-}
-
-.stat span {
-    font-size: 11px;
-    color: #62626E;
-    font-weight: 600;
-}
-
-.app-preview {
-    background: white;
-    border-radius: 18px;
-    padding: 18px;
-    box-shadow: 0 12px 25px #5E48C41A;
-}
-
-.preview-header {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    color: var(--purple);
-    font-weight: 800;
-    font-size: 13px;
-    margin-bottom: 15px;
-}
-
-.preview-task {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    background: var(--purple-ghost);
-    padding: 12px;
-    border-radius: 12px;
-    margin: 9px 0;
-}
-
-.preview-task span {
-    font-size: 12px;
-    font-weight: 600;
-}
-
-.preview-task input {
-    width: 18px;
-    height: 18px;
-    accent-color: var(--purple);
-}
-
-.priority {
-    margin-left: auto;
-    font-size: 10px !important;
-    font-weight: 800;
-    padding: 5px 8px;
-    border-radius: 6px;
-}
-
-.high {
-    color: #993040;
-    background: #FFF0F1;
-}
-
-.medium {
-    color: #89620E;
-    background: var(--yellow-pale);
-}
-
-.low {
-    color: #166534;
-    background: #DCFCE7;
-}
-
-.preview-progress {
-    height: 12px;
-    background: var(--purple-pale);
-    border-radius: 20px;
-    overflow: hidden;
-    margin-top: 12px;
-}
-
-.preview-progress div {
-    height: 100%;
-    width: 33.33%;
-    background: var(--purple);
-    border-radius: 20px;
-    transition: width 0.4s;
-}
-
-.preview-percent {
-    font-size: 30px;
-    font-weight: 800;
-    color: var(--purple);
-    margin-top: 15px;
-}
-
-.preview-label {
-    font-size: 12px;
-    color: var(--grey);
-}
-
-.note {
-    font-size: 11px;
-    color: #62626E;
-    text-align: center;
-    margin: 14px 0 0;
-}
-
-.info-strip {
-    padding: 15px 18px;
-    background: var(--cyan-pale);
-    border: 1px solid #ACEDF7;
-    border-radius: 13px;
-    font-size: 13px;
-    line-height: 1.7;
-    color: #055F6E;
-    margin: 18px 0;
-}
-
-.level-header {
-    display: flex;
-    align-items: flex-start;
-    justify-content: space-between;
-    gap: 16px;
-}
-
-.reward-badge {
-    border-radius: 14px;
-    padding: 12px 18px;
-    background: var(--yellow-pale);
-    color: var(--purple);
-    text-align: center;
-    font-weight: 800;
-    font-size: 14px;
-    flex-shrink: 0;
-}
-
-.reward-badge small {
-    display: block;
-    font-size: 10px;
-    margin-top: 3px;
-}
-
-.concepts {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 7px;
-    margin: 15px 0 22px;
-}
-
-.concept {
-    font: 500 11px 'Fira Code', monospace;
-    background: var(--purple-pale);
-    color: var(--purple-dark);
-    padding: 6px 10px;
-    border-radius: 7px;
-}
-
-.build-grid {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-    gap: 18px;
-    align-items: stretch;
-}
-
-.card {
-    border: 2px solid var(--purple-pale);
-    border-radius: 19px;
-    padding: 20px;
-    background: var(--purple-ghost);
-}
-
-.card.white {
-    background: white;
-}
-
-.steps {
-    list-style: none;
-    padding: 0;
-    margin: 0;
-    counter-reset: step;
-}
-
-.steps li {
-    counter-increment: step;
-    position: relative;
-    padding-left: 35px;
-    font-size: 13px;
-    margin: 12px 0;
-    line-height: 1.7;
-}
-
-.steps li::before {
-    content: counter(step);
-    position: absolute;
-    top: 0;
-    left: 0;
-    background: var(--purple);
-    color: white;
-    width: 25px;
-    height: 25px;
-    border-radius: 8px;
-    display: grid;
-    place-items: center;
-    font-size: 11px;
-    font-weight: 700;
-}
-
-.terminal {
-    background: #111827;
-    border-radius: 17px;
-    overflow: hidden;
-    color: white;
-}
-
-.terminal-header {
-    background: #263044;
-    padding: 12px 14px;
-    display: flex;
-    align-items: center;
-    gap: 6px;
-}
-
-.dot {
-    height: 10px;
-    width: 10px;
-    border-radius: 50%;
-}
-
-.dot.red { background: #FB7185; }
-.dot.yellow { background: var(--yellow); }
-.dot.green { background: #4ADE80; }
-
-.terminal-label {
-    font-size: 10px;
-    color: #D1D5DB;
-    margin-left: 9px;
-    font-family: 'Fira Code', monospace;
-}
-
-.terminal pre {
-    margin: 0;
-    padding: 18px;
-    font: 400 12px/1.85 'Fira Code', monospace;
-    color: #A7F3D0;
-    white-space: pre-wrap;
-    overflow-wrap: anywhere;
-}
-
-.quiz-card {
-    margin-top: 20px;
-    background: white;
-    border: 2px solid var(--purple-pale);
-    border-radius: 19px;
-    padding: 20px;
-}
-
-.question {
-    font-weight: 700;
-    font-size: 14px;
-    margin-bottom: 14px;
-}
-
-.options {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 9px;
-}
-
-.option {
-    border: 2px solid var(--purple-pale);
-    background: white;
-    border-radius: 12px;
-    padding: 12px 14px;
-    text-align: left;
-    color: var(--black);
-    font-size: 13px;
-    font-weight: 600;
-    min-height: 48px;
-}
-
-.option:hover {
-    background: var(--purple-ghost);
-    border-color: var(--purple);
-}
-
-.option.correct {
-    color: #166534;
-    background: #F0FDF4;
-    border-color: #22C55E;
-    opacity: 1;
-}
-
-.option.wrong {
-    color: #993040;
-    background: #FFF0F1;
-    border-color: var(--coral);
-}
-
-.feedback {
-    font-size: 12px;
-    font-weight: 600;
-    padding: 12px;
-    margin-top: 12px;
-    border-radius: 10px;
-}
-
-.feedback.correct {
-    background: #DCFCE7;
-    color: #166534;
-}
-
-.feedback.wrong {
-    background: #FFF0F1;
-    color: #993040;
-}
-
-.test-card {
-    margin-top: 20px;
-    background: var(--purple-ghost);
-    border: 2px solid var(--purple-pale);
-    padding: 20px;
-    border-radius: 19px;
-}
-
-.test-item {
-    display: flex;
-    gap: 12px;
-    align-items: flex-start;
-    padding: 11px 13px;
-    background: white;
-    border: 1px solid var(--purple-pale);
-    border-radius: 10px;
-    margin-top: 8px;
-    font-size: 13px;
-    line-height: 1.6;
-    cursor: pointer;
-}
-
-.test-item input {
-    width: 19px;
-    height: 19px;
-    accent-color: var(--purple);
-    flex-shrink: 0;
-    margin: 1px 0 0;
-}
-
-.test-item:has(input:checked) {
-    background: #F0FDF4;
-    border-color: #BBF7D0;
-}
-
-.hint-box {
-    background: var(--yellow-pale);
-    border-radius: 13px;
-    padding: 16px;
-    margin-top: 12px;
-    font-size: 13px;
-    line-height: 1.7;
-}
-
-code {
-    color: var(--purple-dark);
-    background: var(--purple-pale);
-    padding: 2px 5px;
-    border-radius: 5px;
-    font-family: 'Fira Code', monospace;
-    font-size: 0.9em;
-}
-
-.action-row {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    flex-wrap: wrap;
-    margin-top: 24px;
-    gap: 12px;
-}
-
-.unlock-message {
-    color: var(--grey);
-    font-size: 11px;
-    margin-top: 10px;
-    text-align: right;
-}
-
-.bonus-grid {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0,1fr));
-    gap: 16px;
-    margin-top: 24px;
-}
-
-.bonus-card {
-    background: var(--purple-ghost);
-    border: 2px solid var(--purple-pale);
-    border-radius: 18px;
-    padding: 20px;
-}
-
-.bonus-card.done {
-    background: #F0FDF4;
-    border-color: #86EFAC;
-}
-
-.bonus-icon {
-    font-size: 31px;
-    margin-bottom: 10px;
-}
-
-.bonus-card p {
-    font-size: 13px;
-}
-
-.bonus-card pre {
-    background: #111827;
-    color: #A7F3D0;
-    border-radius: 10px;
-    padding: 13px;
-    white-space: pre-wrap;
-    font: 11px/1.7 'Fira Code', monospace;
-}
-
-.trophy {
-    font-size: 85px;
-    animation: float 2.5s ease-in-out infinite;
-}
-
-.completion-screen {
-    text-align: center;
-    padding: 25px 8px;
-}
-
-.completion-screen p {
-    max-width: 650px;
-    margin: 14px auto;
-}
-
-.reset-btn {
-    background: none;
-    border: none;
-    color: #777;
-    font-size: 11px;
-    width: 100%;
-    padding: 16px 0 0;
-    text-decoration: underline;
-}
-
-.fade-in {
-    animation: appear 0.35s ease-out;
+.slide.active {
+  display:block;
+  animation:appear .35s ease;
 }
 
 @keyframes appear {
-    from {
-        opacity: 0;
-        transform: translateY(8px);
-    }
-    to {
-        opacity: 1;
-        transform: translateY(0);
-    }
+  from {opacity:0;transform:translateY(8px)}
+  to {opacity:1;transform:translateY(0)}
 }
 
-@media (max-width: 950px) {
-    .layout {
-        grid-template-columns: 1fr;
-        padding: 14px;
-    }
+h1,h2,h3,p {margin:0}
 
-    .sidebar {
-        display: flex;
-        gap: 7px;
-        overflow-x: auto;
-        padding: 12px;
-    }
-
-    .sidebar-heading,
-    .reset-btn {
-        display: none;
-    }
-
-    .mission-item {
-        min-width: 150px;
-        margin: 0;
-    }
-
-    .hero,
-    .build-grid {
-        grid-template-columns: 1fr;
-    }
-
-    .main-panel {
-        padding: 22px;
-    }
+h1 {
+  font-size:clamp(30px,5vw,52px);
+  line-height:1.2;
+  color:var(--purple);
 }
 
-@media (max-width: 550px) {
-    .options,
-    .bonus-grid {
-        grid-template-columns: 1fr;
-    }
-
-    .main-panel {
-        padding: 17px;
-    }
-
-    header {
-        padding: 12px;
-    }
-
-    .header-title {
-        font-size: 13px;
-    }
-
-    .reward-badge {
-        font-size: 12px;
-        padding: 9px;
-    }
+h2 {
+  font-size:29px;
+  color:var(--purple);
 }
 
-@media (prefers-reduced-motion: reduce) {
-    *, *::before, *::after {
-        animation: none !important;
-        transition: none !important;
-    }
+h3 {
+  font-size:15px;
+  margin-bottom:10px;
+}
+
+.intro {
+  text-align:center;
+  padding:45px 30px;
+}
+
+.eyebrow {
+  font-size:12px;
+  font-weight:700;
+  color:var(--purple);
+  letter-spacing:2px;
+  text-transform:uppercase;
+  margin-bottom:12px;
+}
+
+.subtitle {
+  color:#77718D;
+  font-size:15px;
+  margin:12px 0 25px;
+}
+
+.mission-map {
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:14px;
+  max-width:900px;
+  margin:28px auto;
+}
+
+.map-card {
+  background:var(--ghost);
+  border:2px solid var(--pale);
+  border-radius:17px;
+  padding:20px 10px;
+  position:relative;
+}
+
+.map-card .number {
+  position:absolute;
+  top:9px;
+  left:12px;
+  font-size:11px;
+  color:var(--mid);
+  font-weight:700;
+}
+
+.map-icon {
+  font-size:43px;
+  display:block;
+  margin-bottom:7px;
+  animation:bob 3s ease-in-out infinite;
+}
+
+.map-card:nth-child(2n) .map-icon {
+  animation-delay:-1.5s;
+}
+
+.map-card strong {
+  font-size:13px;
+}
+
+@keyframes bob {
+  50% {transform:translateY(-7px)}
+}
+
+.primary,.secondary,.link-btn {
+  padding:12px 22px;
+  border-radius:11px;
+  font-size:13px;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:8px;
+  text-decoration:none;
+  font-weight:600;
+  transition:.2s;
+}
+
+.primary {
+  background:var(--purple);
+  color:white;
+}
+
+.primary:hover {
+  background:var(--dark);
+  transform:translateY(-2px);
+}
+
+.secondary {
+  background:var(--pale);
+  color:var(--dark);
+}
+
+.link-btn {
+  background:var(--yellow);
+  color:var(--ink);
+}
+
+button:disabled {
+  opacity:.4;
+  cursor:not-allowed;
+  transform:none;
+}
+
+.mission-header {
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:15px;
+  margin-bottom:22px;
+}
+
+.mission-label {
+  color:var(--mid);
+  font-size:11px;
+  font-weight:700;
+  letter-spacing:1.5px;
+  margin-bottom:5px;
+}
+
+.level-tag {
+  background:var(--pale);
+  color:var(--dark);
+  padding:7px 13px;
+  border-radius:20px;
+  font-size:11px;
+  font-weight:600;
+}
+
+.workspace {
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:24px;
+}
+
+.left-panel,.right-panel {
+  min-width:0;
+}
+
+.scene {
+  position:relative;
+  height:270px;
+  border-radius:18px;
+  overflow:hidden;
+  background:#19132F;
+}
+
+.scene svg {
+  width:100%;
+  height:100%;
+  display:block;
+}
+
+.scene-label {
+  position:absolute;
+  top:12px;
+  left:12px;
+  background:rgba(0,0,0,.28);
+  color:white;
+  border-radius:8px;
+  padding:6px 10px;
+  font-size:10px;
+  letter-spacing:1px;
+  font-weight:600;
+}
+
+.reward-label {
+  position:absolute;
+  bottom:12px;
+  left:50%;
+  transform:translateX(-50%);
+  background:var(--yellow);
+  color:var(--ink);
+  border-radius:20px;
+  padding:8px 17px;
+  font-size:12px;
+  font-weight:700;
+  white-space:nowrap;
+  display:none;
+}
+
+.scene.win .reward-label {
+  display:block;
+  animation:appear .5s;
+}
+
+.task {
+  margin-top:18px;
+  padding:17px;
+  background:var(--ghost);
+  border-radius:14px;
+  border-left:4px solid var(--purple);
+}
+
+.task p {
+  font-size:14px;
+  line-height:1.7;
+}
+
+.steps {
+  margin:14px 0;
+  display:grid;
+  gap:9px;
+}
+
+.step {
+  display:flex;
+  align-items:flex-start;
+  gap:10px;
+  font-size:13px;
+}
+
+.step-num {
+  background:var(--pale);
+  color:var(--purple);
+  width:24px;
+  height:24px;
+  border-radius:8px;
+  display:grid;
+  place-items:center;
+  flex-shrink:0;
+  font-size:11px;
+  font-weight:700;
+}
+
+.concepts {
+  display:flex;
+  gap:7px;
+  flex-wrap:wrap;
+  margin:14px 0;
+}
+
+.chip {
+  font-family:"Fira Code",monospace;
+  background:var(--pale);
+  color:var(--dark);
+  font-size:12px;
+  padding:6px 10px;
+  border-radius:7px;
+}
+
+.hint {
+  display:none;
+  background:#FFF7DE;
+  border-radius:12px;
+  padding:13px;
+  font-size:12px;
+  margin-top:12px;
+  line-height:1.8;
+}
+
+.hint.open {
+  display:block;
+}
+
+.hint code {
+  color:#785319;
+  font-family:"Fira Code",monospace;
+}
+
+.action-row {
+  display:flex;
+  gap:9px;
+  flex-wrap:wrap;
+}
+
+.example-grid {
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:12px;
+  margin-bottom:18px;
+}
+
+.example-box {
+  background:var(--ghost);
+  border:1px solid var(--pale);
+  border-radius:13px;
+  padding:14px;
+}
+
+.example-box small {
+  color:var(--mid);
+  font-size:10px;
+  font-weight:700;
+  letter-spacing:1px;
+}
+
+.input-line {
+  font-size:12px;
+  margin-top:8px;
+  display:flex;
+  justify-content:space-between;
+  gap:8px;
+}
+
+.input-line strong {
+  color:var(--purple);
+}
+
+.expected {
+  font-family:"Fira Code",monospace;
+  font-size:19px;
+  font-weight:500;
+  color:var(--green);
+  white-space:pre-wrap;
+  margin:8px 0 0;
+}
+
+.editor-label {
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:8px;
+  margin-bottom:8px;
+}
+
+.editor-label strong {
+  font-size:14px;
+}
+
+.editor-label span {
+  font-size:10px;
+  color:var(--mid);
+}
+
+textarea {
+  display:block;
+  width:100%;
+  height:220px;
+  resize:vertical;
+  background:#201B35;
+  color:#EDE9FF;
+  border:2px solid transparent;
+  border-radius:13px;
+  font-family:"Fira Code",monospace;
+  font-size:14px;
+  line-height:1.8;
+  padding:17px;
+  outline:none;
+  tab-size:4;
+}
+
+textarea:focus {
+  border-color:var(--mid);
+}
+
+textarea::placeholder {
+  color:#9188B0;
+}
+
+.check-row {
+  display:flex;
+  gap:10px;
+  margin-top:12px;
+}
+
+.check-row .primary {
+  flex:1;
+}
+
+.output-box {
+  margin-top:15px;
+  background:#17152A;
+  border-radius:13px;
+  overflow:hidden;
+}
+
+.output-title {
+  color:#BDB6D7;
+  font-size:10px;
+  padding:10px 14px;
+  border-bottom:1px solid #38314E;
+  letter-spacing:1px;
+}
+
+.output {
+  min-height:65px;
+  max-height:180px;
+  overflow:auto;
+  color:#B6F3C8;
+  font-family:"Fira Code",monospace;
+  font-size:13px;
+  white-space:pre-wrap;
+  padding:13px;
+  margin:0;
+}
+
+.feedback {
+  margin-top:12px;
+  border-radius:11px;
+  padding:13px;
+  font-size:12px;
+  line-height:1.7;
+  display:none;
+}
+
+.feedback.success {
+  display:block;
+  background:#E5F8ED;
+  color:#13764E;
+}
+
+.feedback.error {
+  display:block;
+  background:#FFF0F2;
+  color:#AD3347;
+}
+
+.feedback.waiting {
+  display:block;
+  background:var(--ghost);
+  color:var(--purple);
+}
+
+.note {
+  color:#8C859E;
+  font-size:10px;
+  margin-top:10px;
+  line-height:1.6;
+}
+
+.navigation {
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+  border-top:1px solid var(--pale);
+  padding-top:20px;
+  margin-top:24px;
+}
+
+.dots {
+  display:flex;
+  gap:7px;
+}
+
+.dot {
+  width:10px;
+  height:10px;
+  border-radius:50%;
+  background:var(--pale);
+}
+
+.dot.current {
+  background:var(--purple);
+  outline:3px solid var(--pale);
+}
+
+.dot.done {
+  background:#30B982;
+}
+
+.replay {
+  display:none;
+  margin-top:10px;
+  font-size:11px;
+  color:var(--purple);
+  background:var(--pale);
+  border-radius:8px;
+  padding:8px 12px;
+}
+
+.finish-trophy {
+  font-size:110px;
+  animation:bob 2s infinite;
+  margin-bottom:15px;
+}
+
+.finish-stats {
+  display:flex;
+  justify-content:center;
+  gap:16px;
+  margin:25px 0;
+}
+
+.stat {
+  background:var(--ghost);
+  border-radius:15px;
+  padding:20px 30px;
+}
+
+.stat strong {
+  display:block;
+  color:var(--purple);
+  font-size:30px;
+}
+
+.stat span {
+  font-size:12px;
+}
+
+#confetti {
+  position:fixed;
+  inset:0;
+  width:100%;
+  height:100%;
+  pointer-events:none;
+  z-index:999;
+}
+
+/* SCENE ANIMATIONS */
+
+.float {
+  animation:float 3s ease-in-out infinite;
+  transform-box:fill-box;
+  transform-origin:center;
+}
+
+@keyframes float {
+  50% {transform:translateY(-8px)}
+}
+
+.twinkle {
+  animation:twinkle 1.8s alternate infinite;
+}
+
+@keyframes twinkle {
+  from {opacity:.25}
+  to {opacity:1}
+}
+
+.battery-fill {
+  transform:scaleX(.2);
+  transform-origin:left;
+  transform-box:fill-box;
+  transition:transform 1.5s;
+}
+
+.win .battery-fill {
+  transform:scaleX(1);
+}
+
+.robot-eye {
+  fill:#7791A5;
+  transition:fill .4s;
+}
+
+.win .robot-eye {
+  fill:#70FFDB;
+  filter:drop-shadow(0 0 7px #70FFDB);
+}
+
+.win .robot {
+  animation:robotDance .65s 4 alternate;
+  transform-box:fill-box;
+  transform-origin:center bottom;
+}
+
+@keyframes robotDance {
+  from {transform:rotate(-8deg) translateY(0)}
+  to {transform:rotate(8deg) translateY(-14px)}
+}
+
+.candy-drop {
+  opacity:0;
+  transform-box:fill-box;
+}
+
+.win .candy-drop {
+  animation:candyFall 1.5s ease-in forwards;
+  animation-delay:var(--delay);
+}
+
+@keyframes candyFall {
+  0% {opacity:1;transform:translateY(-110px) rotate(-50deg)}
+  85% {opacity:1}
+  100% {opacity:0;transform:translateY(105px) rotate(130deg)}
+}
+
+.win .candy-bag {
+  animation:bagBounce .5s 4 alternate;
+  transform-box:fill-box;
+  transform-origin:center bottom;
+}
+
+@keyframes bagBounce {
+  to {transform:scale(1.07,.93)}
+}
+
+.flame {
+  opacity:.25;
+  transform-box:fill-box;
+  transform-origin:right center;
+}
+
+.win .flame {
+  opacity:1;
+  animation:flame .12s infinite alternate;
+}
+
+@keyframes flame {
+  to {transform:scaleX(1.45)}
+}
+
+.win .spaceship {
+  animation:launch 2.5s ease-in-out forwards;
+}
+
+@keyframes launch {
+  0% {transform:translateX(0)}
+  35% {transform:translate(70px,-25px)}
+  70% {transform:translate(210px,10px)}
+  100% {transform:translate(390px,-50px)}
+}
+
+.win .asteroid {
+  animation:asteroidMove 1.6s linear infinite;
+}
+
+@keyframes asteroidMove {
+  to {transform:translateX(-650px)}
+}
+
+.pizza-slice {
+  transform-box:fill-box;
+  transform-origin:center;
+}
+
+.win .pizza-slice {
+  animation:servePizza 1.6s ease-in-out forwards;
+  animation-delay:var(--delay);
+}
+
+@keyframes servePizza {
+  0% {transform:translate(0,0) rotate(0)}
+  45% {transform:translate(0,-55px) rotate(25deg)}
+  100% {transform:translate(var(--dx),var(--dy)) rotate(0)}
+}
+
+.vault-door {
+  transform-box:fill-box;
+  transform-origin:left center;
+  transition:transform 1.6s;
+}
+
+.win .vault-door {
+  transform:scaleX(.08);
+}
+
+.gems {
+  opacity:0;
+  transition:opacity .7s .7s;
+}
+
+.win .gems {
+  opacity:1;
+  animation:gemGlow 1s alternate infinite;
+}
+
+@keyframes gemGlow {
+  to {filter:drop-shadow(0 0 12px #B8FCFF)}
+}
+
+.win .race-car {
+  animation:race 2.2s cubic-bezier(.25,.6,.3,1) forwards;
+  animation-delay:var(--delay);
+}
+
+@keyframes race {
+  to {transform:translateX(var(--distance))}
+}
+
+.win .wheel {
+  animation:spin .25s linear infinite;
+  transform-box:fill-box;
+  transform-origin:center;
+}
+
+@keyframes spin {
+  to {transform:rotate(360deg)}
+}
+
+.win .belt {
+  animation:beltMove .35s linear infinite;
+}
+
+@keyframes beltMove {
+  to {transform:translateX(28px)}
+}
+
+.win .shopping-item {
+  animation:checkout 2.6s linear forwards;
+  animation-delay:var(--delay);
+}
+
+@keyframes checkout {
+  75% {opacity:1}
+  100% {transform:translateX(350px);opacity:0}
+}
+
+.scan-light {
+  opacity:0;
+}
+
+.win .scan-light {
+  animation:scan .6s 4 alternate;
+}
+
+@keyframes scan {
+  to {opacity:.85}
+}
+
+.magic {
+  opacity:0;
+}
+
+.win .magic {
+  animation:magicAttack 1.8s ease-in 2;
+}
+
+@keyframes magicAttack {
+  0% {opacity:0;transform:translateX(0) scale(.4)}
+  20% {opacity:1}
+  80% {opacity:1;transform:translateX(240px)}
+  100% {opacity:0;transform:translateX(270px)}
+}
+
+.dragon {
+  transform-box:fill-box;
+  transform-origin:center bottom;
+}
+
+.win .dragon {
+  animation:dragonDefeat 3.6s forwards;
+}
+
+@keyframes dragonDefeat {
+  0%,35% {transform:translateX(0);opacity:1}
+  45% {transform:translateX(12px) rotate(5deg)}
+  55% {transform:translateX(-8px) rotate(-5deg)}
+  75% {transform:translateX(0);opacity:1}
+  100% {transform:translateY(35px) scale(.7);opacity:0}
+}
+
+.dragon-health {
+  transform-origin:left;
+  transform-box:fill-box;
+}
+
+.win .dragon-health {
+  animation:healthDown 3.6s forwards;
+}
+
+@keyframes healthDown {
+  0%,40% {transform:scaleX(1)}
+  50%,80% {transform:scaleX(.5)}
+  100% {transform:scaleX(0)}
+}
+
+@media(max-width:800px) {
+  .workspace {grid-template-columns:1fr}
+  .mission-map {grid-template-columns:repeat(2,1fr)}
+  .slide {padding:20px}
+  .progress-area {width:140px}
+  .brand-name {font-size:19px}
+  .scene {height:240px}
+  h2 {font-size:24px}
+}
+
+@media(prefers-reduced-motion:reduce) {
+  .float,.twinkle,.map-icon,.finish-trophy {
+    animation:none;
+  }
 }
 </style>
 </head>
@@ -841,1192 +931,1685 @@ code {
 <body>
 
 <header>
-    <div class="header-left">
-        <span class="brand">ALPHAGEN LEARNING</span>
-        <span class="header-title">Python Capstone Project</span>
+  <div class="brand">
+    <div class="brand-icon">α</div>
+    <div>
+      <div class="brand-name">alpha<span>gen</span></div>
+      <small>LEARNING</small>
     </div>
+  </div>
 
-    <div class="xp-display">
-        ⚡ <span id="xp">0</span> / 1000 XP
+  <div class="progress-area">
+    <div class="progress-label">
+      <span>Mission Progress</span>
+      <span id="progressText">0 / 8</span>
     </div>
+    <div class="progress-track">
+      <div class="progress-fill" id="progressFill"></div>
+    </div>
+  </div>
 </header>
 
-<div class="progress-track">
-    <div class="progress-fill" id="progress"></div>
-</div>
-
-<div class="layout">
-
-    <aside class="sidebar" id="sidebar"></aside>
-
-    <main class="main-panel" id="main"></main>
-
-</div>
-
-<script>
-const missions = [
-{
-    title: "Build the Foundation",
-    icon: "🧱",
-    badge: "System Builder",
-    description: "Create the basic structure of your application so it is ready for new features.",
-    concepts: ["Lists", "Functions", "while loop", "if-else"],
-    steps: [
-        "Create an empty list to store all tasks.",
-        "Decide the five keys needed in every task dictionary.",
-        "Create a show_menu() function with all 11 menu options.",
-        "Use a while loop to repeatedly display the menu.",
-        "Make option 11 exit the program. For valid but unfinished options, display 'Feature coming soon!'"
-    ],
-    output: `STUDENT PRODUCTIVITY MANAGER
-
-1. Add New Task
-2. View All Tasks
-3. Mark Task as Completed
-4. Update Task
-5. Delete Task
-6. Search Task
-7. Filter Tasks by Priority
-8. View Pending Tasks
-9. View Completed Tasks
-10. Productivity Summary
-11. Exit
-
-Enter your choice: 11
-
-Goodbye!`,
-    question: "Which Python concept keeps the application running until the user chooses Exit?",
-    options: ["Dictionary", "While loop", "Input statement", "List method"],
-    answer: 1,
-    explanation: "A while loop can repeatedly display the menu until the exit condition is reached.",
-    hint: "Use an empty list for storage. Think about while True, break and separate if-elif conditions for menu choices.",
-    tests: [
-        "The application displays all 11 menu options.",
-        "The menu repeats after a valid unfinished option.",
-        "An invalid choice displays an error.",
-        "Option 11 exits the application."
-    ]
-},
-{
-    title: "Task Creator",
-    icon: "📝",
-    badge: "Task Architect",
-    description: "Give your application the ability to add and store academic tasks.",
-    concepts: ["input()", "Dictionary", "append()", "if-elif"],
-    steps: [
-        "Create an add_task() function.",
-        "Collect the task name and subject.",
-        "Provide three priority choices: High, Medium and Low.",
-        "Ask for the due date and automatically set the status to Pending.",
-        "Store the five details in a dictionary and append it to the tasks list.",
-        "Connect the function to menu option 1."
-    ],
-    output: `Enter Task Name:
-Complete Algebra Worksheet
-
-Enter Subject: Mathematics
-
-Select Priority:
-1. High
-2. Medium
-3. Low
-
-Enter Choice: 1
-Enter Due Date: 25-12-2026
-
-Task added successfully!`,
-    question: "Which data structure is best for storing one task's name, subject, priority, due date and status?",
-    options: ["Integer", "Boolean", "Dictionary", "String"],
-    answer: 2,
-    explanation: "A dictionary stores related information as key-value pairs.",
-    hint: "Use consistent dictionary keys: name, subject, priority, due_date and status. The append() method adds the dictionary to your list.",
-    tests: [
-        "Add three tasks with different subjects.",
-        "Add tasks with different priorities.",
-        "All newly added tasks have Pending status.",
-        "An invalid priority choice is handled without crashing."
-    ]
-},
-{
-    title: "Task Explorer",
-    icon: "📋",
-    badge: "Data Explorer",
-    description: "Your application remembers tasks. Now make them visible!",
-    concepts: ["for loop", "Dictionary keys", "List indexing", "len()"],
-    steps: [
-        "Create a view_tasks() function.",
-        "Check whether the tasks list is empty.",
-        "Use a loop to display each task.",
-        "Display its task number and all five details.",
-        "Connect the function to menu option 2."
-    ],
-    output: `========== MY TASKS ==========
-
-Task 1
-Name: Algebra Worksheet
-Subject: Mathematics
-Priority: High
-Due Date: 25-12-2026
-Status: Pending
-
-------------------------------
-
-Task 2
-Name: Science Presentation
-Subject: Science
-Priority: Medium
-Due Date: 28-12-2026
-Status: Pending`,
-    question: "Why should we use a for loop to display the tasks?",
-    options: [
-        "To delete the tasks",
-        "To display every dictionary in the list",
-        "To change every priority",
-        "To stop the application"
-    ],
-    answer: 1,
-    explanation: "A for loop lets us visit and display every task without repeating the same code.",
-    hint: "Use a counter or enumerate() to display task numbers starting from 1.",
-    tests: [
-        "All stored tasks are displayed.",
-        "Every task has a number and all five details.",
-        "An empty list displays 'No tasks available!'"
-    ]
-},
-{
-    title: "Mission Accomplished",
-    icon: "✅",
-    badge: "Goal Achiever",
-    description: "Allow students to mark their finished academic work as completed.",
-    concepts: ["List indexing", "Dictionary modification", "Conditions"],
-    steps: [
-        "Create a complete_task() function.",
-        "Display all available tasks.",
-        "Ask the user to enter a task number.",
-        "Validate the number before accessing the task.",
-        "Change its status to Completed if it is Pending.",
-        "Handle already completed tasks and connect menu option 3."
-    ],
-    output: `Enter task number to complete: 1
-
-Task marked as Completed!
-
-------------------------------
-
-Task 1
-Name: Algebra Worksheet
-Status: Completed
-
-------------------------------
-
-Enter task number to complete: 1
-
-This task is already completed!`,
-    question: "If the user selects Task 3, which list index should the program access?",
-    options: ["3", "1", "4", "2"],
-    answer: 3,
-    explanation: "Python list indexing starts from 0, so Task 3 is stored at index 2.",
-    hint: "Convert the displayed task number into a list index by subtracting 1. Check that the number is valid before accessing the dictionary.",
-    tests: [
-        "A pending task changes to Completed.",
-        "An already completed task displays a suitable message.",
-        "Invalid or nonnumeric task numbers do not crash the program.",
-        "An empty list is handled correctly."
-    ]
-},
-{
-    title: "The Task Editor",
-    icon: "✏️",
-    badge: "Smart Editor",
-    description: "A teacher has changed an assignment deadline. Make your application flexible!",
-    concepts: ["Dictionary modification", "input()", "Function reuse"],
-    steps: [
-        "Create an update_task() function.",
-        "Display all tasks and ask the user to select one.",
-        "Validate the selected task number.",
-        "Display the current task details.",
-        "Allow the user to change name, subject, priority and due date.",
-        "Keep the status unchanged and connect menu option 4."
-    ],
-    output: `Current Task Details:
-
-Name: Science Presentation
-Subject: Science
-Priority: Medium
-Due Date: 28-12-2026
-Status: Completed
-
-Enter Updated Priority: High
-Enter New Due Date: 24-12-2026
-
-Task updated successfully!
-
-Status: Completed`,
-    question: "Which detail must remain unchanged when a task is updated?",
-    options: ["Task Name", "Status", "Due Date", "Priority"],
-    answer: 1,
-    explanation: "Updating task information should not change whether the task is Pending or Completed.",
-    hint: "Modify the values of the existing dictionary instead of creating a completely new task.",
-    tests: [
-        "The name and subject can be updated.",
-        "The priority and due date can be updated.",
-        "The completion status remains unchanged.",
-        "Invalid selections and priorities are handled."
-    ]
-},
-{
-    title: "Clean-up Crew",
-    icon: "🗑️",
-    badge: "Task Guardian",
-    description: "Remove unwanted tasks without accidentally deleting important work.",
-    concepts: ["pop()", "List indexing", "if-else"],
-    steps: [
-        "Create a delete_task() function.",
-        "Display the available tasks.",
-        "Ask the user to select a task and validate the number.",
-        "Ask for confirmation before deleting.",
-        "Remove the selected task only if the user confirms.",
-        "Display the result and connect menu option 5."
-    ],
-    output: `Enter task number to delete: 2
-
-Are you sure you want to
-delete this task? (yes/no): no
-
-Deletion cancelled.
-
-------------------------------
-
-Enter task number to delete: 2
-
-Confirm deletion? yes
-
-Task deleted successfully!`,
-    question: "Which list method removes an item using its index?",
-    options: ["append()", "count()", "pop()", "sort()"],
-    answer: 2,
-    explanation: "The pop() method removes an item at a specified list index.",
-    hint: "First validate the index. Then check the user's confirmation before using a list removal method.",
-    tests: [
-        "A task is removed after confirmation.",
-        "Cancelling does not remove the task.",
-        "Invalid task numbers are handled.",
-        "The remaining tasks are numbered correctly."
-    ]
-},
-{
-    title: "The Task Detective",
-    icon: "🔍",
-    badge: "Code Detective",
-    description: "Find an assignment quickly without reading the entire task list.",
-    concepts: ["for loop", "in operator", "lower()", "Conditions"],
-    steps: [
-        "Create a search_task() function.",
-        "Ask the user to enter a task name or keyword.",
-        "Loop through all the stored tasks.",
-        "Check if the keyword appears in each task name.",
-        "Display complete details of every matching task.",
-        "Handle no matches and connect menu option 6."
-    ],
-    output: `Enter search keyword: Maths
-
-Matching Tasks:
-
-Name: Maths Worksheet
-Subject: Mathematics
-Priority: High
-Due Date: 25-12-2026
-Status: Pending
-
-Name: Maths Revision
-Subject: Mathematics
-Priority: Medium
-Due Date: 26-12-2026
-Status: Pending`,
-    question: "Which operator checks whether a keyword appears inside a string?",
-    options: ["+", "in", "=", "%"],
-    answer: 1,
-    explanation: "The in operator checks whether one string appears inside another string.",
-    hint: "Use lower() on both the keyword and task name to make the search case-insensitive. Keep track of whether a match is found.",
-    tests: [
-        "Searching a keyword displays all matching tasks.",
-        "Searching with different capital letters works.",
-        "Matching tasks display all five details.",
-        "A nonexistent keyword displays a suitable message."
-    ]
-},
-{
-    title: "Smart Organizer",
-    icon: "🎯",
-    badge: "Master Organizer",
-    description: "Help students focus on what matters by filtering their tasks.",
-    concepts: ["for loop", "if condition", "==", "Functions"],
-    steps: [
-        "Create a filter_priority() function.",
-        "Ask the user to select High, Medium or Low.",
-        "Display only tasks with the selected priority.",
-        "Create a view_pending() function.",
-        "Create a view_completed() function.",
-        "Handle empty results and connect menu options 7, 8 and 9."
-    ],
-    output: `Select Priority:
-1. High
-2. Medium
-3. Low
-
-Enter Choice: 1
-
-HIGH PRIORITY TASKS
-
-Name: Algebra Worksheet
-Subject: Mathematics
-Priority: High
-Due Date: 25-12-2026
-Status: Pending
-
-------------------------------
-
-No completed tasks available!`,
-    question: "Which condition identifies a pending task?",
-    options: [
-        'task["status"] == "Completed"',
-        'task["priority"] == "High"',
-        'task["status"] == "Pending"',
-        'task["name"] == "Pending"'
-    ],
-    answer: 2,
-    explanation: "The status value tells us whether a task is Pending or Completed.",
-    hint: "All three functions use a similar pattern: loop through tasks, check a condition and display matching details.",
-    tests: [
-        "Each priority filter displays only matching tasks.",
-        "Pending tasks are displayed separately.",
-        "Completed tasks are displayed separately.",
-        "Empty filter results and invalid choices are handled."
-    ]
-},
-{
-    title: "Productivity Dashboard",
-    icon: "📊",
-    badge: "Data Master",
-    description: "Transform task information into meaningful productivity statistics.",
-    concepts: ["Counters", "len()", "Arithmetic", "for loop"],
-    steps: [
-        "Create a productivity_summary() function.",
-        "Calculate the total number of tasks.",
-        "Count completed and pending tasks.",
-        "Count High, Medium and Low priority tasks.",
-        "Calculate the completion percentage.",
-        "Handle zero tasks safely and connect menu option 10."
-    ],
-    output: `======= PRODUCTIVITY SUMMARY =======
-
-Total Tasks: 10
-
-Completed Tasks: 6
-Pending Tasks: 4
-
-High Priority: 3
-Medium Priority: 4
-Low Priority: 3
-
-Completion Percentage: 60%
-
-====================================`,
-    question: "A student has completed 3 out of 5 tasks. What is their completion percentage?",
-    options: ["30%", "50%", "60%", "80%"],
-    answer: 2,
-    explanation: "(3 / 5) × 100 = 60%.",
-    hint: "Completion percentage = (completed / total) × 100. Check whether the total is zero before dividing.",
-    tests: [
-        "The total number of tasks is correct.",
-        "Completed and pending counts are correct.",
-        "All three priority counts are correct.",
-        "The completion percentage is accurate.",
-        "An empty task list displays 0%."
-    ]
-},
-{
-    title: "The Final Boss",
-    icon: "🏆",
-    badge: "Productivity Master",
-    description: "Your application is built. Now prove that every feature works together!",
-    concepts: ["Testing", "Debugging", "Functions", "Problem-solving"],
-    steps: [
-        "Run your complete application.",
-        "Add at least five tasks with different subjects and priorities.",
-        "Test all menu options from 1 to 11.",
-        "Try unexpected inputs and identify bugs.",
-        "Fix the bugs without breaking working features.",
-        "Prepare your final project submission."
-    ],
-    output: `FINAL APPLICATION TEST
-
-✓ Add Task
-✓ View Tasks
-✓ Complete Task
-✓ Update Task
-✓ Delete Task
-✓ Search Task
-✓ Priority Filter
-✓ Pending Tasks
-✓ Completed Tasks
-✓ Productivity Summary
-✓ Exit
-
-PROJECT READY!`,
-    question: "What should happen when the user enters an invalid menu choice?",
-    options: [
-        "The application crashes",
-        "All tasks are deleted",
-        "The application exits immediately",
-        "An error appears and the menu is displayed again"
-    ],
-    answer: 3,
-    explanation: "A reliable program handles invalid input and allows the user to try again.",
-    hint: "Test empty lists, invalid selections, repeated completion, cancelled deletion and zero-task summaries. Use separate functions instead of repeating code.",
-    tests: [
-        "All 10 application features and the Exit option work together.",
-        "Empty lists, invalid choices and invalid task numbers are handled.",
-        "The project uses separate functions and meaningful variable names.",
-        "At least five sample tasks have been tested.",
-        "The Python program and screenshots are ready.",
-        "A short project explanation and development challenges are documented."
-    ]
-}
-];
-
-const bonuses = [
-{
-    icon: "📚",
-    title: "Subject-wise Task Summary",
-    description: "Count how many tasks belong to each subject.",
-    output: `Mathematics: 4
-Science: 3
-English: 2
-Computer Science: 1`
-},
-{
-    icon: "🚨",
-    title: "Priority Rescue",
-    description: "Find every task that is both High priority and Pending.",
-    output: `IMPORTANT PENDING TASKS
-
-Algebra Worksheet
-Python Project`
-},
-{
-    icon: "📈",
-    title: "Subject Performance",
-    description: "Calculate the completion percentage for every subject.",
-    output: `Mathematics: 75%
-Science: 50%
-English: 100%`
-},
-{
-    icon: "🎚️",
-    title: "Advanced Priority Filter",
-    description: "Allow users to view only High priority tasks or both High and Medium priority tasks.",
-    output: `1. High only
-2. High and Medium
-
-Enter choice: 2`
-},
-{
-    icon: "⏱️",
-    title: "Daily Study Tracker",
-    description: "Record study hours for each subject, calculate the total and identify the subject studied the most.",
-    output: `Mathematics: 2 hours
-Science: 1 hour
-Python: 3 hours
-
-Total: 6 hours
-Most studied: Python`
-}
-];
-
-const storageKey = "alphagen-productivity-quest-v1";
-
-function defaultState() {
-    return {
-        completed: Array(10).fill(false),
-        quizzes: Array(10).fill(false),
-        tests: missions.map(m => Array(m.tests.length).fill(false)),
-        bonuses: Array(5).fill(false)
-    };
-}
-
-let state = defaultState();
-
-try {
-    const saved = JSON.parse(localStorage.getItem(storageKey));
-
-    if (
-        saved &&
-        saved.completed?.length === 10 &&
-        saved.quizzes?.length === 10 &&
-        saved.tests?.length === 10 &&
-        saved.tests.every((t, i) =>
-            Array.isArray(t) && t.length === missions[i].tests.length
-        ) &&
-        saved.bonuses?.length === 5
-    ) {
-        state = saved;
-    }
-} catch (error) {
-    state = defaultState();
-}
-
-let currentPage = -1;
-
-function saveProgress() {
-    try {
-        localStorage.setItem(storageKey, JSON.stringify(state));
-    } catch (error) {
-        // The teaching aid can still run without local storage.
-    }
-}
-
-function celebrate(big = false) {
-    if (
-        typeof confetti !== "function" ||
-        window.matchMedia("(prefers-reduced-motion: reduce)").matches
-    ) return;
-
-    confetti({
-        particleCount: big ? 180 : 70,
-        spread: big ? 110 : 60,
-        origin: { y: 0.65 },
-        colors: ["#5E48C4", "#FFD071", "#59E4FB", "#ED5661", "#22C55E"]
-    });
-}
-
-function escapeHTML(text) {
-    return String(text)
-        .replace(/&/g, "&amp;")
-        .replace(/</g, "&lt;")
-        .replace(/>/g, "&gt;")
-        .replace(/"/g, "&quot;")
-        .replace(/'/g, "&#39;");
-}
-
-function completedCount() {
-    return state.completed.filter(Boolean).length;
-}
-
-function isUnlocked(index) {
-    return index === 0 || state.completed[index - 1];
-}
-
-function renderSidebar() {
-    const sidebar = document.getElementById("sidebar");
-
-    let html = `
-        <h3 class="sidebar-heading">🚀 Mission Map</h3>
-
-        <button class="mission-item ${currentPage === -1 ? "active" : ""}"
-                onclick="openPage(-1)">
-            <div class="mission-icon">🏠</div>
-            <div>
-                <div class="mission-number">START</div>
-                <div class="mission-name">Project Brief</div>
-            </div>
-        </button>
-    `;
-
-    missions.forEach((mission, index) => {
-        const complete = state.completed[index];
-        const unlocked = isUnlocked(index);
-
-        html += `
-            <button
-                class="mission-item
-                    ${complete ? "completed" : ""}
-                    ${currentPage === index ? "active" : ""}
-                    ${!unlocked ? "locked" : ""}"
-                ${!unlocked ? "disabled" : ""}
-                onclick="openPage(${index})">
-
-                <div class="mission-icon">
-                    ${complete ? "✅" : unlocked ? mission.icon : "🔒"}
-                </div>
-
-                <div>
-                    <div class="mission-number">LEVEL ${index + 1}</div>
-                    <div class="mission-name">${mission.title}</div>
-                </div>
-            </button>
-        `;
-    });
-
-    html += `
-        <button
-            class="mission-item ${currentPage === 10 ? "active" : ""}
-                ${completedCount() < 10 ? "locked" : ""}"
-            ${completedCount() < 10 ? "disabled" : ""}
-            onclick="openPage(10)">
-            <div class="mission-icon">
-                ${completedCount() === 10 ? "🎁" : "🔒"}
-            </div>
-            <div>
-                <div class="mission-number">EXTRA</div>
-                <div class="mission-name">Bonus Challenges</div>
-            </div>
-        </button>
-
-        <button class="reset-btn" onclick="resetProgress()">
-            Reset Progress
-        </button>
-    `;
-
-    sidebar.innerHTML = html;
-
-    document.getElementById("xp").textContent =
-        completedCount() * 100;
-
-    document.getElementById("progress").style.width =
-        completedCount() * 10 + "%";
-}
-
-function renderHome() {
-    document.getElementById("main").innerHTML = `
-    <div class="fade-in">
-
-        <div class="hero">
-
-            <div>
-                <span class="eyebrow">Python Capstone Project</span>
-
-                <h1>
-                    Student<br>
-                    <span class="highlight">Productivity</span><br>
-                    Manager
-                </h1>
-
-                <p class="subtitle">
-                    Too many assignments, projects and exams?
-                    Build a Python application that helps students
-                    organize their academic life.
-                </p>
-
-                <div class="stats-grid">
-                    <div class="stat">
-                        <strong>10</strong>
-                        <span>MISSIONS</span>
-                    </div>
-                    <div class="stat">
-                        <strong>1000</strong>
-                        <span>XP</span>
-                    </div>
-                    <div class="stat">
-                        <strong>5</strong>
-                        <span>BONUS QUESTS</span>
-                    </div>
-                </div>
-
-                <button class="primary-btn"
-                        onclick="startQuest()">
-                    ${completedCount() ? "Continue Quest" : "Start Quest"} →
-                </button>
-            </div>
-
-            <div class="hero-visual">
-
-                <div class="app-preview hero-float">
-
-                    <div class="preview-header">
-                        <span>📋 My Study Tasks</span>
-                        <span>Today</span>
-                    </div>
-
-                    <label class="preview-task">
-                        <input type="checkbox" checked
-                               onchange="updatePreview()">
-                        <span>Algebra Worksheet</span>
-                        <span class="priority high">High</span>
-                    </label>
-
-                    <label class="preview-task">
-                        <input type="checkbox"
-                               onchange="updatePreview()">
-                        <span>Science Presentation</span>
-                        <span class="priority medium">Medium</span>
-                    </label>
-
-                    <label class="preview-task">
-                        <input type="checkbox"
-                               onchange="updatePreview()">
-                        <span>English Reading</span>
-                        <span class="priority low">Low</span>
-                    </label>
-
-                    <div class="preview-percent" id="previewPercent">
-                        33%
-                    </div>
-
-                    <div class="preview-label">
-                        Task Completion
-                    </div>
-
-                    <div class="preview-progress">
-                        <div id="previewBar"></div>
-                    </div>
-                </div>
-
-                <p class="note">
-                    Try completing the tasks!
-                    This is an interactive illustration.
-                    Your Python project will be text-based.
-                </p>
-
-            </div>
-
-        </div>
-
-        <div class="info-strip">
-            <strong>🎮 How to play:</strong>
-            Complete each coding mission in your Python editor,
-            answer the knowledge check and verify your tests.
-            Earn 100 XP and unlock the next mission.
-        </div>
-
+<main class="stage">
+
+  <section class="slide intro active" id="intro">
+    <div class="eyebrow">Python EduBlocks Adventures</div>
+    <h1>Mission: Code & Conquer</h1>
+    <p class="subtitle">
+      Take inputs. Solve problems. Unlock adventures!
+    </p>
+
+    <div class="mission-map" id="missionMap"></div>
+
+    <button class="primary" onclick="openMission(0)">
+      Start Adventure →
+    </button>
+  </section>
+
+  <section class="slide" id="missionSlide">
+
+    <div class="mission-header">
+      <div>
+        <div class="mission-label" id="missionNumber"></div>
+        <h2 id="missionTitle"></h2>
+      </div>
+      <div class="level-tag" id="levelTag"></div>
     </div>
-    `;
-}
 
-function updatePreview() {
-    const tasks = document.querySelectorAll(".preview-task input");
+    <div class="workspace">
 
-    const finished = [...tasks].filter(task => task.checked).length;
-    const percent = Math.round(finished / tasks.length * 100);
+      <div class="left-panel">
 
-    document.getElementById("previewPercent").textContent =
-        percent + "%";
+        <div class="scene" id="scene"></div>
 
-    document.getElementById("previewBar").style.width =
-        percent + "%";
+        <button class="replay" id="replay" onclick="playReward()">
+          ↻ Replay reward
+        </button>
 
-    if (percent === 100) celebrate();
-}
-
-function startQuest() {
-    const next = state.completed.findIndex(item => !item);
-
-    openPage(next === -1 ? 10 : next);
-}
-
-function renderMission(index) {
-    const mission = missions[index];
-    const complete = state.completed[index];
-
-    document.getElementById("main").innerHTML = `
-    <div class="fade-in">
-
-        <div class="level-header">
-
-            <div>
-                <span class="eyebrow">
-                    Level ${index + 1} · ${mission.badge}
-                </span>
-
-                <h2>
-                    ${mission.icon} ${mission.title}
-                </h2>
-            </div>
-
-            <div class="reward-badge">
-                ${complete ? "✓ 100 XP" : "⚡ 100 XP"}
-                <small>${complete ? "EARNED" : "REWARD"}</small>
-            </div>
-
+        <div class="task">
+          <h3>Your Mission</h3>
+          <p id="taskText"></p>
         </div>
 
-        <p class="subtitle">${mission.description}</p>
+        <div class="steps" id="steps"></div>
 
-        <div class="concepts">
-            ${mission.concepts.map(concept =>
-                `<span class="concept">${escapeHTML(concept)}</span>`
-            ).join("")}
-        </div>
-
-        <div class="build-grid">
-
-            <div class="card">
-
-                <h3>💻 Your Coding Mission</h3>
-
-                <ol class="steps">
-                    ${mission.steps.map(step =>
-                        `<li>${escapeHTML(step)}</li>`
-                    ).join("")}
-                </ol>
-
-                <button class="secondary-btn"
-                        onclick="toggleHint()">
-                    💡 Need a Hint?
-                </button>
-
-                <div id="hint" class="hint-box" hidden>
-                    ${escapeHTML(mission.hint)}
-                </div>
-
-            </div>
-
-            <div class="terminal">
-
-                <div class="terminal-header">
-                    <span class="dot red"></span>
-                    <span class="dot yellow"></span>
-                    <span class="dot green"></span>
-
-                    <span class="terminal-label">
-                        Expected Python Output
-                    </span>
-                </div>
-
-                <pre>${escapeHTML(mission.output)}</pre>
-
-            </div>
-
-        </div>
-
-        <div class="quiz-card">
-
-            <h3>🧠 Knowledge Check</h3>
-
-            <div class="question">
-                ${escapeHTML(mission.question)}
-            </div>
-
-            <div class="options">
-
-                ${mission.options.map((option, optionIndex) => `
-                    <button
-                        class="option
-                            ${state.quizzes[index] &&
-                              optionIndex === mission.answer ? "correct" : ""}"
-                        id="option-${optionIndex}"
-                        ${state.quizzes[index] ? "disabled" : ""}
-                        onclick="checkAnswer(${index}, ${optionIndex})">
-
-                        ${String.fromCharCode(65 + optionIndex)}.
-                        ${escapeHTML(option)}
-
-                    </button>
-                `).join("")}
-
-            </div>
-
-            <div id="feedback"
-                class="feedback ${state.quizzes[index] ? "correct" : ""}"
-                role="status"
-                ${state.quizzes[index] ? "" : "hidden"}>
-
-                ${state.quizzes[index] ?
-                    "✓ Correct! " + escapeHTML(mission.explanation) : ""}
-
-            </div>
-
-        </div>
-
-        <div class="test-card">
-
-            <h3>🧪 Test Your Code</h3>
-
-            <p class="subtitle" style="font-size:12px;margin:0 0 12px;">
-                Run your Python program and tick each test only after it passes.
-            </p>
-
-            ${mission.tests.map((test, testIndex) => `
-                <label class="test-item">
-                    <input type="checkbox"
-                        ${state.tests[index][testIndex] ? "checked" : ""}
-                        ${complete ? "disabled" : ""}
-                        onchange="toggleTest(${index}, ${testIndex}, this.checked)">
-                    <span>${escapeHTML(test)}</span>
-                </label>
-            `).join("")}
-
-        </div>
+        <div class="concepts" id="concepts"></div>
 
         <div class="action-row">
+          <a class="link-btn"
+             href="https://app.edublocks.org/"
+             target="_blank"
+             rel="noopener">
+             Open EduBlocks ↗
+          </a>
 
-            <button class="secondary-btn"
-                    onclick="openPage(${index - 1})">
-                ← Back
-            </button>
+          <button class="secondary" onclick="toggleHint()">
+            💡 Hint
+          </button>
+        </div>
 
-            <button
-                id="completeButton"
-                class="primary-btn purple-btn"
-                onclick="finishMission(${index})">
+        <div class="hint" id="hint"></div>
 
-                ${complete ?
-                    (index === 9 ? "View Bonus Challenges →" : "Next Mission →") :
-                    (index === 9 ? "Finish Project 🏆" : "Complete Mission ⚡")}
+      </div>
 
-            </button>
+      <div class="right-panel">
+
+        <div class="example-grid">
+
+          <div class="example-box">
+            <small>SAMPLE INPUT</small>
+            <div id="sampleInputs"></div>
+          </div>
+
+          <div class="example-box">
+            <small>EXPECTED OUTPUT</small>
+            <pre class="expected" id="expected"></pre>
+          </div>
 
         </div>
 
-        <div class="unlock-message" id="unlockMessage"
-             role="status"></div>
+        <div class="editor-label">
+          <strong>Paste your Python code</strong>
+          <span>From EduBlocks</span>
+        </div>
+
+        <textarea id="code"
+          spellcheck="false"
+          placeholder="# Build your program in EduBlocks
+# Paste the Python code here..."></textarea>
+
+        <div class="check-row">
+          <button class="primary" id="checkBtn" onclick="checkCode()">
+            ▶ Check My Code
+          </button>
+          <button class="secondary" id="clearBtn" onclick="clearCode()">
+            Clear
+          </button>
+        </div>
+
+        <div class="output-box">
+          <div class="output-title">PYTHON OUTPUT</div>
+          <pre class="output" id="output">Waiting for your code...</pre>
+        </div>
+
+        <div class="feedback" id="feedback"></div>
+
+        <p class="note">
+          Your Python code produces the output.
+          The animation is your mission reward.
+        </p>
+
+      </div>
 
     </div>
-    `;
 
-    updateUnlockButton(index);
+    <div class="navigation">
+
+      <button class="secondary" id="prevBtn" onclick="previousMission()">
+        ← Back
+      </button>
+
+      <div class="dots" id="dots"></div>
+
+      <button class="primary" id="nextBtn" onclick="nextMission()" disabled>
+        Next Mission →
+      </button>
+
+    </div>
+
+  </section>
+
+  <section class="slide intro" id="finish">
+
+    <div class="finish-trophy">🏆</div>
+    <div class="eyebrow">Adventure Complete</div>
+
+    <h1>Python Mission Master!</h1>
+
+    <p class="subtitle">
+      You completed all eight coding missions!
+    </p>
+
+    <div class="finish-stats">
+      <div class="stat">
+        <strong>8/8</strong>
+        <span>Missions</span>
+      </div>
+      <div class="stat">
+        <strong>3</strong>
+        <span>Python Skills</span>
+      </div>
+      <div class="stat">
+        <strong>100%</strong>
+        <span>Adventure</span>
+      </div>
+    </div>
+
+    <div class="concepts" style="justify-content:center">
+      <span class="chip">input()</span>
+      <span class="chip">Arithmetic</span>
+      <span class="chip">Comparison</span>
+    </div>
+
+    <button class="primary" onclick="showSlide('intro')">
+      View Missions
+    </button>
+
+  </section>
+
+</main>
+
+<canvas id="confetti"></canvas>
+
+<script>
+
+/* =========================================
+   MISSION DATA
+========================================= */
+
+const missions = [
+
+  {
+    title:"Robo Recharge",
+    icon:"🤖",
+    level:"Arithmetic",
+    task:"Robo has 20 energy points. Help Robo recharge!",
+    steps:[
+      "Ask how much energy to add.",
+      "Add it to 20.",
+      "Print the total energy."
+    ],
+    concepts:["int(input())","+"],
+    labels:["Energy to add"],
+    tests:[
+      {inputs:[15],expected:[35]},
+      {inputs:[30],expected:[50]},
+      {inputs:[8],expected:[28]}
+    ],
+    hint:"Use <code>int(input())</code> to collect a number.<br>Total energy = 20 + added energy.",
+    operators:["+"] ,
+    reward:"ROBO IS READY!"
+  },
+
+  {
+    title:"Candy Shop",
+    icon:"🍬",
+    level:"Arithmetic",
+    task:"Each candy costs $2. Find the total cost.",
+    steps:[
+      "Ask how many candies to buy.",
+      "Multiply the quantity by 2.",
+      "Print the total cost."
+    ],
+    concepts:["int(input())","*"],
+    labels:["Candies"],
+    tests:[
+      {inputs:[6],expected:[12]},
+      {inputs:[9],expected:[18]},
+      {inputs:[3],expected:[6]}
+    ],
+    hint:"Multiply the number of candies by their price.<br><code>quantity * 2</code>",
+    operators:["*"],
+    reward:"CANDY BAG FILLED!"
+  },
+
+  {
+    title:"Space Fuel",
+    icon:"🚀",
+    level:"Arithmetic",
+    task:"Your spaceship starts with 100 litres of fuel.",
+    steps:[
+      "Ask how much fuel was used.",
+      "Subtract it from 100.",
+      "Print the remaining fuel."
+    ],
+    concepts:["int(input())","-"],
+    labels:["Fuel used"],
+    tests:[
+      {inputs:[35],expected:[65]},
+      {inputs:[70],expected:[30]},
+      {inputs:[12],expected:[88]}
+    ],
+    hint:"Remaining fuel = starting fuel − used fuel.<br><code>100 - used</code>",
+    operators:["-"],
+    reward:"SPACESHIP LAUNCHED!"
+  },
+
+  {
+    title:"Pizza Party",
+    icon:"🍕",
+    level:"Multiple Inputs",
+    task:"Share pizza slices equally among your friends.",
+    steps:[
+      "Ask for the number of slices.",
+      "Ask for the number of friends.",
+      "Divide and print the slices per friend."
+    ],
+    concepts:["int(input())","/"],
+    labels:["Pizza slices","Friends"],
+    tests:[
+      {inputs:[12,4],expected:[3]},
+      {inputs:[10,4],expected:[2.5]},
+      {inputs:[18,3],expected:[6]}
+    ],
+    display:"3.0",
+    hint:"You need two input blocks.<br>Divide the slices by the number of friends.",
+    operators:["/"],
+    reward:"PIZZA SERVED!"
+  },
+
+  {
+    title:"Secret Vault",
+    icon:"🔐",
+    level:"Comparison",
+    task:"The vault's secret code is 2468. Check a code!",
+    steps:[
+      "Ask the player for a number.",
+      "Compare it with 2468 using ==.",
+      "Print the comparison result."
+    ],
+    concepts:["int(input())","==","True / False"],
+    labels:["Secret code"],
+    tests:[
+      {inputs:[2468],expected:[true]},
+      {inputs:[1234],expected:[false]},
+      {inputs:[2469],expected:[false]}
+    ],
+    hint:"Use <code>==</code> to compare two values.<br>Print the comparison directly.",
+    operators:["=="],
+    reward:"TREASURE DISCOVERED!"
+  },
+
+  {
+    title:"Racing Rivals",
+    icon:"🏎️",
+    level:"Comparison",
+    task:"Two cars are racing. Is Car 1 faster than Car 2?",
+    steps:[
+      "Ask for Car 1's speed.",
+      "Ask for Car 2's speed.",
+      "Print whether Car 1 is faster."
+    ],
+    concepts:["int(input())",">","True / False"],
+    labels:["Car 1 speed","Car 2 speed"],
+    tests:[
+      {inputs:[80,95],expected:[false]},
+      {inputs:[120,90],expected:[true]},
+      {inputs:[70,70],expected:[false]}
+    ],
+    hint:"Use the greater-than operator.<br><code>speed1 > speed2</code>",
+    operators:[">"],
+    reward:"RACE COMPLETE!"
+  },
+
+  {
+    title:"Smart Shopper",
+    icon:"🛒",
+    level:"Combo Challenge",
+    task:"You have $30. Can you afford all the toys?",
+    steps:[
+      "Ask for the price of one toy.",
+      "Ask for the number of toys.",
+      "Print the total cost.",
+      "Print whether the total is 30 or less."
+    ],
+    concepts:["int(input())","*","<="],
+    labels:["Toy price","Quantity"],
+    tests:[
+      {inputs:[8,3],expected:[24,true]},
+      {inputs:[12,3],expected:[36,false]},
+      {inputs:[10,3],expected:[30,true]}
+    ],
+    hint:"Calculate the total first.<br>Then compare it using <code>total <= 30</code>.",
+    operators:["*","<="],
+    reward:"CHECKOUT COMPLETE!"
+  },
+
+  {
+    title:"Dragon Battle",
+    icon:"🐉",
+    level:"Final Boss",
+    task:"The dragon has 100 health points. Calculate your attack!",
+    steps:[
+      "Ask for damage per attack.",
+      "Ask for the number of attacks.",
+      "Print the total damage.",
+      "Print the remaining health.",
+      "Print whether the damage is at least 100."
+    ],
+    concepts:["int(input())","*","-",">="],
+    labels:["Damage per attack","Attacks"],
+    tests:[
+      {inputs:[20,5],expected:[100,0,true]},
+      {inputs:[15,4],expected:[60,40,false]},
+      {inputs:[25,4],expected:[100,0,true]},
+      {inputs:[30,2],expected:[60,40,false]}
+    ],
+    hint:"Total damage = damage × attacks.<br>Remaining health = 100 − total damage.<br>Compare damage with 100 using <code>>=</code>.",
+    operators:["*","-",">="],
+    reward:"DRAGON DEFEATED!"
+  }
+
+];
+
+/* =========================================
+   SVG SCENE HELPERS
+========================================= */
+
+function svg(content) {
+  return `<svg viewBox="0 0 600 300"
+    xmlns="http://www.w3.org/2000/svg">
+    ${content}
+  </svg>`;
+}
+
+function stars(count=40) {
+  return Array.from({length:count},(_,i)=>{
+    const x=(i*137+23)%600;
+    const y=(i*79+17)%240;
+    return `<circle class="twinkle"
+      cx="${x}" cy="${y}" r="${i%3===0?2:1}"
+      fill="white"
+      style="animation-delay:${i*.13}s"/>`;
+  }).join("");
+}
+
+function gradient(id,a,b) {
+  return `<defs>
+    <linearGradient id="${id}" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="${a}"/>
+      <stop offset="100%" stop-color="${b}"/>
+    </linearGradient>
+  </defs>`;
+}
+
+/* =========================================
+   SCENE 1: ROBO RECHARGE
+========================================= */
+
+function robotScene() {
+  return svg(`
+    ${gradient("lab","#30285E","#14182D")}
+    <rect width="600" height="300" fill="url(#lab)"/>
+
+    ${Array.from({length:12},(_,i)=>
+      `<path d="M${i*55} 0 V300"
+       stroke="#7767BD" opacity=".09"/>`
+    ).join("")}
+
+    <ellipse cx="290" cy="266" rx="145" ry="15" fill="#0C1022"/>
+    <ellipse cx="290" cy="255" rx="115" ry="11"
+      fill="#6354BA" opacity=".5"/>
+
+    <g class="robot">
+
+      <rect x="232" y="179" width="25" height="60"
+        rx="10" fill="#8E9DC5"/>
+      <rect x="310" y="179" width="25" height="60"
+        rx="10" fill="#8E9DC5"/>
+
+      <rect x="218" y="230" width="45" height="17"
+        rx="8" fill="#DCE7FA"/>
+      <rect x="304" y="230" width="45" height="17"
+        rx="8" fill="#DCE7FA"/>
+
+      <rect x="195" y="127" width="28" height="70"
+        rx="14" fill="#A9B9D8"
+        transform="rotate(15 209 140)"/>
+
+      <rect x="345" y="127" width="28" height="70"
+        rx="14" fill="#A9B9D8"
+        transform="rotate(-15 359 140)"/>
+
+      <rect x="223" y="117" width="122" height="90"
+        rx="25" fill="#DCE7FA"/>
+
+      <rect x="245" y="140" width="78" height="43"
+        rx="10" fill="#35425F"/>
+
+      <path d="M288 146 L271 164 H285 L280 178
+        L300 158 H287 Z" fill="#FFD071"/>
+
+      <rect x="213" y="46" width="142" height="87"
+        rx="27" fill="#E3ECFF"/>
+
+      <rect x="228" y="61" width="112" height="56"
+        rx="19" fill="#202C46"/>
+
+      <circle class="robot-eye" cx="258" cy="86" r="10"/>
+      <circle class="robot-eye" cx="309" cy="86" r="10"/>
+
+      <path d="M274 103 Q284 111 295 103"
+        stroke="#90C5D6" stroke-width="3" fill="none"/>
+
+      <path d="M284 46 V25"
+        stroke="#A9B9D8" stroke-width="5"/>
+
+      <circle class="twinkle" cx="284" cy="20"
+        r="7" fill="#FFD071"/>
+
+    </g>
+
+    <g transform="translate(425 95)">
+      <rect width="115" height="70" rx="12"
+        fill="#121C30" stroke="#B9C9EC" stroke-width="3"/>
+      <rect x="115" y="23" width="9" height="24"
+        rx="3" fill="#B9C9EC"/>
+      <rect class="battery-fill" x="9" y="9"
+        width="97" height="52" rx="6" fill="#53E5AC"/>
+      <text x="57" y="94" text-anchor="middle"
+        fill="#D8E4FF" font-size="12">ENERGY</text>
+    </g>
+
+    <path d="M345 168 Q390 210 425 140"
+      fill="none" stroke="#8974E0" stroke-width="5"
+      stroke-dasharray="6 7"/>
+
+  `);
+}
+
+/* =========================================
+   SCENE 2: CANDY SHOP
+========================================= */
+
+function candyScene() {
+
+  const candies=Array.from({length:7},(_,i)=>{
+    const colors=["#FF719F","#FFD071","#7EDACB","#B29CFF"];
+    const x=230+(i%4)*42;
+    return `
+      <g class="candy-drop" style="--delay:${i*.18}s">
+        <g transform="translate(${x} 90)">
+          <path d="M-15 -9 L-27 -16 V16 L-15 9
+                   M15 -9 L27 -16 V16 L15 9"
+                fill="${colors[i%4]}"/>
+          <rect x="-17" y="-14" width="34" height="28"
+            rx="10" fill="${colors[i%4]}"/>
+          <path d="M-7 -12 L5 12" stroke="white"
+            stroke-width="5" opacity=".5"/>
+        </g>
+      </g>`;
+  }).join("");
+
+  return svg(`
+    ${gradient("shop","#FCE4F0","#D5C7F7")}
+    <rect width="600" height="300" fill="url(#shop)"/>
+
+    <rect x="0" y="0" width="600" height="38" fill="#FF9BB7"/>
+
+    ${Array.from({length:10},(_,i)=>
+      `<path d="M${i*60} 0 h30 v45
+       q-15 22 -30 0Z" fill="#FFF4E9"/>`
+    ).join("")}
+
+    <rect x="30" y="85" width="540" height="12"
+      rx="5" fill="#A37FC7"/>
+
+    ${[80,155,430,505].map((x,i)=>`
+      <rect x="${x-24}" y="34" width="48" height="52"
+        rx="10" fill="white" opacity=".6"/>
+      ${Array.from({length:6},(_,j)=>`
+        <circle cx="${x-12+(j%3)*12}"
+          cy="${54+Math.floor(j/3)*15}" r="7"
+          fill="${["#FF729D","#FFD071","#8ADBC7","#AD91E9"][(i+j)%4]}"/>
+      `).join("")}
+      <rect x="${x-26}" y="31" width="52" height="9"
+        rx="4" fill="#8263AF"/>
+    `).join("")}
+
+    <rect y="245" width="600" height="55" fill="#A982C9"/>
+    <ellipse cx="300" cy="251" rx="110" ry="12" fill="#8863AD"/>
+
+    ${candies}
+
+    <g class="candy-bag">
+      <path d="M240 147 L360 147 L382 248 H218Z"
+        fill="#F6C16C"/>
+      <path d="M240 147 L360 147 L347 161 H251Z"
+        fill="#9F673B"/>
+      <path d="M260 152 Q300 105 340 152"
+        fill="none" stroke="#C58D4D" stroke-width="7"/>
+      <circle cx="300" cy="205" r="29" fill="#FFF2CE"/>
+      <text x="300" y="216" text-anchor="middle"
+        font-size="29">🍬</text>
+    </g>
+
+    <g class="float">
+      <rect x="405" y="135" width="92" height="45"
+        rx="12" fill="#5E48C4"/>
+      <text x="451" y="164" text-anchor="middle"
+        fill="white" font-size="23" font-weight="bold">$2</text>
+    </g>
+  `);
+}
+
+/* =========================================
+   SCENE 3: SPACE FUEL
+========================================= */
+
+function spaceScene() {
+  return svg(`
+    ${gradient("space","#101331","#30204F")}
+    <rect width="600" height="300" fill="url(#space)"/>
+    ${stars(65)}
+
+    <circle cx="490" cy="60" r="49" fill="#7762C6"/>
+    <ellipse cx="490" cy="60" rx="78" ry="14"
+      fill="none" stroke="#B49DEB" stroke-width="7"
+      transform="rotate(-20 490 60)"/>
+
+    <g class="asteroid">
+      <path d="M420 190 l20 -12 26 8 9 22
+        -19 17 -30 -5Z" fill="#766C8E"/>
+      <circle cx="446" cy="200" r="8" fill="#554C6D"/>
+    </g>
+
+    <g class="asteroid" style="animation-delay:.5s">
+      <path d="M580 100 l22 -12 24 22 -13 24 -30 -5Z"
+        fill="#A18BAF"/>
+    </g>
+
+    <g class="spaceship">
+      <g transform="translate(150 155)">
+        <g class="flame">
+          <path d="M-55 -13 Q-100 -25 -130 0
+            Q-100 25 -55 13Z" fill="#FF784F"/>
+          <path d="M-55 -7 Q-90 -12 -110 0
+            Q-90 12 -55 7Z" fill="#FFE28C"/>
+        </g>
+
+        <path d="M-48 -12 L-67 -46 L-20 -24Z"
+          fill="#8F80DC"/>
+        <path d="M-48 12 L-67 46 L-20 24Z"
+          fill="#8F80DC"/>
+
+        <path d="M-60 -18 Q10 -42 76 0
+          Q10 42 -60 18Z" fill="#E5E7FA"/>
+
+        <path d="M42 -16 Q62 -9 76 0
+          Q62 9 42 16Z" fill="#FF7699"/>
+
+        <circle cx="10" cy="0" r="17"
+          fill="#5E48C4" stroke="#C6C0FF" stroke-width="4"/>
+
+        <circle cx="5" cy="-5" r="5" fill="#A9E9FF"/>
+
+        <rect x="-66" y="-13" width="13" height="26"
+          rx="4" fill="#7885A8"/>
+      </g>
+    </g>
+
+    <g transform="translate(30 25)">
+      <rect width="130" height="40" rx="10"
+        fill="#FFFFFF" opacity=".12"/>
+      <text x="65" y="25" text-anchor="middle"
+        fill="#DCD4FF" font-size="14">FUEL SYSTEM</text>
+    </g>
+  `);
+}
+
+/* =========================================
+   SCENE 4: PIZZA PARTY
+========================================= */
+
+function pizzaScene() {
+
+  const slices=[
+    {x:280,y:106,dx:-160,dy:90},
+    {x:320,y:106,dx:160,dy:90},
+    {x:280,y:145,dx:-75,dy:95},
+    {x:320,y:145,dx:75,dy:95}
+  ];
+
+  return svg(`
+    <rect width="600" height="300" fill="#E9BD8B"/>
+
+    ${Array.from({length:9},(_,i)=>
+      `<path d="M0 ${i*38} H600"
+       stroke="#C99565" stroke-width="2" opacity=".5"/>`
+    ).join("")}
+
+    <rect x="205" y="25" width="190" height="170"
+      rx="16" fill="#C9935D"/>
+
+    <circle cx="300" cy="110" r="74" fill="#B17B47"/>
+    <circle cx="300" cy="110" r="67" fill="#F2CD79"/>
+
+    ${[120,225,375,480].map(x=>`
+      <ellipse cx="${x}" cy="240" rx="49" ry="35"
+        fill="#D7D4F0"/>
+      <ellipse cx="${x}" cy="235" rx="45" ry="32"
+        fill="white"/>
+      <ellipse cx="${x}" cy="235" rx="35" ry="23"
+        fill="#F0EFFB"/>
+    `).join("")}
+
+    ${slices.map((s,i)=>`
+      <g class="pizza-slice"
+        style="--dx:${s.dx}px;--dy:${s.dy}px;--delay:${i*.2}s">
+        <g transform="translate(${s.x} ${s.y}) rotate(${i*90})">
+          <path d="M0 20 L-32 -36
+            Q0 -57 32 -36Z" fill="#CF8C3B"/>
+          <path d="M0 14 L-26 -33
+            Q0 -46 26 -33Z" fill="#FFD75E"/>
+          <circle cx="-10" cy="-26" r="7" fill="#D85B49"/>
+          <circle cx="12" cy="-23" r="7" fill="#D85B49"/>
+          <circle cx="0" cy="-5" r="6" fill="#D85B49"/>
+          <path d="M-5 -34 l6 5 M9 -12 l6 3"
+            stroke="#78A94D" stroke-width="4"/>
+        </g>
+      </g>
+    `).join("")}
+
+    <text x="300" y="285" text-anchor="middle"
+      font-size="13" fill="#805B3B" font-weight="bold">
+      SHARE EQUALLY
+    </text>
+  `);
+}
+
+/* =========================================
+   SCENE 5: SECRET VAULT
+========================================= */
+
+function vaultScene() {
+  return svg(`
+    ${gradient("vault","#24344A","#101925")}
+    <rect width="600" height="300" fill="url(#vault)"/>
+
+    <rect x="80" y="20" width="440" height="270"
+      rx="20" fill="#34475B"/>
+
+    ${Array.from({length:6},(_,i)=>`
+      <path d="M${i*100} 0 V300"
+        stroke="#506176" opacity=".3"/>
+    `).join("")}
+
+    <rect x="175" y="35" width="250" height="235"
+      rx="22" fill="#8493A8"/>
+
+    <rect x="193" y="52" width="214" height="200"
+      rx="15" fill="#101D2E"/>
+
+    <g class="gems">
+      <ellipse cx="300" cy="229" rx="88" ry="13"
+        fill="#58DFDB" opacity=".3"/>
+
+      ${[245,300,355].map((x,i)=>`
+        <g class="float" style="animation-delay:${i*.5}s">
+          <path d="M${x-27} 150 L${x-15} 125
+            H${x+15} L${x+27} 150 L${x} 190Z"
+            fill="${["#69E7E1","#C5A4FF","#FFD071"][i]}"/>
+          <path d="M${x-15} 125 L${x} 190
+            L${x+15} 125 M${x-27} 150 H${x+27}"
+            stroke="white" opacity=".6" fill="none"/>
+        </g>
+      `).join("")}
+    </g>
+
+    <g class="vault-door">
+      <rect x="193" y="52" width="214" height="200"
+        rx="15" fill="#63768C" stroke="#A3B0C1" stroke-width="5"/>
+
+      <circle cx="300" cy="151" r="57"
+        fill="#40566D" stroke="#A8B6C7" stroke-width="6"/>
+
+      <circle cx="300" cy="151" r="17" fill="#C0CEDD"/>
+
+      ${[0,60,120].map(a=>`
+        <rect x="294" y="101" width="12" height="100"
+          rx="6" fill="#B4C3D3"
+          transform="rotate(${a} 300 151)"/>
+      `).join("")}
+
+      <circle cx="300" cy="151" r="13" fill="#566B80"/>
+
+      <rect x="205" y="75" width="15" height="40"
+        rx="5" fill="#B0BECC"/>
+      <rect x="205" y="190" width="15" height="40"
+        rx="5" fill="#B0BECC"/>
+    </g>
+
+    <g transform="translate(445 95)">
+      <rect width="80" height="110" rx="10" fill="#121D2B"/>
+      <rect x="10" y="10" width="60" height="23"
+        rx="4" fill="#487A75"/>
+      <text x="40" y="27" text-anchor="middle"
+        font-size="13" fill="#B3FFE6">••••</text>
+      ${Array.from({length:9},(_,i)=>`
+        <rect x="${12+i%3*20}" y="${43+Math.floor(i/3)*19}"
+          width="15" height="14" rx="3" fill="#8495AA"/>
+      `).join("")}
+    </g>
+  `);
+}
+
+/* =========================================
+   SCENE 6: RACING RIVALS
+========================================= */
+
+function car(x,y,color,distance,delay) {
+  return `
+    <g class="race-car"
+      style="--distance:${distance}px;--delay:${delay}s">
+      <g transform="translate(${x} ${y})">
+
+        <ellipse cx="45" cy="36" rx="48" ry="7"
+          fill="#111827" opacity=".5"/>
+
+        <path d="M0 10 L15 6 L29 -12 H62
+          L79 6 L94 11 V28 H0Z"
+          fill="${color}"/>
+
+        <path d="M32 -8 H59 L72 6 H22Z" fill="#A9D9F0"/>
+        <path d="M46 -8 V6" stroke="#344B62" stroke-width="3"/>
+
+        <rect x="84" y="13" width="10" height="7"
+          rx="2" fill="#FFF4A7"/>
+
+        <g class="wheel">
+          <circle cx="20" cy="29" r="12" fill="#171923"/>
+          <circle cx="20" cy="29" r="6" fill="#BCC7D8"/>
+          <path d="M20 23 V35 M14 29 H26" stroke="#59687C"/>
+        </g>
+
+        <g class="wheel">
+          <circle cx="75" cy="29" r="12" fill="#171923"/>
+          <circle cx="75" cy="29" r="6" fill="#BCC7D8"/>
+          <path d="M75 23 V35 M69 29 H81" stroke="#59687C"/>
+        </g>
+
+      </g>
+    </g>`;
+}
+
+function raceScene() {
+  return svg(`
+    <rect width="600" height="300" fill="#8CC7A1"/>
+
+    <rect y="45" width="600" height="210" fill="#343B4C"/>
+    <rect y="49" width="600" height="5" fill="#FFF"/>
+    <rect y="246" width="600" height="5" fill="#FFF"/>
+
+    ${Array.from({length:12},(_,i)=>`
+      <rect x="${i*55}" y="146" width="30" height="5"
+        fill="#F7D68D"/>
+    `).join("")}
+
+    ${Array.from({length:14},(_,i)=>`
+      <rect x="${520+(i%2)*14}" y="${53+i*14}"
+        width="14" height="14" fill="white"/>
+      <rect x="${520+(1-i%2)*14}" y="${53+i*14}"
+        width="14" height="14" fill="#151822"/>
+    `).join("")}
+
+    <text x="22" y="80" font-size="12"
+      fill="white" font-weight="bold">CAR 1</text>
+
+    <text x="22" y="181" font-size="12"
+      fill="white" font-weight="bold">CAR 2</text>
+
+    ${car(25,103,"#A38BFF",380,.15)}
+    ${car(25,204,"#FF795F",430,0)}
+
+    ${[30,120,220,330,440,550].map(x=>`
+      <circle cx="${x}" cy="18" r="12" fill="#54986D"/>
+      <circle cx="${x+5}" cy="12" r="9" fill="#69B583"/>
+      <circle cx="${x}" cy="280" r="12" fill="#54986D"/>
+    `).join("")}
+
+    <text x="300" y="282" text-anchor="middle"
+      fill="#244D3B" font-size="12" font-weight="bold">
+      RACING CIRCUIT
+    </text>
+  `);
+}
+
+/* =========================================
+   SCENE 7: SMART SHOPPER
+========================================= */
+
+function shoppingScene() {
+  return svg(`
+    ${gradient("market","#D9D3FA","#F5E9FF")}
+    <rect width="600" height="300" fill="url(#market)"/>
+
+    <rect x="30" y="30" width="220" height="92"
+      rx="12" fill="#FFFFFF" opacity=".7"/>
+
+    <text x="140" y="58" text-anchor="middle"
+      font-size="12" fill="#7B6ED4">YOUR BUDGET</text>
+
+    <text x="140" y="101" text-anchor="middle"
+      font-size="36" font-weight="bold" fill="#5E48C4">$30</text>
+
+    <rect x="0" y="200" width="600" height="35"
+      rx="8" fill="#34334D"/>
+
+    <g class="belt">
+      ${Array.from({length:24},(_,i)=>`
+        <path d="M${i*28-28} 200 l18 35"
+          stroke="#77748D" stroke-width="4"/>
+      `).join("")}
+    </g>
+
+    <rect x="25" y="235" width="20" height="65" fill="#8C82B3"/>
+    <rect x="550" y="235" width="20" height="65" fill="#8C82B3"/>
+
+    ${["🧸","🚗","🎁"].map((emoji,i)=>`
+      <g class="shopping-item" style="--delay:${i*.3}s">
+        <rect x="${45+i*100}" y="141" width="66" height="59"
+          rx="8" fill="${["#FFCF83","#BCA8FF","#8ADCC7"][i]}"/>
+        <text x="${78+i*100}" y="182"
+          font-size="35" text-anchor="middle">${emoji}</text>
+      </g>
+    `).join("")}
+
+    <path d="M380 200 V110 Q380 90 400 90 H475
+      V110 H407 V200Z" fill="#6C608F"/>
+
+    <rect x="420" y="90" width="70" height="20"
+      rx="5" fill="#38334E"/>
+
+    <path class="scan-light" d="M430 110 L400 200
+      H500 L480 110Z" fill="#64FFD1"/>
+
+    <rect x="465" y="25" width="110" height="65"
+      rx="10" fill="#3D3558"/>
+
+    <rect x="475" y="35" width="90" height="45"
+      rx="5" fill="#A3E7C7"/>
+
+    <text x="520" y="62" text-anchor="middle"
+      font-size="13" font-weight="bold" fill="#255F48">
+      CHECKOUT
+    </text>
+  `);
+}
+
+/* =========================================
+   SCENE 8: DRAGON BATTLE
+========================================= */
+
+function dragonScene() {
+  return svg(`
+    ${gradient("dragonbg","#211837","#5A345D")}
+    <rect width="600" height="300" fill="url(#dragonbg)"/>
+
+    ${stars(30)}
+
+    <circle cx="480" cy="65" r="42" fill="#F9D8AE" opacity=".8"/>
+
+    <path d="M0 220 L100 95 L180 210 L260 120
+      L350 230 L460 115 L600 220 V300 H0Z"
+      fill="#3C294D"/>
+
+    <path d="M0 260 L120 210 L260 245 L390 220
+      L600 255 V300 H0Z" fill="#21192E"/>
+
+    <g transform="translate(90 185)">
+      <ellipse cx="0" cy="75" rx="35" ry="8" fill="#120E1D"/>
+
+      <path d="M-18 0 L-42 67 H34 L17 0Z"
+        fill="#8C6DE4"/>
+
+      <circle cy="-9" r="19" fill="#F5CDA9"/>
+
+      <path d="M-34 -20 L0 -79 L29 -20Z" fill="#7355C6"/>
+      <ellipse cy="-20" rx="38" ry="8" fill="#987CEB"/>
+
+      <circle cx="-6" cy="-8" r="2.5" fill="#30283C"/>
+      <circle cx="7" cy="-8" r="2.5" fill="#30283C"/>
+
+      <path d="M18 15 L52 -10" stroke="#F5CDA9"
+        stroke-width="10" stroke-linecap="round"/>
+
+      <path d="M43 60 L65 -43" stroke="#CBA06C"
+        stroke-width="7" stroke-linecap="round"/>
+
+      <circle class="twinkle" cx="65" cy="-43"
+        r="13" fill="#C5B0FF"/>
+    </g>
+
+    <g class="dragon">
+
+      <path d="M412 195 Q520 200 555 150
+        Q550 220 475 232Z" fill="#389D83"/>
+
+      <path d="M409 160 Q375 64 312 89
+        L341 116 L318 137 L360 143 L349 172Z"
+        fill="#59C8A2" stroke="#288C72" stroke-width="4"/>
+
+      <path d="M437 155 Q475 64 535 94
+        L505 117 L529 139 L488 146 L496 173Z"
+        fill="#59C8A2" stroke="#288C72" stroke-width="4"/>
+
+      <ellipse cx="427" cy="194" rx="62" ry="52" fill="#43B793"/>
+      <ellipse cx="413" cy="205" rx="30" ry="34" fill="#A7E0B0"/>
+
+      <path d="M387 170 Q360 130 375 101
+        L417 119 L427 165Z" fill="#43B793"/>
+
+      <ellipse cx="380" cy="108" rx="45" ry="32" fill="#52C7A0"/>
+      <ellipse cx="350" cy="124" rx="33" ry="18" fill="#65D0AC"/>
+
+      <path d="M359 85 L350 56 L378 81
+        M391 82 L408 58 L411 91Z" fill="#F6D68A"/>
+
+      <ellipse cx="373" cy="102" rx="10" ry="12" fill="#FFF2A4"/>
+      <ellipse cx="371" cy="103" rx="3" ry="8" fill="#1E4C43"/>
+
+      <circle cx="337" cy="119" r="3" fill="#237A66"/>
+
+      <path d="M340 134 Q360 143 380 132"
+        fill="none" stroke="#247C65" stroke-width="3"/>
+
+      <ellipse cx="392" cy="241" rx="29" ry="12" fill="#2F987B"/>
+      <ellipse cx="459" cy="241" rx="29" ry="12" fill="#2F987B"/>
+
+    </g>
+
+    <g transform="translate(360 25)">
+      <rect width="160" height="18" rx="9" fill="#191329"/>
+      <rect class="dragon-health" x="3" y="3"
+        width="154" height="12" rx="6" fill="#F36F80"/>
+      <text x="80" y="-7" text-anchor="middle"
+        fill="#FCE1F1" font-size="11">DRAGON HEALTH</text>
+    </g>
+
+    <g class="magic">
+      <ellipse cx="155" cy="142" rx="29" ry="12"
+        fill="#AB7BFF" opacity=".4"/>
+      <circle cx="155" cy="142" r="16" fill="#D7C3FF"/>
+      <circle cx="155" cy="142" r="8" fill="white"/>
+      <path d="M130 142 H104" stroke="#C6A3FF"
+        stroke-width="5" stroke-linecap="round"/>
+    </g>
+  `);
+}
+
+const sceneFunctions=[
+  robotScene,
+  candyScene,
+  spaceScene,
+  pizzaScene,
+  vaultScene,
+  raceScene,
+  shoppingScene,
+  dragonScene
+];
+
+/* =========================================
+   APPLICATION STATE
+========================================= */
+
+let current=0;
+let checking=false;
+
+const completed=new Array(missions.length).fill(false);
+const savedCodes=new Array(missions.length).fill("");
+const savedOutputs=new Array(missions.length).fill("");
+
+const $=id=>document.getElementById(id);
+
+function formatValue(value) {
+  if(value===true) return "True";
+  if(value===false) return "False";
+  return String(value);
+}
+
+function showSlide(id) {
+  if(checking) return;
+
+  document.querySelectorAll(".slide").forEach(slide=>{
+    slide.classList.remove("active");
+  });
+
+  $(id).classList.add("active");
+
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+
+function updateProgress() {
+  const total=completed.filter(Boolean).length;
+
+  $("progressText").textContent=`${total} / ${missions.length}`;
+  $("progressFill").style.width=
+    `${total/missions.length*100}%`;
+
+  $("missionMap").innerHTML=missions.map((m,i)=>`
+    <div class="map-card">
+      <span class="number">${completed[i]?"✓":`0${i+1}`}</span>
+      <span class="map-icon">${m.icon}</span>
+      <strong>${m.title}</strong>
+    </div>
+  `).join("");
+
+  $("dots").innerHTML=missions.map((m,i)=>`
+    <span class="dot
+      ${completed[i]?"done":""}
+      ${i===current?"current":""}">
+    </span>
+  `).join("");
+}
+
+function openMission(index) {
+
+  if(checking) return;
+
+  current=index;
+
+  const m=missions[index];
+
+  $("missionNumber").textContent=`MISSION ${index+1} OF 8`;
+  $("missionTitle").textContent=`${m.icon} ${m.title}`;
+  $("levelTag").textContent=m.level;
+
+  $("scene").className="scene";
+
+  $("scene").innerHTML=
+    sceneFunctions[index]()+`
+    <div class="scene-label">MISSION WORLD</div>
+    <div class="reward-label">${m.reward}</div>`;
+
+  $("taskText").textContent=m.task;
+
+  $("steps").innerHTML=m.steps.map((step,i)=>`
+    <div class="step">
+      <span class="step-num">${i+1}</span>
+      <span>${step}</span>
+    </div>
+  `).join("");
+
+  $("concepts").replaceChildren();
+
+  m.concepts.forEach(concept=>{
+    const chip=document.createElement("span");
+    chip.className="chip";
+    chip.textContent=concept;
+    $("concepts").appendChild(chip);
+  });
+
+  $("sampleInputs").innerHTML=m.labels.map((label,i)=>`
+    <div class="input-line">
+      <span>${label}</span>
+      <strong>${m.tests[0].inputs[i]}</strong>
+    </div>
+  `).join("");
+
+  $("expected").textContent=
+    m.display || m.tests[0].expected.map(formatValue).join("\n");
+
+  $("hint").innerHTML=m.hint;
+  $("hint").className="hint";
+
+  $("code").value=savedCodes[index];
+
+  $("output").textContent=
+    savedOutputs[index] || "Waiting for your code...";
+
+  $("feedback").className="feedback";
+  $("feedback").textContent="";
+
+  $("replay").style.display=completed[index]?"inline-block":"none";
+
+  $("nextBtn").disabled=!completed[index];
+
+  $("nextBtn").textContent=
+    index===missions.length-1?"Finish Adventure →":"Next Mission →";
+
+  if(completed[index]) {
+    setFeedback("success","Mission completed! You can replay your reward.");
+  }
+
+  updateProgress();
+  showSlide("missionSlide");
+}
+
+function previousMission() {
+  if(checking) return;
+
+  savedCodes[current]=$("code").value;
+
+  if(current===0) {
+    showSlide("intro");
+  } else {
+    openMission(current-1);
+  }
+}
+
+function nextMission() {
+  if(checking || !completed[current]) return;
+
+  if(current===missions.length-1) {
+    showSlide("finish");
+    confetti(220);
+  } else {
+    openMission(current+1);
+  }
 }
 
 function toggleHint() {
-    const hint = document.getElementById("hint");
-    hint.hidden = !hint.hidden;
+  $("hint").classList.toggle("open");
 }
 
-function checkAnswer(index, selected) {
-    if (state.quizzes[index]) return;
+function clearCode() {
+  if(checking) return;
 
-    const mission = missions[index];
-    const feedback = document.getElementById("feedback");
-    const option = document.getElementById("option-" + selected);
+  $("code").value="";
+  $("output").textContent="Waiting for your code...";
+  $("feedback").className="feedback";
 
-    feedback.hidden = false;
+  savedCodes[current]="";
+  savedOutputs[current]="";
 
-    if (selected === mission.answer) {
+  completed[current]=false;
+  $("nextBtn").disabled=true;
+  $("replay").style.display="none";
 
-        state.quizzes[index] = true;
+  $("scene").classList.remove("win");
 
-        document.querySelectorAll(".option").forEach(button => {
-            button.classList.remove("wrong");
-            button.disabled = true;
-        });
+  updateProgress();
+}
 
-        option.classList.add("correct");
+function setFeedback(type,message) {
+  $("feedback").className=`feedback ${type}`;
+  $("feedback").textContent=message;
+}
 
-        feedback.className = "feedback correct";
-        feedback.textContent = "✓ Correct! " + mission.explanation;
+$("code").addEventListener("input",()=>{
+  savedCodes[current]=$("code").value;
 
-        celebrate();
-        saveProgress();
-        updateUnlockButton(index);
+  if(completed[current]) {
+    completed[current]=false;
+    $("nextBtn").disabled=true;
+    $("replay").style.display="none";
+    $("scene").classList.remove("win");
+    $("feedback").className="feedback";
+    updateProgress();
+  }
+});
 
-    } else {
+$("code").addEventListener("keydown",event=>{
+  if(event.key==="Tab") {
+    event.preventDefault();
 
-        option.classList.add("wrong");
+    const editor=event.target;
+    const start=editor.selectionStart;
+    const end=editor.selectionEnd;
 
-        feedback.className = "feedback wrong";
-        feedback.textContent =
-            "Not quite! Think about the Python concept and try again.";
+    editor.setRangeText("    ",start,end,"end");
+    editor.dispatchEvent(new Event("input"));
+  }
+});
+
+/* =========================================
+   PYTHON CODE VALIDATION
+
+   Ignore comments, strings and formatting
+   when checking operators and input calls.
+========================================= */
+
+function removeStringsAndComments(source) {
+
+  return source.replace(
+    /"""[\s\S]*?"""|'''[\s\S]*?'''|"(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*'|#[^\n]*/g,
+    " "
+  );
+}
+
+function validateStructure(code,mission) {
+
+  const clean=removeStringsAndComments(code);
+
+  if(/\b(if|elif|else|for|while|and|or|not|def|class|import|lambda|try|with|match)\b/.test(clean)) {
+    return "Use only input, variables, operators and print for these missions.";
+  }
+
+  if(/\b(eval|exec|compile|open|__import__)\s*\(/.test(clean)) {
+    return "Please use the basic EduBlocks coding blocks.";
+  }
+
+  const inputCalls=clean.match(/\binput\s*\(/g)||[];
+
+  if(inputCalls.length<mission.labels.length) {
+    return `Use ${mission.labels.length} input block${mission.labels.length>1?"s":""} to collect the required numbers.`;
+  }
+
+  if(!/\bprint\s*\(/.test(clean)) {
+    return "Use a print block to display your answer.";
+  }
+
+  const tokens=clean.match(
+    /==|!=|>=|<=|\*\*|\/\/|\+=|-=|\*=|\/=|[+\-*\/><%=]/g
+  )||[];
+
+  for(const op of mission.operators) {
+
+    const exists=tokens.includes(op) ||
+      (["+","-","*","/"].includes(op) &&
+       tokens.includes(op+"="));
+
+    if(!exists) {
+      return `Try using the ${op} operator in your program.`;
     }
+  }
+
+  return null;
 }
 
-function toggleTest(index, testIndex, checked) {
-    state.tests[index][testIndex] = checked;
+/* =========================================
+   REAL PYTHON EXECUTION USING SKULPT
+========================================= */
 
-    saveProgress();
-    updateUnlockButton(index);
+function builtinRead(filename) {
+  if(
+    Sk.builtinFiles===undefined ||
+    Sk.builtinFiles.files[filename]===undefined
+  ) {
+    throw new Error("File not found: "+filename);
+  }
+
+  return Sk.builtinFiles.files[filename];
 }
 
-function canComplete(index) {
-    return (
-        state.quizzes[index] &&
-        state.tests[index].every(Boolean)
+async function runPython(code,inputs) {
+
+  let output="";
+  let inputIndex=0;
+
+  Sk.configure({
+
+    output:function(text) {
+
+      output+=text;
+
+      if(output.length>10000) {
+        throw new Error("Your program printed too much output.");
+      }
+    },
+
+    read:builtinRead,
+
+    inputfun:function(prompt) {
+
+      if(inputIndex>=inputs.length) {
+        return Promise.reject(
+          new Error("Your program asks for too many inputs.")
+        );
+      }
+
+      const value=String(inputs[inputIndex]);
+      inputIndex++;
+
+      return Promise.resolve(value);
+    },
+
+    inputfunTakesPrompt:true,
+    __future__:Sk.python3,
+    execLimit:2000,
+    yieldLimit:100
+
+  });
+
+  await Sk.misceval.asyncToPromise(function(){
+
+    return Sk.importMainWithBody(
+      "<student>",
+      false,
+      code,
+      true
     );
+
+  });
+
+  return {
+    output:output.trim(),
+    usedInputs:inputIndex
+  };
 }
 
-function updateUnlockButton(index) {
-    const button = document.getElementById("completeButton");
-    const message = document.getElementById("unlockMessage");
+/* =========================================
+   FLEXIBLE OUTPUT CHECKER
 
-    const checked = state.tests[index].filter(Boolean).length;
-    const total = state.tests[index].length;
+   Accepts:
+   print( answer )
+   print(answer)
+   print("Total:", answer)
+   3 or 3.0
+   Multiple values on one line
 
-    button.disabled = !state.completed[index] && !canComplete(index);
+   Does not accept incorrect values.
+========================================= */
 
-    if (state.completed[index]) {
-        message.textContent = "✓ Mission completed";
-    } else if (canComplete(index)) {
-        message.textContent = "Mission ready! Claim your 100 XP.";
-    } else {
-        message.textContent =
-            `${checked}/${total} tests passed · ` +
-            `${state.quizzes[index] ? "Knowledge check passed" :
-                                       "Knowledge check required"}`;
+function extractOutputValues(output) {
+
+  const matches=output.match(
+    /\b(?:True|False)\b|[-+]?(?:\d+(?:\.\d*)?|\.\d+)(?:[eE][-+]?\d+)?/g
+  )||[];
+
+  return matches.map(value=>{
+
+    if(value==="True") return true;
+    if(value==="False") return false;
+
+    return Number(value);
+
+  });
+}
+
+function valuesMatch(actual,expected) {
+
+  if(actual.length!==expected.length) return false;
+
+  return expected.every((value,i)=>{
+
+    if(typeof value==="boolean") {
+      return actual[i]===value;
     }
+
+    return typeof actual[i]==="number" &&
+      Number.isFinite(actual[i]) &&
+      Math.abs(actual[i]-value)<0.000001;
+
+  });
 }
 
-function finishMission(index) {
-    if (!isUnlocked(index)) return;
+function friendlyError(error) {
 
-    if (state.completed[index]) {
-        openPage(index + 1);
+  const message=String(error);
+
+  if(message.includes("SyntaxError")) {
+    return "There is a syntax error. Check your brackets, quotes and EduBlocks code.";
+  }
+
+  if(message.includes("NameError")) {
+    return "Check your variable names. Make sure you created each variable before using it.";
+  }
+
+  if(message.includes("TypeError")) {
+    return "Remember: input gives you text. Use int(input()) when you need a number.";
+  }
+
+  if(message.includes("ValueError")) {
+    return "Check how you are converting your input into a number.";
+  }
+
+  if(message.includes("ZeroDivisionError")) {
+    return "Your program is dividing by zero. Check your division calculation.";
+  }
+
+  if(message.includes("too many inputs")) {
+    return "Your program is asking for extra inputs. Check the mission instructions.";
+  }
+
+  return message;
+}
+
+/* =========================================
+   CHECK SOLUTION AGAINST ALL TEST CASES
+========================================= */
+
+async function checkCode() {
+
+  if(checking) return;
+
+  const mission=missions[current];
+  const code=$("code").value.trim();
+
+  if(!code) {
+    setFeedback("error","Build your program in EduBlocks and paste the Python code first.");
+    return;
+  }
+
+  if(typeof Sk==="undefined") {
+    setFeedback("error","The Python engine could not load. Check your internet connection and refresh.");
+    return;
+  }
+
+  const structuralError=validateStructure(code,mission);
+
+  if(structuralError) {
+    setFeedback("error",structuralError);
+    return;
+  }
+
+  checking=true;
+
+  $("checkBtn").disabled=true;
+  $("clearBtn").disabled=true;
+  $("prevBtn").disabled=true;
+  $("nextBtn").disabled=true;
+  $("code").readOnly=true;
+
+  $("checkBtn").textContent="Checking...";
+  $("output").textContent="Running Python...";
+  $("scene").classList.remove("win");
+
+  setFeedback("waiting","Testing your program with different inputs...");
+
+  let sampleOutput="";
+
+  try {
+
+    for(let i=0;i<mission.tests.length;i++) {
+
+      const test=mission.tests[i];
+
+      const result=await runPython(code,test.inputs);
+
+      if(i===0) {
+        sampleOutput=result.output;
+        $("output").textContent=sampleOutput || "(No output)";
+      }
+
+      const actual=extractOutputValues(result.output);
+
+      const correct=
+        result.usedInputs===test.inputs.length &&
+        valuesMatch(actual,test.expected);
+
+      if(!correct) {
+
+        completed[current]=false;
+
+        const expectedText=
+          test.expected.map(formatValue).join(", ");
+
+        const actualText=
+          result.output || "No output";
+
+        setFeedback(
+          "error",
+          `Not quite! Try inputs: ${test.inputs.join(", ")}. `+
+          `Expected: ${expectedText}. `+
+          `Your output: ${actualText}.`
+        );
+
+        $("replay").style.display="none";
+
+        updateProgress();
+
         return;
+      }
+
     }
 
-    if (!canComplete(index)) return;
+    completed[current]=true;
+    savedCodes[current]=code;
+    savedOutputs[current]=sampleOutput;
 
-    state.completed[index] = true;
+    $("output").textContent=sampleOutput;
 
-    saveProgress();
-    celebrate(true);
-    renderSidebar();
+    setFeedback(
+      "success",
+      `Excellent! All ${mission.tests.length} tests passed. Mission unlocked!`
+    );
 
-    document.getElementById("main").innerHTML = `
-        <div class="completion-screen fade-in">
+    $("replay").style.display="inline-block";
 
-            <div class="trophy">
-                ${index === 9 ? "🏆" : missions[index].icon}
-            </div>
+    updateProgress();
+    playReward();
+    confetti(130);
 
-            <span class="eyebrow">Achievement Unlocked</span>
+  } catch(error) {
 
-            <h2>
-                ${index === 9 ? "Productivity Master!" :
-                                "Mission Complete!"}
-            </h2>
+    completed[current]=false;
 
-            <h3>${missions[index].badge}</h3>
+    $("output").textContent=String(error);
 
-            <div style="
-                font-size:42px;
-                color:var(--purple);
-                font-weight:800;
-                margin:20px 0;">
-                +100 XP
-            </div>
+    setFeedback("error",friendlyError(error));
 
-            <p class="subtitle">
-                ${index === 9 ?
-                    "You have built a complete Student Productivity Manager using Python!" :
-                    "Your application has gained a new ability. The next coding mission is unlocked!"}
-            </p>
+    updateProgress();
 
-            <div class="stats-grid">
+  } finally {
 
-                <div class="stat">
-                    <strong>${completedCount()}/10</strong>
-                    <span>MISSIONS COMPLETE</span>
-                </div>
+    checking=false;
 
-                <div class="stat">
-                    <strong>${completedCount() * 100}</strong>
-                    <span>XP EARNED</span>
-                </div>
+    $("checkBtn").disabled=false;
+    $("clearBtn").disabled=false;
+    $("prevBtn").disabled=false;
+    $("code").readOnly=false;
 
-                <div class="stat">
-                    <strong>${completedCount() * 10}%</strong>
-                    <span>PROJECT PROGRESS</span>
-                </div>
+    $("nextBtn").disabled=!completed[current];
 
-            </div>
+    $("checkBtn").textContent="▶ Check My Code";
 
-            <button class="primary-btn"
-                    onclick="openPage(${index + 1})">
-                ${index === 9 ? "Explore Bonus Challenges →" :
-                                "Unlock Next Mission →"}
-            </button>
-
-        </div>
-    `;
+  }
 }
 
-function renderBonuses() {
-    document.getElementById("main").innerHTML = `
-        <div class="fade-in">
+/* =========================================
+   REWARD ANIMATIONS
+========================================= */
 
-            <span class="eyebrow">Optional Challenges</span>
+function playReward() {
 
-            <h2>🎁 Bonus Quest Zone</h2>
+  if(!completed[current]) return;
 
-            <p class="subtitle">
-                Your main project is complete!
-                Choose an extra feature to upgrade your application.
-            </p>
+  const scene=$("scene");
 
-            <div class="bonus-grid">
+  scene.classList.remove("win");
 
-                ${bonuses.map((bonus, index) => `
-                    <div class="bonus-card ${state.bonuses[index] ? "done" : ""}">
+  void scene.offsetWidth;
 
-                        <div class="bonus-icon">
-                            ${bonus.icon}
-                        </div>
-
-                        <h3>${bonus.title}</h3>
-
-                        <p>${bonus.description}</p>
-
-                        <pre>${escapeHTML(bonus.output)}</pre>
-
-                        <label class="test-item">
-                            <input type="checkbox"
-                                ${state.bonuses[index] ? "checked" : ""}
-                                onchange="completeBonus(${index}, this.checked)">
-                            Implemented and tested
-                        </label>
-
-                    </div>
-                `).join("")}
-
-            </div>
-
-            <div class="info-strip">
-                Bonus quests completed:
-                <strong>${state.bonuses.filter(Boolean).length}/5</strong>
-            </div>
-
-            <button class="secondary-btn" onclick="openPage(9)">
-                ← Final Project Review
-            </button>
-
-        </div>
-    `;
+  scene.classList.add("win");
 }
 
-function completeBonus(index, checked) {
-    state.bonuses[index] = checked;
+/* =========================================
+   CONFETTI
+========================================= */
 
-    if (checked) celebrate();
+const canvas=$("confetti");
+const ctx=canvas.getContext("2d");
 
-    saveProgress();
-    renderBonuses();
+let particles=[];
+let animationFrame=null;
+
+function resizeCanvas() {
+  canvas.width=window.innerWidth;
+  canvas.height=window.innerHeight;
 }
 
-function openPage(page) {
-    if (page < -1 || page > 10) return;
+window.addEventListener("resize",resizeCanvas);
 
-    if (page >= 0 && page < 10 && !isUnlocked(page)) return;
+resizeCanvas();
 
-    if (page === 10 && completedCount() !== 10) return;
+function confetti(count=130) {
 
-    currentPage = page;
+  const colors=[
+    "#5E48C4",
+    "#FFD071",
+    "#A88CF5",
+    "#65D9AC",
+    "#FF83AC",
+    "#8BCBFF"
+  ];
 
-    renderSidebar();
+  for(let i=0;i<count;i++) {
 
-    if (page === -1) {
-        renderHome();
-    } else if (page === 10) {
-        renderBonuses();
-    } else {
-        renderMission(page);
-    }
-
-    window.scrollTo({
-        top: 0,
-        behavior: "smooth"
+    particles.push({
+      x:canvas.width/2,
+      y:canvas.height*.35,
+      vx:(Math.random()-.5)*18,
+      vy:-Math.random()*15-4,
+      gravity:.16+Math.random()*.1,
+      size:5+Math.random()*7,
+      color:colors[i%colors.length],
+      rotation:Math.random()*Math.PI,
+      spin:(Math.random()-.5)*.25,
+      life:180+Math.random()*60
     });
+
+  }
+
+  if(!animationFrame) animateConfetti();
 }
 
-function resetProgress() {
-    if (!confirm("Reset all missions, XP and bonus challenge progress?")) {
-        return;
-    }
+function animateConfetti() {
 
-    state = defaultState();
-    saveProgress();
-    openPage(-1);
+  ctx.clearRect(0,0,canvas.width,canvas.height);
+
+  particles=particles.filter(p=>
+    p.life>0 && p.y<canvas.height+30
+  );
+
+  particles.forEach(p=>{
+
+    p.x+=p.vx;
+    p.y+=p.vy;
+    p.vy+=p.gravity;
+    p.rotation+=p.spin;
+    p.life--;
+
+    ctx.save();
+    ctx.translate(p.x,p.y);
+    ctx.rotate(p.rotation);
+    ctx.fillStyle=p.color;
+
+    ctx.fillRect(
+      -p.size/2,
+      -p.size/2,
+      p.size,
+      p.size*.65
+    );
+
+    ctx.restore();
+
+  });
+
+  if(particles.length) {
+
+    animationFrame=requestAnimationFrame(animateConfetti);
+
+  } else {
+
+    animationFrame=null;
+    ctx.clearRect(0,0,canvas.width,canvas.height);
+
+  }
 }
 
-openPage(-1);
+updateProgress();
 
 </script>
 
